@@ -2,20 +2,17 @@
 <!--
 	Hirintror -- six times a day on average.
 
-	Placed in ground already held by Ice Golem spawns, so the tiles are known
-	to exist. map.probe reported 78% of the tiles in this box usable by
-	AreaSpawnEvent (exists, not blocking, not a protection zone, unoccupied).
-	Nearest town: Svargrond, 366 tiles.
+	Spawns on the snow at 32057,31141,6, the spot the owner picked in RME, next
+	to the Ice Golem spawn at 32058,31141,6. Moved here from 31947,31387,9.
+	There is no announce line on purpose: this raid is silent.
 
-	The boss lands before its escort, on the one tile that was probed directly.
-	Re-probe before moving any coordinate in this file.
+	The boss lands before its escort. The area is small (about 64 walkable
+	tiles), so the escort radius is 4.
 -->
 <raid>
-	<announce delay="1000" type="event" message="Hirintror has been sighted on the far northern ice!" />
+	<singlespawn delay="4000" name="Hirintror" x="32057" y="31141" z="6" />
 
-	<singlespawn delay="4000" name="Hirintror" x="31947" y="31387" z="9" />
-
-	<areaspawn delay="6000" radius="10" centerx="31948" centery="31386" centerz="9">
+	<areaspawn delay="6000" radius="4" centerx="32057" centery="31141" centerz="6">
 		<monster name="Ice Golem" amount="6" />
 	</areaspawn>
 </raid>
