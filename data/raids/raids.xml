@@ -19,6 +19,9 @@
 	<raid name="ghazbaran" file="ghazbaran.xml" interval2="10080" margin="180" />
 	<raid name="morgaroth" file="morgaroth.xml" interval2="10080" margin="180" />
 
+	<!-- RARE: once every four days on average -->
+	<raid name="mawhawk" file="mawhawk.xml" interval2="5760" margin="150" />
+
 	<!-- TOP: once every two days on average -->
 	<raid name="orshabaal" file="orshabaal.xml" interval2="2880" margin="120" />
 	<raid name="palecount" file="palecount.xml" interval2="2880" margin="120" />
