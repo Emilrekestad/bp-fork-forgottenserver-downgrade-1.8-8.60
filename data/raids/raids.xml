@@ -19,7 +19,8 @@
 	<raid name="ghazbaran" file="ghazbaran.xml" interval2="10080" margin="180" />
 	<raid name="morgaroth" file="morgaroth.xml" interval2="10080" margin="180" />
 
-	<!-- RARE: once every four days on average -->
+	<!-- RARE: once every four to five days on average -->
+	<raid name="chizzoron" file="chizzoron.xml" interval2="7200" margin="60" />
 	<raid name="mawhawk" file="mawhawk.xml" interval2="5760" margin="150" />
 
 	<!-- TOP: once every two days on average -->
@@ -28,7 +29,6 @@
 	<raid name="zulazza" file="zulazza.xml" interval2="2880" margin="120" />
 
 	<!-- MID: twice a day on average -->
-	<raid name="chizzoron" file="chizzoron.xml" interval2="720" margin="60" />
 	<raid name="dragon" file="dragonsMountain.xml" interval2="720" margin="60" />
 	<raid name="foulscale" file="foulscale.xml" interval2="720" margin="60" />
 	<raid name="furyosa" file="furyosa.xml" interval2="720" margin="60" />
