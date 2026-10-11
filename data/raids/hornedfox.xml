@@ -2,20 +2,18 @@
 <!--
 	The Horned Fox -- twice a day on average.
 
-	Placed in ground already held by Minotaur spawns, so the tiles are known
-	to exist. map.probe reported 73.9% of the tiles in this box usable by
-	AreaSpawnEvent (exists, not blocking, not a protection zone, unoccupied).
-	Nearest town: Yalahar, 74 tiles.
+	Placed in the minotaur cave at 32461,31955,4 (rock soil, walkable), between
+	the Minotaur Archer, Guard and Mage spawns. Moved here from 32736,31330,7
+	near Yalahar, which was the wrong place.
 
-	The boss lands before its escort, on the one tile that was probed directly.
-	Re-probe before moving any coordinate in this file.
+	The boss lands before its escort. The escort is 10 Minotaurs within 10 tiles.
 -->
 <raid>
-	<announce delay="1000" type="event" message="The Horned Fox has been sighted in the minotaur camps near Yalahar!" />
+	<announce delay="1000" type="event" message="The Horned Fox is ready for you." />
 
-	<singlespawn delay="4000" name="The Horned Fox" x="32736" y="31330" z="7" />
+	<singlespawn delay="4000" name="The Horned Fox" x="32461" y="31955" z="4" />
 
-	<areaspawn delay="6000" radius="10" centerx="32737" centery="31331" centerz="7">
+	<areaspawn delay="6000" radius="10" centerx="32462" centery="31956" centerz="4">
 		<monster name="Minotaur" amount="10" />
 	</areaspawn>
 </raid>
