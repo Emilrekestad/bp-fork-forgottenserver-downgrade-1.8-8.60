@@ -4,6 +4,7 @@
 -- Bound by position. The vortex on the map has no destination of its own:
 -- a teleport item moves the player before any stepin script runs, so the
 -- destination lives here.
+-- The archway at 33290,31785,13 is the way back, open to everyone.
 
 local REQUIRED_LEVEL = 100
 local REQUIRED_DEMON_KILLS = 10
@@ -59,3 +60,24 @@ end
 vortex:position(VORTEX)
 vortex:type("stepin")
 vortex:register()
+
+local EXIT = Position(33290, 31785, 13)
+local EXIT_DESTINATION = Position(33313, 31845, 8)
+
+local exit = MoveEvent()
+
+function exit.onStepIn(creature, item, position, fromPosition)
+	local player = creature and creature:getPlayer()
+	if not player then
+		return true
+	end
+
+	position:sendMagicEffect(CONST_ME_TELEPORT)
+	player:teleportTo(EXIT_DESTINATION)
+	EXIT_DESTINATION:sendMagicEffect(CONST_ME_TELEPORT)
+	return true
+end
+
+exit:position(EXIT)
+exit:type("stepin")
+exit:register()
