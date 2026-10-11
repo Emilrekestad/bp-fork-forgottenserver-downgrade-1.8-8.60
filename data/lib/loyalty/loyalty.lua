@@ -213,7 +213,9 @@ end
 -- because that is the only supported way to put an item in a store inbox --
 -- the table behind it is engine-owned.
 function Loyalty.deliverClaims(player)
-	local guid = player:getId()
+	-- The character id the site stores (players.id). getId() is the creature
+	-- id and matched nothing, so claims stayed pending forever (ECON-8).
+	local guid = player:getGuid()
 	local pending = {}
 
 	local resultId = db.storeQuery(string.format(

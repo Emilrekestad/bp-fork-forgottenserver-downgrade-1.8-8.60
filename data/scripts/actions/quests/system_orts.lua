@@ -64,19 +64,6 @@ local config = {
 		},
 		storage = PlayerStorageKeys.QuestChests.FirewalkerBoots
 	},
-	-- The Postman Missions - Mission 8: Waldo's corpse, found already wired
-	-- (real map uid 3118, aid 2001) but missing from this config table -
-	-- ported from opentibiabr/canary's the_postman_missions_quest/
-	-- actions_waldos_posthorn.lua (2026-08-26); item 3219 is "Waldo's post
-	-- horn" verbatim in our own items.xml.
-	[3118] = {
-		items = {
-			{itemId = 3219}
-		},
-		storage = PlayerStorageKeys.postman.Mission08,
-		formerValue = 1,
-		newValue = 2
-	},
 	-- In Service of Yalahar: Matrix reward room, "choose one" (Energy/Life/Time Ring
 	-- or Yalahari Footwraps). All four share one storage key so claiming any one
 	-- locks out the rest.
@@ -103,16 +90,6 @@ local config = {
 			{itemId = 50289}
 		},
 		storage = PlayerStorageKeys.InServiceofYalahar.MatrixReward
-	},
-	[2285] = {
-		items = {
-			{itemId = 2356}
-		},
-		storage = PlayerStorageKeys.DjinnWar.EfreetFaction.Mission03,
-		formerValue = 1,
-		newValue = 2,
-		needItem = {itemId = 2344},
-		effect = CONST_ME_MAGIC_BLUE
 	},
 	[2286] = {
 		items = {
@@ -188,46 +165,10 @@ local config = {
 		formerValue = 49,
 		newValue = 50
 	},
-	[3018] = {
-		items = {
-			{itemId = 2332}
-		},
-		storage = PlayerStorageKeys.postman.Mission08,
-		formerValue = 1,
-		newValue = 2
-	},
-	[3020] = {
-		items = {
-			{itemId = 7503}
-		},
-		storage = PlayerStorageKeys.TravellingTrader.Mission02,
-		formerValue = 3,
-		newValue = 4
-	},
-	[3024] = {
-		items = {
-			{itemId = 2356}
-		},
-		storage = PlayerStorageKeys.DjinnWar.MaridFaction.Mission03,
-		formerValue = 1,
-		newValue = 2,
-		needItem = {itemId = 2344},
-		effect = CONST_ME_MAGIC_RED
-	},
-	-- Black Knight Villa reward room: real map object, found via a full-map
-	-- tagged-item sweep (2026-08-26) - the uid 3027 this entry used to key
-	-- off never existed anywhere on the map (confirmed yesterday); this is
-	-- the actual "two southern dead trees" from the real quest (verified
-	-- against TibiaWiki + our own map: the boss room at 32874,31948,11 has
-	-- the exact monster composition the wiki describes - 2 Bonelords, 2
-	-- Scorpions, Black Knight - so this southern pair, y=31958 > the room's
-	-- center y=31948, is genuinely the reward pair, not a guess).
-	[9270] = {
-		items = {
-			{itemId = 3381} -- crown armor
-		},
-		storage = PlayerStorageKeys.QuestChests.BlackKnightTreeCrownArmor
-	},
+	-- Black Knight Villa crown armor/shield (uid 9270, a box at 32872,31958,11,
+	-- and uid 9277, a tree at 32876,31958,11) retired 2026-09-12: the owner's
+	-- verified reward trees are 32880,31955,11 and 32868,31955,11, now in
+	-- quest_map_repair_rewards.lua's positionRewards with the same storages.
 	[3062] = {
 		items = {
 			{itemId = 7532} -- was 8262 ("open door"): fixed to "Koshei's ancient amulet" (2026-08-25)
@@ -252,15 +193,6 @@ local config = {
 		},
 		storage = PlayerStorageKeys.InServiceofYalahar.MatrixReward
 	},
-	[3112] = {
-		items = {
-			{itemId = 644, text = '<the paper is old and tattered, you can only make out a signature:> Tylaf, apprentice of Hjaern'} -- was 1954 ("ramp"): fixed to "torn piece of paper" (2026-08-25)
-		},
-		storage = PlayerStorageKeys.TheIceIslands.Questline,
-		formerValue = 35,
-		newValue = 36,
-		missionStorage = { key = PlayerStorageKeys.TheIceIslands.Mission09, value = 2 }
-	},
 	[3114] = {
 		items = {
 			{itemId = 6124}
@@ -268,22 +200,6 @@ local config = {
 		storage = PlayerStorageKeys.ExplorerSociety.QuestLine,
 		formerValue = 63,
 		newValue = 64
-	},
-	[3116] = {
-		items = {
-			{itemId = 2330}
-		},
-		storage = PlayerStorageKeys.postman.Mission09,
-		formerValue = 1,
-		newValue = 2
-	},
-	[3120] = {
-		items = {
-			{itemId = 2331}
-		},
-		storage = PlayerStorageKeys.postman.Mission05,
-		formerValue = 1,
-		newValue = 2
 	},
 	[3162] = {
 		items = {
@@ -325,14 +241,6 @@ local config = {
 		},
 		storage = PlayerStorageKeys.GhostShipQuest
 	},
-	[9277] = {
-		-- was uid 9055 (never existed on the map either); this is the other
-		-- southern tree, right next to 9270 above.
-		items = {
-			{itemId = 3419} -- crown shield
-		},
-		storage = PlayerStorageKeys.QuestChests.BlackKnightTreeCrownShield
-	},
 	[9136] = {
 		items = {
 			{itemId = 2968, actionId = 3980} -- was 2091 ("giant lizard claw"): fixed to "wooden key" (2026-08-25)
@@ -341,10 +249,12 @@ local config = {
 	},
 	[9185] = {
 		-- was {2134, {2147,2}, {2145,3}} ("poison gas"/"strange holes"/"slits"): first slot
-		-- fixed to "silver brooch" (2026-08-25); the other two slots are still stale ids
-		-- and unidentified - see report.
+		-- fixed to "silver brooch" (2026-08-25); the other two were the pre-renumber
+		-- small ruby/small diamond (the owner's Silver Brooch reward, 2026-09-12).
+		-- Uid 9185 sits on no map object; the real coffin (32775,32006,11) is in
+		-- quest_map_repair_rewards.lua's positionRewards with this same storage.
 		items = {
-			{itemId = 3017}, {itemId = 2147, count = 2}, {itemId = 2145, count = 3}
+			{itemId = 3017}, {itemId = 3030, count = 2}, {itemId = 3028, count = 3}
 		},
 		storage = PlayerStorageKeys.QuestChests.SilverBrooch
 	},
@@ -537,8 +447,15 @@ end
 -- dispatch order), since not every quest chest on this map reliably kept
 -- its actionid=2001 tag through the map import. Unique id is what the
 -- config table is keyed by anyway, so this is the authoritative match.
-action:uid(3067, 3068, 3088, 3089, 3090, 48886, 2285, 2286, 3002, 3003, 3004, 3005, 3007, 3009, 3010, 3012, 3014, 3018, 3020, 3024,
-	3062, 3064, 3084, 3085, 3112, 3114, 3116, 3118, 3120, 3162, 3311, 3312, 3313, 3500, 3501, 3502, 3503, 3504, 3505, 4010, 5556, 9130, 9136,
-	9185, 9226, 9270, 9277, 12125, 12126, 12331, 12507, 12578, 50032, 50033, 50034, 50059, 50093, 50094, 50112, 50125)
+-- Retired 2026-09-11 with the old Postman, Travelling Trader and Djinn War access
+-- quests (docs/quest-reworks, build plans 10-12): 3118 Waldo's posthorn, 3018 (really
+-- icicles on the live map), 3120 the present and 3116 the mould in Kevin's closed rooms,
+-- 3020 the Outlaw Camp package, 2285 and 3024 the two lamp swaps. Their map objects stay
+-- as scenery; the ones tagged with action id 2001 now fall through to nothing below.
+-- Also retired: 3112 the Tylaf note (slain skeleton at 32258,31098,10), Ice Islands quest
+-- removed 2026-10-11. The skeleton stays as scenery.
+action:uid(3067, 3068, 3088, 3089, 3090, 48886, 2286, 3002, 3003, 3004, 3005, 3007, 3009, 3010, 3012, 3014, 3062, 3064, 3084, 3085,
+	3114, 3162, 3311, 3312, 3313, 3500, 3501, 3502, 3503, 3504, 3505, 4010, 5556, 9130, 9136, 9185, 9226,
+	12125, 12126, 12331, 12507, 12578, 50032, 50033, 50034, 50059, 50093, 50094, 50112, 50125)
 action:aid(2001)
 action:register()

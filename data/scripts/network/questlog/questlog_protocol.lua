@@ -149,17 +149,30 @@ function requestHandler.onReceive(player, msg)
 		return
 	end
 
-	if not NetworkGuard.cooldown(player, "questlog:" .. action, ACTION_COOLDOWN) then
+	-- Line requests are keyed per quest id (cooldown keys are per action), so
+	-- clicking a second quest straight after the first is not dropped. Read the
+	-- id first; an id with no quest falls back to one shared key, which keeps
+	-- the number of keys per player bounded by the quest list.
+	local key = "questlog:" .. action
+	local questId
+	if action == ACTION_REQUEST_LINE then
+		questId = NetworkGuard.readU16(msg)
+		if not questId then
+			return
+		end
+		if Game.getQuestById(questId) then
+			key = key .. ":" .. questId
+		end
+	end
+
+	if not NetworkGuard.cooldown(player, key, ACTION_COOLDOWN) then
 		return
 	end
 
 	if action == ACTION_REQUEST_LOG then
 		sendQuestLog(player)
 	elseif action == ACTION_REQUEST_LINE then
-		local questId = NetworkGuard.readU16(msg)
-		if questId then
-			sendQuestLine(player, questId)
-		end
+		sendQuestLine(player, questId)
 	end
 end
 

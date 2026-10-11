@@ -24,7 +24,7 @@ function state.onSay(player, words, param)
 		parts[#parts + 1] = key .. "=" .. player:getStorageValue(key)
 	end
 	player:sendTextMessage(MESSAGE_INFO_DESCR, "Storages: " .. table.concat(parts, " "))
-	player:sendTextMessage(MESSAGE_INFO_DESCR, "Lib keys loaded: SealUshuriel=" .. tostring(Storage.TheInquisition.SealUshuriel) .. " CrystalCaves=" .. tostring(Storage.TheInquisition.CrystalCaves) .. " BloodHalls=" .. tostring(Storage.TheInquisition.BloodHalls))
+	player:sendTextMessage(MESSAGE_INFO_DESCR, "Lib keys loaded: SealUshuriel=" .. tostring(Storage.TheInquisition.SealUshuriel) .. " CrystalCaves=" .. tostring(Storage.TheInquisition.CrystalCaves) .. " RewardChoice=" .. tostring(Storage.TheInquisition.RewardChoice))
 	local total, found = 0, false
 	for _, quest in pairs(Game.getQuests()) do
 		total = total + 1

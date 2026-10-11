@@ -17,6 +17,16 @@
 -- data dictionary is generated from it, and a typo becomes a kind nobody
 -- charts rather than a silent miscategorisation, so `Coins.move` rejects any
 -- kind it does not know.
+--
+-- References must be unique per EVENT, not per object. `coin_ledger` carries
+-- UNIQUE (`ref_type`, `ref_id`, `kind`) across all accounts, so a reference
+-- that names only the object (a hireling id, an auction id, a week) makes the
+-- second movement of that kind on that object a duplicate key: the whole
+-- transaction rolls back and the player is told the payment failed. Give the
+-- id a part that changes per event (a row id, `os.mtime()`, a rank), or pass
+-- `ref = nil` when there is nothing to join to (NULLs never collide). Reuse
+-- an object-only reference ONLY when paying twice must be impossible, and
+-- say so at the call site.
 
 Coins = Coins or {}
 
@@ -31,6 +41,9 @@ Coins.KINDS = {
 	["purchase.crypto"]        = "in",   -- reserved, gateway disabled
 	["grant.admin"]            = "both",
 	["grant.site_reward"]      = "in",
+	["reward.boost"]           = "in",   -- first Discord boost, lib/core/booster_outfit.lua
+	["reward.revenge"]         = "in",   -- weekly top 3, lib/core/community_rewards.lua
+	["reward.giveaway"]        = "in",   -- weekly Discord giveaway, same file
 	["redeem.item"]            = "in",
 	["transfer.in"]            = "in",
 	["transfer.out"]           = "out",
@@ -38,6 +51,9 @@ Coins.KINDS = {
 	["spend.prey_slot"]        = "both",
 	["spend.task_slot"]        = "both",
 	["spend.battlepass"]       = "both",
+	["spend.hireling_name"]    = "out",
+	["spend.name_change"]      = "out",  -- website, www/system/libs/CoinLedger.php
+	["spend.sex_change"]       = "out",  -- website, same file
 	["bazaar.escrow"]          = "out",
 	["bazaar.release"]         = "in",
 	["bazaar.payout"]          = "in",
@@ -84,7 +100,7 @@ end
 -- @param meta table|nil free-form context, stored as JSON
 -- @param playerId number|nil the character in play, when there is one
 -- @return boolean ok, number|string balanceOrError
-function Coins.move(accountId, delta, kind, ref, meta, playerId)
+function Coins.move(accountId, delta, kind, ref, meta, playerId, applyChange)
 	accountId = tonumber(accountId) or 0
 	delta = math.floor(tonumber(delta) or 0)
 
@@ -153,6 +169,9 @@ function Coins.move(accountId, delta, kind, ref, meta, playerId)
 			failure = "could not write the coin ledger"
 			error(failure)
 		end
+		-- Optional synchronous database mutation shares the debit transaction.
+		-- Throwing rolls back the purchase, balance and ledger together.
+		if applyChange then applyChange() end
 	end)
 
 	if not committed then
@@ -204,8 +223,9 @@ function Coins.transfer(fromAccountId, toAccountId, amount, meta, fromPlayerId)
 		return false, "amount must be positive"
 	end
 
-	-- One reference ties the two legs together in the ledger.
-	local reference = string.format("%d:%d:%d:%d", fromAccountId, toAccountId, amount, os.time())
+	-- One reference ties the two legs together in the ledger. Milliseconds, not seconds:
+	-- the same transfer twice in one second would hit uq_coin_ledger_ref and fail.
+	local reference = string.format("%d:%d:%d:%d", fromAccountId, toAccountId, amount, os.mtime())
 	local failure
 
 	local committed = db.transaction(function()

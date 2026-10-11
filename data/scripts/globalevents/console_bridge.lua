@@ -28,6 +28,12 @@ local MAX_PER_TICK = 16
 
 local STATUS_PENDING, STATUS_CLAIMED, STATUS_DONE, STATUS_FAILED = 0, 1, 2, 3
 
+-- A confirmed command still pending after this long is expired (status 3,
+-- result_code 2) rather than executed. services/console reads the message
+-- prefix "expired" to tell an expiry from a refusal.
+local COMMAND_TTL_SECONDS = 60
+local EXPIRED_MESSAGE = "expired: the game server did not pick this up within 60 seconds"
+
 local function escaped(value)
 	return db.escapeString(tostring(value))
 end
@@ -400,21 +406,17 @@ commandHandlers["server.save"] = function(params)
 	local startedAt = os.mtime()
 	local onlineBefore = #Game.getPlayers()
 
-	-- The same sequence serversave.lua runs on its timer, minus the warning
-	-- countdown: a save asked for by hand is wanted now, and the operator
-	-- broadcasts first themselves if they want to warn anyone.
-	local closeDuring = configManager.getBoolean(configKeys.SERVER_SAVE_CLOSE)
-	if closeDuring then
-		Game.setGameState(GAME_STATE_CLOSED)
-	end
-
+	-- A save asked for by hand is wanted now, with nobody kicked. This used to
+	-- copy serversave.lua's close/reopen toggle, but the closed state kicks
+	-- every non-staff player, and the unconditional reopen afterwards let
+	-- everyone back into a server the operator had closed. saveServer() does
+	-- what is needed on its own: Game::saveGameState moves a normal server to
+	-- the maintain state for the length of the save (new logins wait, nobody
+	-- online is touched) and back to normal, and leaves a closed server closed.
 	saveServer()
 
-	if closeDuring then
-		Game.setGameState(GAME_STATE_NORMAL)
-	end
-
 	local duration = os.mtime() - startedAt
+	local onlineAfter = #Game.getPlayers()
 
 	-- Emitted with the same type and payload shape as the scheduled save, so
 	-- the save-duration chart and the save_drift detector see one series
@@ -424,7 +426,7 @@ commandHandlers["server.save"] = function(params)
 		payload = {
 			duration_ms = duration,
 			players_online = onlineBefore,
-			kicked = 0,
+			kicked = math.max(0, onlineBefore - onlineAfter),
 			cleaned_map = false,
 			shutdown = false,
 			manual = true,
@@ -455,7 +457,7 @@ commandHandlers["server.state"] = function(params)
 
 	Game.setGameState(target)
 	return true, wanted == "closed"
-		and "the server is closed; nobody new can log in"
+		and "the server is closed; everyone except staff was disconnected"
 		or "the server is open"
 end
 
@@ -862,12 +864,23 @@ local function processQueries()
 end
 
 local function processCommands()
+	-- A confirmed command nobody picked up within COMMAND_TTL_SECONDS (the
+	-- server was down, stalled or mid-restart) is marked failed instead of
+	-- run late. A kick, ban or broadcast fired an hour after the click is a
+	-- surprise, not a result; the console shows it as a failed case and the
+	-- operator can ask again. Same guard as claim(): only still-pending rows.
+	local cutoff = os.time() - COMMAND_TTL_SECONDS
+	db.query(string.format(
+		"UPDATE `agent_commands` SET `status` = %d, `result_code` = 2, `result_message` = %s, `completed_at` = %d " ..
+		"WHERE `status` = %d AND `confirmed_at` IS NOT NULL AND `confirmed_at` < %d",
+		STATUS_FAILED, escaped(EXPIRED_MESSAGE), os.time(), STATUS_PENDING, cutoff))
+
 	-- `confirmed_at IS NOT NULL` is the gate. An unconfirmed row is simply
 	-- never selected, so it expires untouched.
 	local resultId = db.storeQuery(string.format(
 		"SELECT `id`, `kind`, `params`, `requested_by` FROM `agent_commands` " ..
-		"WHERE `status` = %d AND `confirmed_at` IS NOT NULL ORDER BY `id` ASC LIMIT %d",
-		STATUS_PENDING, MAX_PER_TICK))
+		"WHERE `status` = %d AND `confirmed_at` IS NOT NULL AND `confirmed_at` >= %d ORDER BY `id` ASC LIMIT %d",
+		STATUS_PENDING, cutoff, MAX_PER_TICK))
 	if not resultId then
 		return
 	end

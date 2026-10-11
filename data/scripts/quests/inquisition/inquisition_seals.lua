@@ -11,12 +11,23 @@
 -- * The teleport at 33147,31685,12 (the way out) leads on once Hellgorak is dead, else to the main room.
 -- * The two doors at 33190,31684,14 and 33195,31684,14 are level 70+ doors.
 -- Keys are written out here (not read from the Storage lib) so that /reload scripts is enough.
+-- The Blood Halls, Vats, Arcanum and Hive shortcuts have no keys of their own: each one opens
+-- when the seal of the boss before it is broken (12200-12203 belonged to the removed Ice Islands quest,
+-- which is why the old shortcut keys there were retired on 2026-10-11).
 local S = {
 	Questline = 12160, Mission01 = 12161, Mission02 = 12162, Mission03 = 12163, Mission04 = 12164,
 	EnterTeleport = 12176, CountTry = 12179, UngreezKilled = 12180,
 	SealUshuriel = 12190, SealZugurosh = 12191, SealMadareth = 12192, SealVats = 12193,
 	SealAnnihilon = 12194, SealHellgorak = 12195, LatrivanKilled = 12196, GolgordanKilled = 12197,
-	RewardAccess = 12198, CrystalCaves = 12199, BloodHalls = 12200, Vats = 12201, Arcanum = 12202, Hive = 12203,
+	RewardAccess = 12198, CrystalCaves = 12199,
+}
+
+-- the shortcut each broken seal opens (told to the player when the seal breaks)
+local SHORTCUT_OPENED = {
+	[S.SealZugurosh] = "The shortcut in the main room now leads to the Blood Halls.",
+	[S.SealMadareth] = "The shortcut in the main room now leads to the Vats.",
+	[S.SealVats] = "The shortcut in the main room now leads to the Arcanum.",
+	[S.SealAnnihilon] = "The shortcut in the main room now leads to the Hive.",
 }
 
 -- the hub every failed or finished route returns to
@@ -42,6 +53,9 @@ local function breakSeal(player, key, message)
 	end
 	player:setStorageValue(key, 2)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, message)
+	if SHORTCUT_OPENED[key] then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, SHORTCUT_OPENED[key])
+	end
 end
 
 -- Hellgorak falls: everyone in the Hive is told to run for the portal, and the room burns for a minute
@@ -323,9 +337,8 @@ end)
 -- The Crystal Caves, Zugurosh and the way into the Blood Halls
 --   33065,31771,10 -> 33169,31755,13 and back: 33168,31755,13 -> 33065,31773,10
 --   33260,31750,13 -> Zugurosh's room 33125,31692,11
---   33123,31692,11 -> Blood Halls 33370,31612,14 if Zugurosh is dead for you (that unlocks the
---     Blood Halls in the quest log), else 33163,31708,14
---   33175,31709,14 -> Blood Halls: the shortcut from the main room, once unlocked
+--   33123,31692,11 -> Blood Halls 33370,31612,14 if Zugurosh is dead for you, else 33163,31708,14
+--   33175,31709,14 -> Blood Halls: the shortcut from the main room, once Zugurosh's seal is broken
 local BLOOD_HALLS = Position(33370, 31612, 14)
 
 route(Position(33065, 31771, 10), function(player)
@@ -344,16 +357,12 @@ route(Position(33123, 31692, 11), function(player)
 	if player:getStorageValue(S.SealZugurosh) < 2 then
 		return USHURIEL_ROOM
 	end
-	if player:getStorageValue(S.BloodHalls) < 1 then
-		player:setStorageValue(S.BloodHalls, 1)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have reached the Blood Halls. The shortcut in the main room now leads here.")
-	end
 	return BLOOD_HALLS
 end)
 
 route(Position(33175, 31709, 14), function(player)
-	if player:getStorageValue(S.BloodHalls) < 1 then
-		return nil, "The shortcut is closed. Defeat Zugurosh and enter the Blood Halls first."
+	if player:getStorageValue(S.SealZugurosh) < 2 then
+		return nil, "The shortcut is closed. Defeat Zugurosh first."
 	end
 	return BLOOD_HALLS
 end)
@@ -374,25 +383,20 @@ route(Position(33357, 31588, 12), function(player)
 end)
 
 -- Madareth's room and the way into the Vats
---   33365,31613,11 -> Vats 33154,31782,12 if Madareth is dead for you (that unlocks the Vats
---     in the quest log), else the main room 33163,31708,14
---   33175,31713,14 -> Vats: the shortcut from the main room, once unlocked
+--   33365,31613,11 -> Vats 33154,31782,12 if Madareth is dead for you, else the main room 33163,31708,14
+--   33175,31713,14 -> Vats: the shortcut from the main room, once Madareth's seal is broken
 local VATS = Position(33154, 31782, 12)
 
 route(Position(33365, 31613, 11), function(player)
 	if player:getStorageValue(S.SealMadareth) < 2 then
 		return USHURIEL_ROOM
 	end
-	if player:getStorageValue(S.Vats) < 1 then
-		player:setStorageValue(S.Vats, 1)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have reached the Vats. The shortcut in the main room now leads here.")
-	end
 	return VATS
 end)
 
 route(Position(33175, 31713, 14), function(player)
-	if player:getStorageValue(S.Vats) < 1 then
-		return nil, "The shortcut is closed. Defeat Madareth and enter the Vats first."
+	if player:getStorageValue(S.SealMadareth) < 2 then
+		return nil, "The shortcut is closed. Defeat Madareth first."
 	end
 	return VATS
 end)
@@ -419,21 +423,13 @@ route(Position(33339, 31632, 13), function(player)
 	if player:getStorageValue(S.SealVats) < 2 then
 		return USHURIEL_ROOM
 	end
-	if player:getStorageValue(S.Arcanum) < 1 then
-		player:setStorageValue(S.Arcanum, 1)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have reached the Arcanum. The shortcut in the main room now leads here.")
-	end
 	return ARCANUM
 end)
 
--- the shortcut from the main room, 33170,31719,14 -> the Arcanum, once unlocked
+-- the shortcut from the main room, 33170,31719,14 -> the Arcanum, once the seal of the Vats is broken
 route(Position(33170, 31719, 14), function(player)
-	if player:getStorageValue(S.SealVats) < 2 and player:getStorageValue(S.Arcanum) < 1 then
+	if player:getStorageValue(S.SealVats) < 2 then
 		return nil, "The shortcut is closed. Defeat both Latrivan and Golgordan first."
-	end
-	if player:getStorageValue(S.Arcanum) < 1 then
-		player:setStorageValue(S.Arcanum, 1)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The Arcanum is unlocked.")
 	end
 	return ARCANUM
 end)
@@ -470,19 +466,14 @@ route(Position(33093, 31574, 11), function(player)
 end)
 
 -- Annihilon's room and the way into the Hive
---   33137,31671,11 -> Hive 33199,31685,12 if Annihilon is dead for you (that unlocks the Hive
---     in the quest log), else the main room 33163,31708,14
+--   33137,31671,11 -> Hive 33199,31685,12 if Annihilon is dead for you, else the main room 33163,31708,14
 --   33199,31687,12 -> the main room (the way out of the Hive)
---   33165,31719,14 -> Hive: the shortcut from the main room, once unlocked
+--   33165,31719,14 -> Hive: the shortcut from the main room, once Annihilon's seal is broken
 local HIVE = Position(33199, 31685, 12)
 
 route(Position(33137, 31671, 11), function(player)
 	if player:getStorageValue(S.SealAnnihilon) < 2 then
 		return USHURIEL_ROOM
-	end
-	if player:getStorageValue(S.Hive) < 1 then
-		player:setStorageValue(S.Hive, 1)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have reached the Hive. The shortcut in the main room now leads here.")
 	end
 	return HIVE
 end)
@@ -492,8 +483,8 @@ route(Position(33199, 31687, 12), function(player)
 end)
 
 route(Position(33165, 31719, 14), function(player)
-	if player:getStorageValue(S.Hive) < 1 then
-		return nil, "The shortcut is closed. Defeat Annihilon and enter the Hive first."
+	if player:getStorageValue(S.SealAnnihilon) < 2 then
+		return nil, "The shortcut is closed. Defeat Annihilon first."
 	end
 	return HIVE
 end)

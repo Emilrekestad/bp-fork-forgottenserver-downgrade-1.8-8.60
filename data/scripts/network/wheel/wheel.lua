@@ -533,8 +533,8 @@ end
 
 -- === The window ==============================================================
 
--- The extra facts the window needs, as JSON on the extended opcode. Sent after
--- every window packet.
+-- The extra facts the window needs, as JSON on the extended opcode. Sent just
+-- before every window packet (see the end of sendWheelWindow).
 local function sendWheelInfo(player)
 	if not supportsCustomNetwork(player) or not player.sendExtendedOpcode then
 		return false
@@ -771,9 +771,11 @@ local function sendWheelWindow(player, ownerId)
 	out:addByte(0)
 	out:addByte(0)
 
-	local sent = out:sendToPlayer(player)
+	-- The info goes FIRST. The exe's parseOpenWheelWindow reads to the end of
+	-- the network frame, so anything queued after the 0x5F in the same frame
+	-- is swallowed. Bytes in front of it survive.
 	sendWheelInfo(player)
-	return sent
+	return out:sendToPlayer(player)
 end
 
 -- The save packet still ends with four gem flags (sendApplyWheelPoints,

@@ -1,3 +1,7 @@
+-- Convention: cooldown keys are per action. Give each request kind its own
+-- NetworkGuard.cooldown key (for example "character_bazaar:browse"), so two
+-- different requests in the same frame are not dropped. Only write actions
+-- that touch money or items share one key.
 PacketHandlers = {}
 NetworkGuard = NetworkGuard or {}
 
@@ -58,10 +62,17 @@ function NetworkGuard.readString(msg, maxLength)
 	end
 
 	local value = msg:getString()
-	if not value or #value > maxLength then
+	if not value or NetworkGuard.charCount(value) > maxLength then
 		return nil
 	end
 	return value
+end
+
+-- getString turns the client's Latin-1 text into UTF-8, so "é" is one
+-- character but two bytes. Count characters: bytes minus continuation bytes.
+function NetworkGuard.charCount(value)
+	local _, continuation = value:gsub("[\128-\191]", "")
+	return #value - continuation
 end
 
 function NetworkGuard.cooldown(player, key, milliseconds)

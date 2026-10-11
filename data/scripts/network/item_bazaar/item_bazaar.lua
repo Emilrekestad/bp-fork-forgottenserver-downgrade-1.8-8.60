@@ -93,6 +93,17 @@ end
 
 local ACTION_COOLDOWN_MS = 400
 
+-- Cooldown keys are per action for read-only requests (see packet_handler.lua).
+-- Anything not listed here (create, bid, buyout, cancel, relist, withdraw)
+-- shares one key.
+local READ_ACTION_KEYS = {
+	[ACTION_SYNC] = "item_bazaar:sync",
+	[ACTION_BROWSE] = "item_bazaar:browse",
+	[ACTION_DETAIL] = "item_bazaar:detail",
+	[ACTION_SELLABLE] = "item_bazaar:sellable",
+	[ACTION_HOME] = "item_bazaar:home",
+}
+
 -- Sort modes offered in the Browse tab. Kept server-side so the client cannot
 -- inject arbitrary SQL through an ORDER BY.
 local SORT_CLAUSES = {
@@ -694,15 +705,16 @@ function handler.onReceive(player, msg)
 	-- Cheap per-player throttle on every Bazaar packet. The domain is safe
 	-- against duplicate submissions on its own (row locks + guarded updates),
 	-- so this exists to blunt packet spam, not to enforce correctness.
-	if not NetworkGuard.cooldown(player, "item_bazaar", ACTION_COOLDOWN_MS) then
+	-- Read-only actions each have their own key, so two different requests in
+	-- the same frame both arrive. Write actions share one key.
+	if not NetworkGuard.cooldown(player, READ_ACTION_KEYS[action] or "item_bazaar", ACTION_COOLDOWN_MS) then
 		return
 	end
 
 	if action == ACTION_SYNC then
-		-- One packet in, everything the window needs back out. This matters
-		-- because of the cooldown below: a client that answered SYNC and then
-		-- immediately asked for the landing screen would have that second
-		-- request silently throttled away.
+		-- One packet in, everything the window needs back out. This used to
+		-- matter because every action shared one cooldown key; read-only
+		-- actions are now keyed separately, but one packet is still cheaper.
 		sendConfig(player)
 		sendBrowse(player, 0, 0, 0, false, 0)
 		sendHome(player)

@@ -2520,7 +2520,7 @@ Storages:
 		name = "Hat Hunter",
 		grade = 2,
 		points = 5,
-		description = "You successfully fought against all odds to protect your world from an ascending god! – You weren't there for the hat only after all?"
+		description = "You successfully fought against all odds to protect your world from an ascending god! - You weren't there for the hat only after all?"
 	},
 	[394] = {
 		name = "Ogre Chef",

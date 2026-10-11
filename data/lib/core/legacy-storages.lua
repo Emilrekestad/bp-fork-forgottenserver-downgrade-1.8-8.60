@@ -3,6 +3,10 @@
 -- Sort it in Values -
 
 Storage = {
+	-- Junkar's steamship: set once, when Dronk is paid 50 coal.
+	JunkarSteamship = {
+		CoalPaid = 65200
+	},
 	SweetyCyclops = {
 		AmuletTimer = 48,
 		AmuletStatus = 49
@@ -396,7 +400,32 @@ Storage = {
 		StorkusVampiredust = 12175,
 		EnterTeleport = 12176,
 		Reward = 12177,
-		RewardRoomText = 12178
+		RewardRoomText = 12178,
+		CountTry = 12179, -- 1 = this player may press the coffin and wake The Count
+		UngreezKilled = 12180, -- 1 = helped kill Ungreez on Eclipse
+		-- Mission 4 seals: 1 = still holds, 2 = broken
+		SealUshuriel = 12190,
+		SealZugurosh = 12191,
+		SealMadareth = 12192,
+		SealVats = 12193, -- Latrivan AND Golgordan
+		SealAnnihilon = 12194,
+		SealHellgorak = 12195,
+		LatrivanKilled = 12196,
+		GolgordanKilled = 12197,
+		RewardAccess = 12198, -- 1 = Henricus opened the reward room
+		CrystalCaves = 12199, -- 1 = reached the Crystal Caves after Ushuriel (shortcut open)
+		-- The Blood Halls, Vats, Arcanum and Hive shortcuts have no keys: each opens when the seal
+		-- before it is broken (SealZugurosh, SealMadareth, SealVats, SealAnnihilon >= 2). Their old
+		-- keys 12200-12203 and the old reward key 12204 belonged to The Ice Islands quest (removed 2026-10-11) and stay unused.
+		RewardChoice = 12184 -- 0 = not yet, 1 = may pick a reward chest, 2 = has picked
+	},
+
+	-- Thais sewers chain (A Beggar, The Beggar King, Elliott, Jacob). These keys used to be
+	-- 20052, 20055 and 20062, inside the achievement progress range (moved 2026-10-11).
+	ThaisSewers = {
+		BeggarKingMission = 10063, -- was 20052: 0 = sent to the Beggar King, 1 = he told you about the sewers
+		SewerReport = 10064, -- was 20055: 1 = reported the abandoned sewers to Elliott or Jacob
+		PipeRepairs = 10065 -- was 20062: 0 = took the pipe mission, 21 = mission done
 	},
 	BarbarianTest = {
 		Questline = 12190, -- Storage through the Quest
@@ -406,34 +435,7 @@ Storage = {
 		MeadTotalSips = 12194,
 		MeadSuccessSips = 12195
 	},
-	TheIceIslands = {
-		Questline = 12200, -- Storage through the Quest
-		Mission01 = 12201, -- Befriending the Musher
-		Mission02 = 12202, -- Nibelor 1: Breaking the Ice
-		Mission03 = 12203, -- Nibelor 2: Ecological Terrorism
-		Mission04 = 12204, -- Nibelor 3: Artful Sabotage
-		Mission05 = 12205, -- Nibelor 4: Berserk Brewery
-		Mission06 = 12206, -- Nibelor 5: Cure the Dogs
-		Mission07 = 12207, -- The Secret of Helheim
-		Mission08 = 12208, -- The Contact
-		Mission09 = 12209, -- Formorgar Mines 1: The Mission
-		Mission10 = 12210, -- Formorgar Mines 2: Ghostwhisperer
-		Mission11 = 12211, -- Formorgar Mines 3: The Secret
-		Mission12 = 12212, -- Formorgar Mines 4: Retaliation
-		PickAmount = 12213,
-		PaintSeal = 12214,
-		SulphurLava = 12215,
-		SporesMushroom = 12216,
-		FrostbiteHerb = 12217,
-		FlowerCactus = 12218,
-		FlowerBush = 12219,
-		MemoryCrystal = 12220,
-		Obelisk01 = 12221,
-		Obelisk02 = 12222,
-		Obelisk03 = 12223,
-		Obelisk04 = 12224,
-		yakchalDoor = 7814
-	},
+	-- 12200-12224 and 7814 belonged to The Ice Islands quest (removed 2026-10-11). Old characters may still hold values there: do not reuse these keys.
 	TheWayToYalahar = {
 		QuestLine = 30
 	},
@@ -717,10 +719,12 @@ Storage = {
 		QuestLogGreenhorn = 50140,
 		QuestLogScrapper = 50141,
 		QuestLogWarlord = 50142,
+		QuestLogChampion = 50144, -- fourth difficulty (level 200+), added 2026-10-02
 
 		RewardGreenhorn = 26300,
 		RewardScrapper = 27300,
 		RewardWarlord = 28300,
+		RewardChampion = 29300,
 
 		TrophyGreenhorn = 1103,
 		TrophyScrapper = 1105,
@@ -729,7 +733,8 @@ Storage = {
 		-- Reward Doors
 		Greenhorn = 26100,
 		Scrapper = 27100,
-		Warlord = 28100
+		Warlord = 28100,
+		Champion = 29100
 	},
 	QuestChests = {
 		-- Todo: Move to a seperate range

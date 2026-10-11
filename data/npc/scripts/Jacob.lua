@@ -15,10 +15,10 @@ function creatureSayCallback(cid, type, msg)
 	-- www.vikingtibia.com.br
 	
 	if(msgcontains(msg, "abandoned sewers")) then
-		if(getPlayerStorageValue(cid, 20062) < 21) then
+		if(getPlayerStorageValue(cid, Storage.ThaisSewers.PipeRepairs) < 21) then
 			selfSay("You want to enter the abandoned sewers? That's rather dangerous and not a good idea, man. That part of the sewers was not sealed off for nothing, you know? ...", cid)
 			selfSay("But hey, it's your life, bro. So here's the deal. I'll let you into the abandoned sewers if you help me with our {mission}.", cid)
-		elseif(getPlayerStorageValue(cid, 20062) == 21) then
+		elseif(getPlayerStorageValue(cid, Storage.ThaisSewers.PipeRepairs) == 21) then
 			selfSay("Wow, you already did it, that's fast. I'm used to a more laid-back attitude from most people. It's a shame to risk losing you to some collapsing tunnels, but a deal is a deal. ...", cid)
 			selfSay("I hereby grant you the permission to enter the abandoned part of the sewers. Take care, man! ...", cid)
 			selfSay("If you find something interesting, come back to talk about the {abandoned sewers}.", cid)
@@ -43,14 +43,14 @@ function creatureSayCallback(cid, type, msg)
 			npcHandler:say("Good. Broken pipe and generator pieces, there's smoke evading. That's how you recognise them. See how you can fix them using your hands. Need about, oh, twenty of them at least repaired. Report to me or Jacob", cid)
 			npcHandler.topic[cid] = 0
 			setPlayerStorageValue(cid, 10062, 1)
-			setPlayerStorageValue(cid, 20062, 0)
+			setPlayerStorageValue(cid, Storage.ThaisSewers.PipeRepairs, 0)
 
 		end
 	elseif(msgcontains(msg, "ok")) then
 		if(npcHandler.topic[cid] == 3) then
 			npcHandler:say("Good. Thanks, man. That's one vote you got for helping us with this.", cid)
 			npcHandler.topic[cid] = 0
-			setPlayerStorageValue(cid, 20062, 21)
+			setPlayerStorageValue(cid, Storage.ThaisSewers.PipeRepairs, 21)
 
 		end		
 	elseif(msgcontains(msg, "report")) then
@@ -59,7 +59,7 @@ function creatureSayCallback(cid, type, msg)
 		    selfSay("He can make more sense of what you found there. His name is Barazbaz. He should be in the magistrate building.", cid)
 			selfSay("A sacrificial site? Damn, sounds like some freakish cult or something. Just great. And this ancient structure you talked about that's not part of the sewers? You'd better see the local historian about that, man. ...", cid)
 			setPlayerStorageValue(cid, 10050, 6)
-			setPlayerStorageValue(cid, 20055, 1)
+			setPlayerStorageValue(cid, Storage.ThaisSewers.SewerReport, 1)
 			setPlayerStorageValue(cid, 20056, 0)
 			npcHandler.topic[cid] = 0 
 			

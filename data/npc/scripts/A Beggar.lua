@@ -28,7 +28,7 @@ function creatureSayCallback(cid, type, msg)
 			selfSay("If you brought enough of the stuff you'll see that the king will grant you entrance in his {palace}.", cid)
 			npcHandler.topic[cid] = 0
 			setPlayerStorageValue(cid, 20051, 1) -- quest log mission 1 completada
-			setPlayerStorageValue(cid, 20052, 0) -- quest log mission 2
+			setPlayerStorageValue(cid, Storage.ThaisSewers.BeggarKingMission, 0) -- quest log mission 2
 			setPlayerStorageValue(cid, 871241, 1) -- quest log mission 2
 		end
 	end

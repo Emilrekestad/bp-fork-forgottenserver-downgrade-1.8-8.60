@@ -96,6 +96,55 @@ function GuildUtils.getPlayerId(playerName)
     return id
 end
 
+-- The engine reads guild and rank only at login (src/iologindata.cpp), so
+-- every command below that changes membership or rank in the database must
+-- also change the online character, or they keep the old guild and rank until
+-- they log out (docs/two-owner-audit-2026-10-11.md F12).
+local GUILD_CHANNEL_ID = 0 -- CHANNEL_GUILD in src/const.h
+
+-- Takes an online character out of their guild in memory. The guild channel
+-- is closed first, while getGuild() can still find it; Player::setGuild(nil)
+-- then clears guild, rank and nick and unloads the guild once nobody in it is
+-- online.
+function GuildUtils.dropFromGuild(target)
+    if not target or not target:getGuild() then
+        return
+    end
+    target:closeChannel(GUILD_CHANNEL_ID)
+    target:setGuild(nil)
+end
+
+-- Sets an online character's rank in memory. Returns false when the loaded
+-- guild has no rank at that level (the change then shows after a relog).
+function GuildUtils.applyRank(target, level)
+    if not target or not target:getGuild() then
+        return false
+    end
+    return target:setGuildLevel(level) == true
+end
+
+-- The guild owner straight from the database. Guild:getOwnerGUID() keeps the
+-- value from when the guild was loaded, so it is stale after a transfer.
+function GuildUtils.getOwnerId(guildId)
+    local query = db.storeQuery("SELECT ownerid FROM guilds WHERE id = " .. guildId)
+    if not query then
+        return nil
+    end
+    local ownerId = result.getNumber(query, "ownerid")
+    result.free(query)
+    return ownerId
+end
+
+-- Rank level 3 is not enough for the commands that end or hand over the
+-- guild: the site lets the owner give level 3 to anyone (F13).
+function GuildUtils.checkOwner(player, guild)
+    if GuildUtils.getOwnerId(guild:getId()) ~= player:getGuid() then
+        GuildUtils.sendMessage(player, "Only the owner of the guild can do this.")
+        return false
+    end
+    return true
+end
+
 function GuildUtils.removeExpiredInvitations()
     local currentTime = os.time()
     db.query("DELETE FROM guild_invitations WHERE expiration < " .. currentTime)
@@ -161,8 +210,17 @@ function createGuild.onSay(player, words, param, type)
     guildName = guildName:gsub('"', '')
     
     if guildName:len() < GUILD_CONFIG.MIN_NAME_LENGTH or guildName:len() > GUILD_CONFIG.MAX_NAME_LENGTH then
-        GuildUtils.sendMessage(player, string.format("Guild name must be between %d and %d characters.", 
+        GuildUtils.sendMessage(player, string.format("Guild name must be between %d and %d characters.",
             GUILD_CONFIG.MIN_NAME_LENGTH, GUILD_CONFIG.MAX_NAME_LENGTH))
+        return false
+    end
+
+    -- Same character set the website enforces. Without this any bytes,
+    -- control characters included, reached the database and every client
+    -- that renders the guild name.
+    if not guildName:match("^[A-Za-z0-9 %-]+$") or guildName:find("  ", 1, true)
+        or guildName:match("^[ %-]") or guildName:match("[ %-]$") then
+        GuildUtils.sendMessage(player, "Guild names may only use letters, digits, single spaces and hyphens.")
         return false
     end
     
@@ -234,10 +292,17 @@ function disbandGuild.onSay(player, words, param, type)
     if not hasPermission then
         return false
     end
-    
+
+    if not GuildUtils.checkOwner(player, guild) then
+        return false
+    end
+
     local guildId = guild:getId()
     local guildName = guild:getName()
-    
+
+    -- Snapshot before anything changes: dropping members unloads the guild.
+    local onlineMembers = guild:getMembersOnline() or {}
+
     -- Delete guild invitations
     db.query("DELETE FROM guild_invitations WHERE guild_id = " .. guildId)
     
@@ -249,7 +314,14 @@ function disbandGuild.onSay(player, words, param, type)
     
     -- Delete guild
     db.query("DELETE FROM guilds WHERE id = " .. guildId)
-    
+
+    for _, member in ipairs(onlineMembers) do
+        GuildUtils.dropFromGuild(member)
+        if member:getGuid() ~= player:getGuid() then
+            GuildUtils.sendMessage(member, string.format("Guild '%s' has been disbanded.", guildName))
+        end
+    end
+
     GuildUtils.sendMessage(player, string.format("Guild '%s' has been disbanded.", guildName))
     return false
 end
@@ -348,13 +420,28 @@ function guildCommand.onSay(player, words, param, type)
         end
         
         -- Add player to guild
-        db.query(string.format("INSERT INTO guild_membership (player_id, guild_id, rank_id) VALUES (%d, %d, %d)",
-            playerId, invitation.guildId, rankId))
-        
+        if not db.query(string.format("INSERT INTO guild_membership (player_id, guild_id, rank_id) VALUES (%d, %d, %d)",
+            playerId, invitation.guildId, rankId)) then
+            GuildUtils.sendMessage(player, GUILD_CONFIG.MESSAGES.ERROR)
+            return false
+        end
+
         -- Remove invitation
         db.query("DELETE FROM guild_invitations WHERE id = " .. invitation.id)
-        
+
         GuildUtils.sendMessage(player, string.format("You have joined guild '%s'.", guildName))
+
+        -- Join in memory too. Guild(id) only finds a guild that is loaded,
+        -- which needs a member online; Lua cannot load one, so when nobody
+        -- else is online the join shows after the next login.
+        local loadedGuild = Guild(invitation.guildId)
+        if loadedGuild then
+            player:setGuild(loadedGuild)
+            GuildUtils.applyRank(player, 1)
+        end
+        if not player:getGuild() then
+            GuildUtils.sendMessage(player, "Log out and log in again to see your guild.")
+        end
         
         -- Notify online guild members
         local guild = player:getGuild()
@@ -423,7 +510,8 @@ function leaveGuild.onSay(player, words, param, type)
     
     -- Remove player from guild
     db.query("DELETE FROM guild_membership WHERE player_id = " .. player:getGuid())
-    
+    GuildUtils.dropFromGuild(player)
+
     GuildUtils.sendMessage(player, string.format("You have left guild '%s'.", guildName))
     
     -- Notify online guild members
@@ -496,8 +584,9 @@ function removeMember.onSay(player, words, param, type)
     
     GuildUtils.sendMessage(player, string.format("Player '%s' has been removed from the guild.", targetName))
     
-    local targetPlayer = Player(targetName)
+    local targetPlayer = Player(targetId)
     if targetPlayer then
+        GuildUtils.dropFromGuild(targetPlayer)
         GuildUtils.sendMessage(targetPlayer, string.format("You have been removed from guild '%s'.", guild:getName()))
     end
     
@@ -565,10 +654,13 @@ function demoteMember.onSay(player, words, param, type)
     GuildUtils.sendMessage(player, string.format("Player '%s' has been demoted to %s.", 
         targetName, GuildUtils.formatRank(newLevel)))
     
-    local targetPlayer = Player(targetName)
+    local targetPlayer = Player(targetId)
     if targetPlayer then
-        GuildUtils.sendMessage(targetPlayer, string.format("You have been demoted to %s in guild '%s'.", 
+        GuildUtils.sendMessage(targetPlayer, string.format("You have been demoted to %s in guild '%s'.",
             GuildUtils.formatRank(newLevel), guild:getName()))
+        if not GuildUtils.applyRank(targetPlayer, newLevel) then
+            GuildUtils.sendMessage(targetPlayer, "Log out and log in again to see your new rank.")
+        end
     end
     
     return false
@@ -640,10 +732,13 @@ function promoteMember.onSay(player, words, param, type)
     GuildUtils.sendMessage(player, string.format("Player '%s' has been promoted to %s.", 
         targetName, GuildUtils.formatRank(newLevel)))
     
-    local targetPlayer = Player(targetName)
+    local targetPlayer = Player(targetId)
     if targetPlayer then
-        GuildUtils.sendMessage(targetPlayer, string.format("You have been promoted to %s in guild '%s'.", 
+        GuildUtils.sendMessage(targetPlayer, string.format("You have been promoted to %s in guild '%s'.",
             GuildUtils.formatRank(newLevel), guild:getName()))
+        if not GuildUtils.applyRank(targetPlayer, newLevel) then
+            GuildUtils.sendMessage(targetPlayer, "Log out and log in again to see your new rank.")
+        end
     end
     
     return false
@@ -665,13 +760,17 @@ function transferLeadership.onSay(player, words, param, type)
     if not hasPermission then
         return false
     end
-    
+
+    if not GuildUtils.checkOwner(player, guild) then
+        return false
+    end
+
     local targetName = param
-    
+
     -- Check if target player belongs to the same guild
     local query = db.storeQuery(string.format([[
-        SELECT p.id, gm.rank_id 
-        FROM players p 
+        SELECT p.id, gm.rank_id
+        FROM players p
         INNER JOIN guild_membership gm ON p.id = gm.player_id 
         WHERE p.name = %s AND gm.guild_id = %d
     ]], db.escapeString(targetName), guild:getId()))
@@ -712,10 +811,16 @@ function transferLeadership.onSay(player, words, param, type)
     db.query("UPDATE guilds SET ownerid = " .. targetId .. " WHERE id = " .. guild:getId())
     
     GuildUtils.sendMessage(player, string.format("Guild leadership transferred to '%s'.", targetName))
-    
-    local targetPlayer = Player(targetName)
+    if not GuildUtils.applyRank(player, 2) then
+        GuildUtils.sendMessage(player, "Log out and log in again to see your new rank.")
+    end
+
+    local targetPlayer = Player(targetId)
     if targetPlayer then
         GuildUtils.sendMessage(targetPlayer, string.format("You are now the leader of guild '%s'.", guild:getName()))
+        if not GuildUtils.applyRank(targetPlayer, 3) then
+            GuildUtils.sendMessage(targetPlayer, "Log out and log in again to see your new rank.")
+        end
     end
     
     return false

@@ -747,7 +747,9 @@ for _, door in ipairs(QUEST_DOORS_2) do
 end
 questDoorStepIn:register()
 
-local doorsStartup = GlobalEvent("WrathDoorsStartup")
+-- Its own name: a second "WrathDoorsStartup" (the mission-2 doors above) was
+-- dropped at boot, so these doors stayed sealed after every restart.
+local doorsStartup = GlobalEvent("WrathDoorsStartupCastle")
 function doorsStartup.onStartup()
 	tagDoors()
 	return true

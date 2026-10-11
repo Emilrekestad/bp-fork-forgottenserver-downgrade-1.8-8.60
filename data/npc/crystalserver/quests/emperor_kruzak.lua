@@ -62,7 +62,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("In exchange for a truly generous donation, I will offer a special outfit. Do you want to make a donation?", npc, creature)
 		npcHandler:setTopic(playerId, 1)
 	elseif MsgContains(message, "yes") then
-		-- vamos tratar todas condições para YES aqui
+		-- let's handle all the conditions for YES here
 		if npcHandler:getTopic(playerId) == 1 then
 			-- para o primeiro Yes, o npc deve explicar como obter o outfit
 			npcHandler:say({

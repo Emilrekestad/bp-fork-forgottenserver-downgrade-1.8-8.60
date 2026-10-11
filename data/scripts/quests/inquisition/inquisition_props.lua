@@ -12,7 +12,7 @@ local S = {
 	EnterTeleport = 12176, CountTry = 12179, UngreezKilled = 12180,
 	SealUshuriel = 12190, SealZugurosh = 12191, SealMadareth = 12192, SealVats = 12193,
 	SealAnnihilon = 12194, SealHellgorak = 12195, LatrivanKilled = 12196, GolgordanKilled = 12197,
-	RewardAccess = 12198, CrystalCaves = 12199, BloodHalls = 12200,
+	RewardAccess = 12198, CrystalCaves = 12199,
 }
 
 local COFFIN = Position(32779, 31979, 9)

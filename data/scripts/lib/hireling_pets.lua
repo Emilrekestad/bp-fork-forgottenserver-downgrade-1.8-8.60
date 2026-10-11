@@ -385,8 +385,11 @@ function HirelingPets.rename(player, pet, name)
 	-- the hireling one on purpose -- this is the same product from the
 	-- account's point of view, and Coins.KINDS is a closed list whose entries
 	-- the admin console charts. `ref.type` is what tells the two apart.
+	-- `ref.id` carries a timestamp so each rename is its own event: the
+	-- ledger is UNIQUE (ref_type, ref_id, kind), and a bare pet id made every
+	-- rename after the first fail.
 	local ok = Coins.move(player:getAccountId(), -HIRELING_PET_RENAME_COST, "spend.hireling_name",
-		{ type = "hireling_pet", id = pet.id }, { oldName = pet.name, newName = name },
+		{ type = "hireling_pet", id = pet.id .. ":" .. os.mtime() }, { oldName = pet.name, newName = name },
 		player:getGuid(), function()
 			if not db.query("UPDATE `player_hireling_pets` SET `name` = " .. db.escapeString(name) ..
 				" WHERE `id` = " .. pet.id .. " AND `player_id` = " .. player:getGuid()) or db.affectedRows() ~= 1 then

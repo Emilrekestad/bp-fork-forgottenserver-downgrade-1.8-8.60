@@ -62,6 +62,53 @@ if Modules == nil then
         return true
     end
 
+    -- Rookgaard hints (P9 batch 1, 2026-09-11). Sixteen Rookgaard NPCs answer
+    -- "hint" with this, but it was never defined, so they said nothing at all.
+    -- Each ask gives the next hint. The place in the list is kept per character
+    -- until the server restarts. Text follows docs/plain-english.md.
+    -- Usage:
+    -- keywordHandler:addKeyword({"hint"}, StdModule.rookgaardHints, {npcHandler = npcHandler})
+    StdModule.ROOKGAARD_HINTS = {
+        "Ask any citizen about the other citizens. Just say their name.",
+        "Ask merchants for a trade. A window shows what they sell and buy.",
+        "Eat food to heal slowly. Select 'Use' on the food in your bag.",
+        "Badly hurt? Cipfried in the temple heals you for free.",
+        "The rats in the sewers are good first monsters.",
+        "Seymour in the academy pays 2 gold for each dead rat.",
+        "Open a dead monster to see its loot.",
+        "Tom the tanner buys fresh corpses. Carry them to him fast!",
+        "Always carry a rope and a shovel. Some ways down need them.",
+        "Use a shovel on a loose pile of stones. It can hide a hole.",
+        "Never drink green liquids. They are poison!",
+        "Poisoned? Cipfried heals poison. Lily sells antidote potions.",
+        "Put your gold in the bank. Paulie keeps it safe, even when you die.",
+        "When you die, you lose experience and some items. Be careful!",
+        "The bridge guards, Dallheim and Zerbrus, know where monsters live.",
+        "Trolls are dangerous. Wait until level 3 or 4 before you fight them.",
+        "Your Quest Log shows what to do next in your quests.",
+        "At level 8, visit the Oracle at the top of the academy.",
+        "The Oracle lets you choose your vocation and your new home town.",
+    }
+
+    local rookgaardHintIndex = {}
+
+    function StdModule.rookgaardHints(cid, message, keywords, parameters, node)
+        local npcHandler = parameters.npcHandler
+        if npcHandler == nil then
+            error("StdModule.rookgaardHints called without any npcHandler instance.")
+        end
+        if not npcHandler:isFocused(cid) then return false end
+
+        local player = Player(cid)
+        if not player then return false end
+
+        local guid = player:getGuid()
+        local index = (rookgaardHintIndex[guid] or 0) % #StdModule.ROOKGAARD_HINTS + 1
+        rookgaardHintIndex[guid] = index
+        npcHandler:say(StdModule.ROOKGAARD_HINTS[index], cid)
+        return true
+    end
+
     -- Usage:
     -- local node1 = keywordHandler:addKeyword({"promot"}, StdModule.say, {npcHandler = npcHandler, text = "I can promote you for 20000 gold coins. Do you want me to promote you?"})
     -- node1:addChildKeyword({"yes"}, StdModule.promotePlayer, {npcHandler = npcHandler, cost = 20000, level = 20}, text = "Congratulations! You are now promoted.")

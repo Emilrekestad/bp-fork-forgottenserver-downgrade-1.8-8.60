@@ -23,7 +23,7 @@ local INQUISITION_KEYS = {
 	EnterTeleport = 12176, CountTry = 12179, UngreezKilled = 12180,
 	SealUshuriel = 12190, SealZugurosh = 12191, SealMadareth = 12192, SealVats = 12193,
 	SealAnnihilon = 12194, SealHellgorak = 12195, LatrivanKilled = 12196, GolgordanKilled = 12197,
-	RewardAccess = 12198, CrystalCaves = 12199, BloodHalls = 12200,
+	RewardAccess = 12198, CrystalCaves = 12199, RewardChoice = 12184, -- not 12204: 12200-12204 belonged to the removed Ice Islands quest
 }
 
 -- Mission 4: every seal starts as "still holds" (1) in the quest log; a broken seal (2) stays broken.
@@ -142,7 +142,7 @@ local function creatureSayCallback(cid, type, msg)
 			}, cid)
 			player:setStorageValue(S.Mission04, 3)
 			player:setStorageValue(S.RewardAccess, 1)
-			player:setStorageValue(12204, 1)
+			player:setStorageValue(S.RewardChoice, 1) -- may choose one chest (inquisition_reward.lua)
 			for _, lookType in ipairs({ 1243, 1244 }) do
 				player:addOutfitAddon(lookType, 1)
 				player:addOutfitAddon(lookType, 2)

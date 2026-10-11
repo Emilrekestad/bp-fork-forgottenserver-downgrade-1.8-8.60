@@ -20,6 +20,10 @@ local function ServerSave()
     if shuttingDown then
         Game.setGameState(GAME_STATE_SHUTDOWN)
     else
+        -- Remember the state from before the save. Reopening only when it was
+        -- normal means a server the operator closed by hand stays closed after
+        -- the daily save, instead of quietly letting everyone back in.
+        local stateBefore = Game.getGameState()
         local closeAtServerSave = configManager.getBoolean(configKeys.SERVER_SAVE_CLOSE)
         if closeAtServerSave then
             Game.setGameState(GAME_STATE_CLOSED)
@@ -32,7 +36,7 @@ local function ServerSave()
             cleanedMap = true
         end
 
-        if closeAtServerSave then
+        if closeAtServerSave and stateBefore == GAME_STATE_NORMAL then
             Game.setGameState(GAME_STATE_NORMAL)
         end
     end

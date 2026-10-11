@@ -935,7 +935,14 @@ function infoHandler.onReceive(player, msg)
 	-- Per-player throttles on every bestiary request (security audit
 	-- 2026-10-05): these read and write player_bestiary_* rows, and a crafted
 	-- client could otherwise fire them 25 times a second.
-	if not NetworkGuard.cooldown(player, "bestiary-info", 1000) then
+	-- Keyed per sub-type (cooldown keys are per action): a client may add one
+	-- byte saying which tab asked (1 bestiary, 2 charms), so the two tabs do
+	-- not drop each other's request. Older clients send no byte and use key 0.
+	local subType = 0
+	if NetworkGuard.canRead(msg, 1) then
+		subType = math.min(NetworkGuard.readByte(msg) or 0, 3)
+	end
+	if not NetworkGuard.cooldown(player, "bestiary-info:" .. subType, 1000) then
 		return
 	end
 
@@ -1010,15 +1017,19 @@ charmHandler:register()
 
 local trackerHandler = PacketHandler(OPCODE_CYCLOPEDIA_TRACKER)
 function trackerHandler.onReceive(player, msg)
-	if not NetworkGuard.cooldown(player, "bestiary-tracker", 500) then
-		return
-	end
+	-- Read the race id before the cooldown: a refresh (race id 0) has its own
+	-- key, so a toggle and a refresh in the same moment are both answered.
 	if msg:len() - msg:tell() < 2 then
 		return
 	end
 
 	local raceId = NetworkGuard.readU16(msg)
 	if not raceId then
+		return
+	end
+
+	local key = raceId == 0 and "bestiary-tracker:refresh" or "bestiary-tracker"
+	if not NetworkGuard.cooldown(player, key, 500) then
 		return
 	end
 

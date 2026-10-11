@@ -15,22 +15,22 @@ local config = {
 
 	vocations = {
 		["sorcerer"] = {
-			text = "A SORCERER! ARE YOU SURE? THIS DECISION IS IRREVERSIBLE!",
+			text = "A SORCERER! ARE YOU SURE? YOU CANNOT CHANGE THIS LATER!",
 			vocationId = 1
 		},
 
 		["druid"] = {
-			text = "A DRUID! ARE YOU SURE? THIS DECISION IS IRREVERSIBLE!",
+			text = "A DRUID! ARE YOU SURE? YOU CANNOT CHANGE THIS LATER!",
 			vocationId = 2
 		},
 
 		["paladin"] = {
-			text = "A PALADIN! ARE YOU SURE? THIS DECISION IS IRREVERSIBLE!",
+			text = "A PALADIN! ARE YOU SURE? YOU CANNOT CHANGE THIS LATER!",
 			vocationId = 3
 		},
 
 		["knight"] = {
-			text = "A KNIGHT! ARE YOU SURE? THIS DECISION IS IRREVERSIBLE!",
+			text = "A KNIGHT! ARE YOU SURE? YOU CANNOT CHANGE THIS LATER!",
 			vocationId = 4
 		}
 	}
@@ -45,11 +45,11 @@ local function greetCallback(cid)
 	local player = Player(cid)
 	local level = player:getLevel()
 	if level < 8 then
-		npcHandler:say("CHILD! COME BACK WHEN YOU HAVE GROWN UP!", cid)
+		npcHandler:say("CHILD! COME BACK WHEN YOU HAVE GROWN UP! YOU MUST BE LEVEL 8.", cid)
 		npcHandler:resetNpc(cid)
 		return false
 	elseif level > 31 then
-		npcHandler:say(player:getName() ..", I CAN'T LET YOU LEAVE - YOU ARE TOO STRONG ALREADY! YOU CAN ONLY LEAVE WITH LEVEL 9 OR LOWER.", cid)
+		npcHandler:say(player:getName() ..", I CANNOT LET YOU LEAVE. YOU ARE TOO STRONG ALREADY! YOU CAN ONLY LEAVE AT LEVEL 31 OR LOWER.", cid)
 		npcHandler:resetNpc(cid)
 		return false
 	elseif player:getVocation():getId() > 0 then
@@ -57,7 +57,7 @@ local function greetCallback(cid)
 		npcHandler:resetNpc(cid)
 		return false
 	else
-		npcHandler:setMessage(MESSAGE_GREET, player:getName() ..", ARE YOU PREPARED TO FACE YOUR DESTINY?")
+		npcHandler:setMessage(MESSAGE_GREET, player:getName() ..", ARE YOU READY TO FACE YOUR DESTINY? SAY {YES}!")
 	end
 	return true
 end
@@ -77,7 +77,7 @@ local function creatureSayCallback(cid, type, msg)
 		local cityTable = config.towns[msg:lower()]
 		if cityTable then
 			town[cid] = cityTable
-			npcHandler:say("IN ".. string.upper(msg) .."! AND WHAT PROFESSION HAVE YOU CHOSEN: {KNIGHT}, {PALADIN}, {SORCERER}, OR {DRUID}?", cid)
+			npcHandler:say("IN ".. string.upper(msg) .."! AND WHAT VOCATION DO YOU CHOOSE: {KNIGHT}, {PALADIN}, {SORCERER}, OR {DRUID}?", cid)
 			npcHandler.topic[cid] = 2
 		else
 			npcHandler:say("IN WHICH TOWN DO YOU WANT TO LIVE: {CARLIN}, {THAIS}, OR {VENORE}?", cid)
@@ -121,7 +121,7 @@ npcHandler:setCallback(CALLBACK_ONADDFOCUS, onAddFocus)
 npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, onReleaseFocus)
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setMessage(MESSAGE_FAREWELL, "COME BACK WHEN YOU ARE PREPARED TO FACE YOUR DESTINY!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "COME BACK WHEN YOU ARE PREPARED TO FACE YOUR DESTINY!")
+npcHandler:setMessage(MESSAGE_FAREWELL, "COME BACK WHEN YOU ARE READY TO FACE YOUR DESTINY!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "COME BACK WHEN YOU ARE READY TO FACE YOUR DESTINY!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new())

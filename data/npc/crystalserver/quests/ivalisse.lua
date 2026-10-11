@@ -90,7 +90,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif player:getStorageValue(Storage.Quest.U11_02.ForgottenKnowledge.DragonkingKilled) >= 1 and player:getStorageValue(Storage.Quest.U11_02.ForgottenKnowledge.Ivalisse) < 1 then
 			npcHandler:say({
 				"What? You're telling me you found father? How is he? What did papa say? A chalice? As a disguise? The whole time? ...",
-				"Well, I am not as much surprised as I am happy to hear that he's alright. You know, after the incident with the duck and the umbrella—it doesn't get to me that easily anymore. ...",
+				"Well, I am not as much surprised as I am happy to hear that he's alright. You know, after the incident with the duck and the umbrella - it doesn't get to me that easily anymore. ...",
 				"Thank you very much for doing all this for me; I will be forever grateful. I have nothing to repay you with, but you are already blessed to have been able to lay eyes on the sacred Shaper ruins.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U11_02.ForgottenKnowledge.Ivalisse, 1)

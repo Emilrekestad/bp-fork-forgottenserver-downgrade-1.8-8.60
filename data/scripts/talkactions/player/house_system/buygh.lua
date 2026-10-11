@@ -66,12 +66,9 @@ function talkaction.onSay(player, words, param)
 
     local price = house:getTileCount() * housePrice
 
-    local query = db.storeQuery("SELECT `balance` FROM `guilds` WHERE `id` = " .. guild:getId())
-    local guildBalance = 0
-    if query then
-        guildBalance = result.getNumber(query, "balance")
-        result.free(query)
-    end
+    -- Through the loaded Guild object, not the database row: the next bank
+    -- action writes the in-memory balance back over any row-only change.
+    local guildBalance = GuildBank.getBalance(guild:getId()) or 0
 
     local fromGuild = false
     local fromPlayer = false
@@ -89,8 +86,10 @@ function talkaction.onSay(player, words, param)
     end
 
     if fromGuild then
-        local newBalance = guildBalance - price
-        db.query("UPDATE `guilds` SET `balance` = " .. newBalance .. " WHERE `id` = " .. guild:getId())
+        if not GuildBank.setBalance(guild:getId(), guildBalance - price) then
+            player:sendCancelMessage("Your guild bank does not have enough money.")
+            return false
+        end
 
         local currentTime = os.time()
         db.query(string.format(
@@ -186,6 +185,12 @@ function talkaction.onSay(player, words, param)
     end
 
     house:setOwnerGuid(player:getGuid())
+    -- The houses row is written immediately; the gold only left memory.
+    player:saveOnTransfer("house.buy")
+    GameEvents.emitForPlayer("house.transfer", player, {
+        action = "buy_guildhall", house_id = house:getId(), house_name = house:getName(),
+        price = price, from_guild = fromGuild and true or false,
+    }, "house", tostring(house:getId()))
     local paymentSource = fromGuild and "guild bank" or "your personal funds"
     player:sendTextMessage(MESSAGE_INFO_DESCR, "You have successfully bought this guildhall for " .. price .. " gold from " .. paymentSource .. ". Be sure to have the money for rent in the guild bank.")
     return false

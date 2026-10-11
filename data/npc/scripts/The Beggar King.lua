@@ -44,7 +44,7 @@ function creatureSayCallback(cid, type, msg)
 			selfSay("The city sealed those parts off, and I have no idea how anything could get in or out without the permission of the magistrate. ... ", cid)
 			selfSay("But since you are investigating on their behalf, you might work out some agreement with them, if you're mad enough to enter the sewers at all. ... ", cid)
 			selfSay("However, you will have to talk to one of the Glooth Brothers who are responsible for the sewer system's maintenance. You'll find them somewhere down there.", cid)			
-			setPlayerStorageValue(cid, 20052, 1) -- quest log mission 2 completada
+			setPlayerStorageValue(cid, Storage.ThaisSewers.BeggarKingMission, 1) -- quest log mission 2 completada
 			setPlayerStorageValue(cid, 20053, 0) -- quest log mission 2
 			setPlayerStorageValue(cid, 10050, 3) -- quest log mission 3
 			npcHandler.topic[cid] = 0
