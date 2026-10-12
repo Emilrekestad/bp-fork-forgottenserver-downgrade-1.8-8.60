@@ -52,6 +52,13 @@ local RETIRED_OFFERS = {
 	[14308] = true, -- Mailbox            (Ornate Mailbox, 14310, remains)
 	[14307] = true, -- Imbuing Shrine     (Gilded Imbuing Shrine, 14306)
 	[14303] = true, -- Daily Reward Shrine (Shiny Daily Reward Shrine, 14311)
+
+	-- Two weapons in Equipment, removed 2026-10-12 at the owner's request.
+	-- They were retired here once before (2026-09-16), but that edit never
+	-- reached prod and the 2026-10-05 prod -> local pull of this file dropped
+	-- it again; check the LIVE copy has these lines after a deploy.
+	[4101] = true, -- Magic Sword (Sword of Valor)
+	[4102] = true, -- Fire Axe
 }
 
 -- Prey is hidden for launch (config.lua preySystemEnabled, 2026-09-16). While
@@ -89,6 +96,7 @@ local CHANGE_NAME_SUCCESS_MESSAGE = "Your character name has been changed. You w
 local STORE_HOME_BANNER_DELAY = 10
 local XP_BOOST_PERCENT = 50
 local XP_BOOST_DEFAULT_SECONDS = 3600
+-- Not sent: no client reads a banner block yet (see sendCatalog).
 local STORE_HOME_BANNERS = {
 	{image = "/images/store/home/banner_exercisedummies", action = 0, target = 0}
 }
@@ -1368,13 +1376,10 @@ local function sendStoreCatalog(player)
 		end
 	end
 
-	out:addByte(#STORE_HOME_BANNERS)
-	for _, banner in ipairs(STORE_HOME_BANNERS) do
-		out:addString(banner.image)
-		out:addByte(banner.action)
-		out:addU32(banner.target)
-	end
-	out:addByte(STORE_HOME_BANNER_DELAY)
+	-- No banner block (two-owner audit F17, decision D8). parseCatalog in the
+	-- client (modules/game_store) stops after the offers, so the banner bytes
+	-- were left unread and logged as a parse error at login and after every
+	-- purchase. STORE_HOME_BANNERS is kept for a future client that reads it.
 
 	return out:sendToPlayer(player)
 end
