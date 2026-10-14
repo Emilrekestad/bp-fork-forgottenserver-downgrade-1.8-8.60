@@ -7,7 +7,7 @@ function onCreatureDisappear(cid)		npcHandler:onCreatureDisappear(cid)			end
 function onCreatureSay(cid, type, msg)		npcHandler:onCreatureSay(cid, type, msg)		end
 function onThink()		npcHandler:onThink()		end
 
-local voices = { {text = 'Passages to Carlin, Ab\'Dendriel, Edron, Venore, Port Hope, Liberty Bay, Roshamuul, Krailos, Oramond, Svargrond and Daram Island.'} }
+local voices = { {text = 'Passages to Carlin, Ab\'Dendriel, Edron, Venore, Port Hope, Liberty Bay, Roshamuul, Krailos, Oramond and Svargrond.'} }
 npcHandler:addModule(VoiceModule:new(voices))
  
 -- Travel
@@ -17,14 +17,13 @@ local function addTravelKeyword(keyword, cost, destination, action)
 		travelKeyword:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, text = 'We would like to serve you some time.', reset = true})
 end
 
-addTravelKeyword('carlin', 110, Position(32387, 31820, 6), function(player) if player:getStorageValue(Storage.postman.Mission01) == 1 then player:setStorageValue(Storage.postman.Mission01, 2) end end)
+addTravelKeyword('carlin', 110, Position(32387, 31820, 6))
 addTravelKeyword('ab\'dendriel', 130, Position(32734, 31668, 6))
 addTravelKeyword('edron', 160, Position(33175, 31764, 6))
 addTravelKeyword('venore', 170, Position(32954, 32022, 6))
 addTravelKeyword('port hope', 160, Position(32527, 32784, 6))
 addTravelKeyword('svargrond', 180, Position(32341, 31108, 6))
 addTravelKeyword('krailos', 270, Position(33492, 31712, 6))
-addTravelKeyword('daram island', 210, Position(32777, 33026, 6))
 
 -- Liberty Bay, Oramond and Roshamuul -- all three World Missions
 -- destinations. Per owner's spec: Bluebear still OFFERS all three
@@ -54,12 +53,12 @@ local function addGatedTravelKeyword(keyword, cost, destination, missionId, notY
 		end
 
 		local player = Player(cid)
-		if player:getMoney() < cost then
+		if player:getTotalMoney() < cost then
 			npcHandler:say("You don't have enough money.", cid)
 			return true
 		end
 
-		player:removeMoney(cost)
+		player:removeTotalMoney(cost)
 		npcHandler:say('And there we go!', cid)
 		player:teleportTo(destination)
 		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
@@ -72,11 +71,11 @@ local function addGatedTravelKeyword(keyword, cost, destination, missionId, notY
 end
 
 addGatedTravelKeyword('liberty bay', 180, Position(32285, 32892, 6), 'liberty_bay',
-	"That door hasn't opened in years, and I'm not sailing you to knock on it myself. Someone said four levers might do it -- Bender Shun would know more than I do.")
+	"That door hasn't opened in years, and I'm not sailing you to knock on it myself. Someone said four levers might do it. Bender Shun would know more than I do.")
 addGatedTravelKeyword('oramond', 180, Position(33479, 31985, 7), 'oramond',
 	"The furnaces under Oramond aren't lit, and I won't sail you into cold machinery and worse. Check with Bender Shun before you go looking for smoke.")
 addGatedTravelKeyword('roshamuul', 210, Position(33494, 32567, 7), 'roshamuul',
-	"Roshamuul's still shifting rock -- and worse than rock, if the stories are true. Not a crossing I'll make until Bender Shun says it's settled.")
+	"Roshamuul's still shifting rock, and worse than rock, if the stories are true. Not a crossing I'll make until Bender Shun says it's settled.")
 
 -- Kick
 keywordHandler:addKeyword({'kick'}, StdModule.kick, {npcHandler = npcHandler, destination = {Position(32320, 32219, 6), Position(32321, 32210, 6)}})
@@ -91,13 +90,13 @@ keywordHandler:addKeyword({'company'}, StdModule.say, {npcHandler = npcHandler, 
 keywordHandler:addKeyword({'tibia'}, StdModule.say, {npcHandler = npcHandler, text = 'The Royal Tibia Line connects all seaside towns of Tibia.'})
 keywordHandler:addKeyword({'good'}, StdModule.say, {npcHandler = npcHandler, text = 'We can transport everything you want.'})
 keywordHandler:addKeyword({'passenger'}, StdModule.say, {npcHandler = npcHandler, text = 'We would like to welcome you on board.'})
-keywordHandler:addKeyword({'trip'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {krailos}, {Oramond}, {Edron} or {Daram Island}?'})
-keywordHandler:addKeyword({'route'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {krailos}, {Oramond}, {Edron} or {Daram Island}?'})
-keywordHandler:addKeyword({'passage'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {krailos}, {Oramond}, {Edron} or {Daram Island}?'})
-keywordHandler:addKeyword({'town'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {krailos}, {Oramond}, {Edron} or {Daram Island}?'})
-keywordHandler:addKeyword({'destination'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {krailos}, {Oramond}, {Edron} or {Daram Island}?'})
-keywordHandler:addKeyword({'sail'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {krailos}, {Oramond}, {Edron} or {Daram Island}?'})
-keywordHandler:addKeyword({'go'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {krailos}, {Oramond}, {Edron} or {Daram Island}?'})
+keywordHandler:addKeyword({'trip'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {Krailos}, {Oramond} or {Edron}?'})
+keywordHandler:addKeyword({'route'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {Krailos}, {Oramond} or {Edron}?'})
+keywordHandler:addKeyword({'passage'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {Krailos}, {Oramond} or {Edron}?'})
+keywordHandler:addKeyword({'town'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {Krailos}, {Oramond} or {Edron}?'})
+keywordHandler:addKeyword({'destination'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {Krailos}, {Oramond} or {Edron}?'})
+keywordHandler:addKeyword({'sail'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {Krailos}, {Oramond} or {Edron}?'})
+keywordHandler:addKeyword({'go'}, StdModule.say, {npcHandler = npcHandler, text = 'Where do you want to go? To {Carlin}, {Ab\'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Roshamuul}, {Krailos}, {Oramond} or {Edron}?'})
 keywordHandler:addKeyword({'ice'}, StdModule.say, {npcHandler = npcHandler, text = 'I\'m sorry, but we don\'t serve the routes to the Ice Islands.'})
 keywordHandler:addKeyword({'senja'}, StdModule.say, {npcHandler = npcHandler, text = 'I\'m sorry, but we don\'t serve the routes to the Ice Islands.'})
 keywordHandler:addKeyword({'folda'}, StdModule.say, {npcHandler = npcHandler, text = 'I\'m sorry, but we don\'t serve the routes to the Ice Islands.'})

@@ -57,7 +57,7 @@
 	<item id="111" article="a" name="dead human">
 		<attribute key="containerSize" value="10" />
 		<attribute key="decayTo" value="4240" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidsource" value="blood" />
 	</item>
 	<item id="112" article="a" name="magical watch">
@@ -366,13 +366,13 @@
 	<item id="269" article="a" name="dead dragon hatchling">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="271" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidsource" value="blood" />
 	</item>
 	<item id="270" article="a" name="dead dragon hatchling">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="272" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidsource" value="blood" />
 	</item>
 	<item id="271" article="a" name="dead dragon hatchling">
@@ -404,7 +404,7 @@
 	<item id="276" article="a" name="dead squirrel">
 		<attribute key="containerSize" value="15" />
 		<attribute key="decayTo" value="277" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidsource" value="blood" />
 	</item>
 	<item id="277" article="a" name="dead squirrel">
@@ -442,7 +442,7 @@
 	<item id="286" article="a" name="dead cat">
 		<attribute key="containerSize" value="5" />
 		<attribute key="decayTo" value="287" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidsource" value="blood" />
 	</item>
 	<item id="287" article="a" name="dead cat">
@@ -1009,7 +1009,7 @@
 	</item>
 	<item id="656" article="a" name="dead cyclops">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="657" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -1795,7 +1795,7 @@
 		<attribute key="weight" value="200" />
 	</item>
 	<item id="771" article="a" name="dead cyclops">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="772" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -2548,7 +2548,7 @@
 	</item>
 	<item id="861" article="a" name="dead troll">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="862" />
 		<attribute key="containersize" value="7" />
 	</item>
@@ -2570,7 +2570,7 @@
 	</item>
 	<item id="865" article="a" name="dead troll">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="866" />
 		<attribute key="containersize" value="14" />
 	</item>
@@ -2699,7 +2699,7 @@
 	</item>
 	<item id="909" article="a" name="dead dragon hatchling">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="910" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -2765,7 +2765,7 @@
 	</item>
 	<item id="949" article="a" name="dead sea serpent">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="951" />
 		<attribute key="containersize" value="40" />
 		<attribute key="weight" value="60000" />
@@ -11751,7 +11751,7 @@
 	</item>
 	<item id="4239" article="a" name="dead lizard templar">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4321" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -13938,7 +13938,7 @@
 	</item>
 	<item id="5798" article="a" name="dead mutated human">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="9094" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -14392,30 +14392,30 @@
 	</item>
 	<item id="5960" article="a" name="dead troll">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="3987" />
 		<attribute key="containersize" value="7" />
 	</item>
 	<item id="5961" article="a" name="dead spider">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4250" />
 		<attribute key="containersize" value="6" />
 	</item>
 	<item id="5962" article="a" name="dead cyclops">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="3989" />
 		<attribute key="containersize" value="30" />
 	</item>
 	<item id="5963" article="a" name="slain skeleton">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="3990" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5964" article="a" name="dead rat">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="3994" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -14424,328 +14424,328 @@
 	</item>
 	<item id="5966" article="a" name="dead orc">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4001" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5967" article="a" name="dead rotworm">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4266" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5968" article="a" name="dead wolf">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4007" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="5969" article="a" name="dead minotaur">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4011" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5970" article="a" name="dead deer">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4016" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="5971" article="a" name="dead dog">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4281" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="5972" article="a" name="slain skeleton">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4024" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5973" article="a" name="dead dragon">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4025" />
 		<attribute key="containersize" value="12" />
 	</item>
 	<item id="5974" article="a" name="dead spider">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4029" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="5975" article="a" name="dead bear">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4291" />
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="5976" article="a" name="slain ghoul">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4034" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5977" article="a" name="dead giant spider">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4038" />
 		<attribute key="containersize" value="30" />
 	</item>
 	<item id="5978" article="a" name="dead orc">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4041" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5979" article="a" name="dead orc">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4043" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5980" article="a" name="dead orc">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4045" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5981" article="a" name="dead minotaur">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4047" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5982" article="a" name="dead minotaur">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4052" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5983" article="a" name="dead minotaur">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4057" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5984" article="a" name="dead dragon">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4062" />
 		<attribute key="containersize" value="56" />
 	</item>
 	<item id="5985" article="a" name="dead fire devil">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4067" />
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="5986" article="a" name="dead lion">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4070" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5987" article="a" name="dead bear">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4074" />
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="5988" article="a" name="dead scorpion">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4078" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="5989" article="a" name="dead wasp">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4080" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="5990" article="a" name="dead bug">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4083" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5991" article="a" name="dead sheep">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4086" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="5992" article="a" name="dead bonelord">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4089" />
 		<attribute key="containersize" value="32" />
 	</item>
 	<item id="5993" name="remains of a ghost">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4094" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5994" article="a" name="dead sheep">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4095" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="5995" article="a" name="slain demon">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4097" />
 		<attribute key="containersize" value="15" />
 	</item>
 	<item id="5996" article="a" name="dead orc">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4101" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5997" article="a" name="dead wolf">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4105" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="5998" article="a" name="dead troll">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4109" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="5999" article="a" name="dead behemoth">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4112" />
 		<attribute key="containersize" value="50" />
 	</item>
 	<item id="6000" article="a" name="dead pig">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4116" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6001" article="a" name="dead orc">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4119" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6002" article="a" name="dead goblin">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4121" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6003" article="a" name="dead elf">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4126" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6004" name="remains of a mummy">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4130" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6005" article="a" name="split stone golem">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4133" />
 		<attribute key="containersize" value="15" />
 	</item>
 	<item id="6006" article="a" name="slain vampire">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4137" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6007" article="a" name="dead dwarf">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4141" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6008" article="a" name="dead orc">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4148" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6009" article="a" name="dead war wolf">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4150" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6010" article="a" name="dead orc">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4153" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6011" article="a" name="dead elf">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4160" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6012" article="a" name="dead elf">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4162" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6013" article="a" name="dead dwarf">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4164" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6014" article="a" name="dead dwarf">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4166" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6015" article="a" name="dead dwarf">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4168" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6016" article="a" name="dead djinn">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4170" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6017" article="a" name="dead rabbit">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4301" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6018" article="a" name="dead troll">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4176" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6019" article="a" name="slain banshee">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4179" />
 		<attribute key="containersize" value="44" />
 	</item>
 	<item id="6020" article="a" name="dead djinn">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4182" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6021" article="a" name="dead ancient scarab">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4185" />
 		<attribute key="containersize" value="16" />
 	</item>
@@ -14754,285 +14754,285 @@
 	</item>
 	<item id="6023" article="a" name="dead larva">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4191" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6024" article="a" name="dead scarab">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4194" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6025" article="a" name="dead pharaoh">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4197" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6026" article="a" name="dead hyaena">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4200" />
 		<attribute key="containersize" value="14" />
 	</item>
 	<item id="6027" article="a" name="dead gargoyle">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4203" />
 		<attribute key="containersize" value="28" />
 	</item>
 	<item id="6028" article="a" name="slain lich">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4206" />
 		<attribute key="containersize" value="7" />
 	</item>
 	<item id="6029" article="a" name="slain crypt shambler">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4209" />
 		<attribute key="containersize" value="7" />
 	</item>
 	<item id="6030" article="a" name="slain bonebeast">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4212" />
 		<attribute key="containersize" value="24" />
 	</item>
 	<item id="6031" article="a" name="dead pharaoh">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4215" />
 		<attribute key="containersize" value="15" />
 	</item>
 	<item id="6032" article="a" name="dead efreet">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4218" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6033" article="a" name="dead marid">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4221" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6034" article="a" name="dead badger">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4224" />
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="6035" article="a" name="dead skunk">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4227" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6036" article="a" name="dead gazer">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4230" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6037" article="a" name="dead elder bonelord">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4233" />
 		<attribute key="containersize" value="38" />
 	</item>
 	<item id="6038" article="a" name="dead yeti">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4236" />
 		<attribute key="containersize" value="15" />
 	</item>
 	<item id="6039" article="a" name="dead crab">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4318" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6040" article="a" name="dead lizard sentinel">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4324" />
 		<attribute key="containersize" value="28" />
 	</item>
 	<item id="6041" article="a" name="dead lizard snakecharmer">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4327" />
 		<attribute key="containersize" value="28" />
 	</item>
 	<item id="6042" article="a" name="dead chicken">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4330" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6043" article="a" name="dead kongra">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4333" />
 		<attribute key="containersize" value="24" />
 	</item>
 	<item id="6044" article="a" name="dead merlkin">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4336" />
 		<attribute key="containersize" value="7" />
 	</item>
 	<item id="6045" article="a" name="dead sibang">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4339" />
 		<attribute key="containersize" value="7" />
 	</item>
 	<item id="6046" article="a" name="dead crocodile">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4342" />
 		<attribute key="containersize" value="18" />
 	</item>
 	<item id="6047" article="a" name="dead carniphila">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4345" />
 		<attribute key="containersize" value="30" />
 	</item>
 	<item id="6048" article="a" name="dead hydra">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4348" />
 		<attribute key="containersize" value="36" />
 	</item>
 	<item id="6049" article="a" name="dead panda">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4351" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6050" article="a" name="dead centipede">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4354" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6051" article="a" name="dead tiger">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4357" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6052" article="a" name="dead elephant">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4360" />
 		<attribute key="containersize" value="30" />
 	</item>
 	<item id="6053" article="a" name="dead bat">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4363" />
 		<attribute key="containersize" value="14" />
 	</item>
 	<item id="6054" article="a" name="dead flamingo">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4366" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6055" article="a" name="dead dworc">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4369" />
 		<attribute key="containersize" value="7" />
 	</item>
 	<item id="6056" article="a" name="dead parrot">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4379" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6057" article="a" name="dead bird">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4382" />
 		<attribute key="containersize" value="30" />
 	</item>
 	<item id="6058" article="a" name="dead dworc">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4372" />
 		<attribute key="containersize" value="7" />
 	</item>
 	<item id="6059" article="a" name="dead dworc">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4375" />
 		<attribute key="containersize" value="7" />
 	</item>
 	<item id="6060" article="a" name="dead tarantula">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4385" />
 		<attribute key="containersize" value="8" />
 	</item>
 	<item id="6061" article="a" name="dead serpent spawn">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4388" />
 		<attribute key="containersize" value="40" />
 	</item>
 	<item id="6062" article="a" name="lifeless nettle">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4391" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6063" article="a" name="dead quara pincher">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5521" />
 		<attribute key="containersize" value="26" />
 	</item>
 	<item id="6064" article="a" name="dead quara mantassin">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5522" />
 		<attribute key="containersize" value="36" />
 	</item>
 	<item id="6065" article="a" name="dead quara constrictor">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5523" />
 		<attribute key="containersize" value="28" />
 	</item>
 	<item id="6066" article="a" name="dead quara hydromancer">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5524" />
 		<attribute key="containersize" value="26" />
 	</item>
 	<item id="6067" article="a" name="dead quara predator">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5525" />
 		<attribute key="containersize" value="30" />
 	</item>
 	<item id="6068" name="demon dust">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5526" />
 		<attribute key="containersize" value="24" />
 		<attribute key="weight" value="100" />
 	</item>
 	<item id="6069" article="a" name="dead carrion worm">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5539" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6070" article="a" name="slain pirate skeleton">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5564" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -15043,48 +15043,48 @@
 	</item>
 	<item id="6072" article="a" name="dead tortoise">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5624" />
 		<attribute key="containersize" value="6" />
 	</item>
 	<item id="6073" article="a" name="dead tortoise">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5627" />
 		<attribute key="containersize" value="6" />
 	</item>
 	<item id="6074" article="a" name="dead mammoth">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5666" />
 		<attribute key="containersize" value="15" />
 	</item>
 	<item id="6075" article="a" name="dead blood crab">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5688" />
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="6076" article="a" name="dead seagull">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5727" />
 		<attribute key="containersize" value="5" />
 	</item>
 	<item id="6077" article="a" name="dead toad">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5765" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6078" name="remains of Ferumbras">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5931" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="6079" article="a" name="dead frog">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="5934" />
 		<attribute key="containersize" value="5" />
 	</item>
@@ -15093,7 +15093,7 @@
 	</item>
 	<item id="6081" article="a" name="dead human">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="4247" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -15507,7 +15507,7 @@
 	</item>
 	<item id="6301" article="a" name="dead wyvern">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6302" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -15526,7 +15526,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="6305" article="a" name="slain undead dragon">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6306" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -15556,7 +15556,7 @@
 	</item>
 	<item id="6311" article="a" name="slain hand of cursed fate">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6312" />
 		<attribute key="containersize" value="28" />
 	</item>
@@ -15575,7 +15575,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="6315" article="a" name="slain betrayed wraith">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6316" />
 		<attribute key="containersize" value="44" />
 	</item>
@@ -15594,7 +15594,7 @@
 	</item>
 	<item id="6319" article="a" name="dead destroyer">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6320" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -15614,7 +15614,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="6323" name="elemental ashes">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6324" />
 		<attribute key="containersize" value="38" />
 	</item>
@@ -15647,13 +15647,13 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="6330" article="a" name="dead torturer">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6327" />
 		<attribute key="containersize" value="26" />
 	</item>
 	<item id="6331" article="a" name="dead hellhound">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6332" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -15673,7 +15673,7 @@
 	</item>
 	<item id="6335" article="a" name="dead juggernaut">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6336" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -15693,7 +15693,7 @@
 	</item>
 	<item id="6339" article="a" name="dead nightmare">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6340" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -15713,7 +15713,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="6343" name="remains of a phantasm">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6344" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -15735,7 +15735,7 @@
 		<attribute key="weight" value="1000" />
 	</item>
 	<item id="6347" name="remains of a spectre">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6348" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -15761,7 +15761,7 @@
 		<attribute key="effect" value="greenbubble" />
 	</item>
 	<item id="6353" article="a" name="slain blightwalker">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6354" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -15805,7 +15805,7 @@
 	</item>
 	<item id="6363" article="a" name="dead diabolic imp">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6364" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -16078,7 +16078,7 @@
 	</item>
 	<item id="6515" article="a" name="dead plaguesmith">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6519" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -16175,7 +16175,7 @@
 	</item>
 	<item id="6532" article="a" name="dead defiler">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="6552" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -16941,7 +16941,7 @@
 		<attribute key="weight" value="250" />
 	</item>
 	<item id="7282" article="a" name="slain ice golem">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="7283" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -16994,7 +16994,7 @@
 	</item>
 	<item id="7316" article="a" name="dead husky">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="7317" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -17015,7 +17015,7 @@
 	</item>
 	<item id="7320" article="a" name="dead chakoya">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="7321" />
 		<attribute key="containersize" value="24" />
 	</item>
@@ -17070,7 +17070,7 @@
 	</item>
 	<item id="7330" article="a" name="dead frost giant">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="7331" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -17091,7 +17091,7 @@
 	</item>
 	<item id="7334" article="a" name="dead penguin">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="7335" />
 		<attribute key="containersize" value="5" />
 	</item>
@@ -17112,7 +17112,7 @@
 	</item>
 	<item id="7338" article="a" name="dead silver rabbit">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="7339" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -17149,7 +17149,7 @@
 		</attribute>
 	</item>
 	<item id="7344" article="a" name="slain crystal spider">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="7345" />
 		<attribute key="containersize" value="52" />
 	</item>
@@ -17170,7 +17170,7 @@
 	<item id="7348" name="stony floor">
 	</item>
 	<item id="7349" name="ashes">
-		<attribute key="duration" value="5" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="7350" article="a" name="sandstone tile" />
@@ -20306,7 +20306,7 @@
 		</attribute>
 	</item>
 	<item id="8105" name="remains of an earth elemental">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8106" />
 		<attribute key="containersize" value="15" />
 		<attribute key="weight" value="50000" />
@@ -20329,7 +20329,7 @@
 		<attribute key="weight" value="20000" />
 	</item>
 	<item id="8109" name="remains of a vampire lord">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8110" />
 		<attribute key="containersize" value="10" />
 		<attribute key="weight" value="50000" />
@@ -20352,7 +20352,7 @@
 		<attribute key="weight" value="5000" />
 	</item>
 	<item id="8113" article="a" name="dead wyrm">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8114" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -20379,7 +20379,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="8119" article="a" name="dead rotworm queen">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8120" />
 		<attribute key="containersize" value="8" />
 		<attribute key="weight" value="50000" />
@@ -20402,7 +20402,7 @@
 		<attribute key="weight" value="20000" />
 	</item>
 	<item id="8123" article="a" name="slain bog raider">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8124" />
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="50000" />
@@ -20425,7 +20425,7 @@
 		<attribute key="weight" value="10000" />
 	</item>
 	<item id="8127" article="a" name="slain reaper">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8128" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -20469,19 +20469,19 @@
 		<attribute key="weight" value="30000" />
 	</item>
 	<item id="8136" article="the" name="remains of an elemental">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8141" />
 		<attribute key="containersize" value="11" />
 		<attribute key="weight" value="25000" />
 	</item>
 	<item id="8137" article="the" name="remains of an elemental">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8140" />
 		<attribute key="containersize" value="14" />
 		<attribute key="weight" value="25000" />
 	</item>
 	<item id="8138" article="the" name="remains of an elemental">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8139" />
 		<attribute key="containersize" value="14" />
 		<attribute key="weight" value="25000" />
@@ -20604,7 +20604,7 @@
 		<attribute key="weight" value="100" />
 	</item>
 	<item id="8181" article="the" name="Overlord's ashes">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8182" />
 		<attribute key="containersize" value="8" />
 	</item>
@@ -21028,7 +21028,7 @@
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="8744" article="a" name="slain vampire bride">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8738" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -21285,7 +21285,7 @@
 	</item>
 	<item id="8887" article="a" name="dead worker golem">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8888" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -21377,7 +21377,7 @@
 		<attribute key="weight" value="5200" />
 	</item>
 	<item id="8909" article="a" name="slain undead gladiator">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8910" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -21389,7 +21389,7 @@
 	<item fromid="8911" toid="8914" article="a" name="lever">
 	</item>
 	<item id="8915" article="a" name="dead mutated bat">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8916" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -21441,7 +21441,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="8957" article="a" name="dead mutated rat">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8958" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -21460,7 +21460,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="8961" article="a" name="slain zombie">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8962" />
 		<attribute key="containersize" value="24" />
 	</item>
@@ -21533,7 +21533,7 @@
 	<item fromid="8997" toid="8998" article="a" name="suspicious cauldron">
 	</item>
 	<item id="8999" article="a" name="dead mutated tiger">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="9000" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -21543,7 +21543,7 @@
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="9001" article="a" name="dead nightstalker">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="9002" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -21563,7 +21563,7 @@
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="9005" article="a" name="dead nightmare scion">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="9006" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -21583,7 +21583,7 @@
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="9009" article="a" name="dead hellspawn">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="9010" />
 		<attribute key="containersize" value="44" />
 	</item>
@@ -21681,7 +21681,7 @@
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="9024" article="a" name="dead gozzler">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="9021" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -21749,12 +21749,12 @@
 		<attribute key="decayTo" value="9050" />
 	</item>
 	<item id="9048" article="a" name="slain mercury blob">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="9051" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="9049" article="a" name="slain acid blob">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="9052" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -21941,7 +21941,7 @@
 	</item>
 	<item id="9092" article="a" name="dead war golem">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="9089" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -23191,7 +23191,7 @@
 		<attribute key="weight" value="40" />
 	</item>
 	<item id="9591" article="the" name="remains of a wisp">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="8118" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -23286,7 +23286,7 @@
 	</item>
 	<item id="9607" article="a" name="dead medusa">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="9608" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -23854,7 +23854,7 @@
 	</item>
 	<item id="10190" article="a" name="dead draken warmaster">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10191" />
 		<attribute key="containersize" value="28" />
 	</item>
@@ -23989,7 +23989,7 @@
 	</item>
 	<item id="10221" article="a" name="dead killer caiman">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10222" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -24266,7 +24266,7 @@
 	</item>
 	<item id="10333" article="a" name="dead gnarlhound">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10330" />
 		<attribute key="containersize" value="7" />
 	</item>
@@ -24346,7 +24346,7 @@
 	</item>
 	<item id="10355" article="a" name="dead lizard high guard">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10352" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -24366,7 +24366,7 @@
 	</item>
 	<item id="10359" article="a" name="dead lizard legionnaire">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10356" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -24386,7 +24386,7 @@
 	</item>
 	<item id="10363" article="a" name="dead lizard dragon priest">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10360" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -24406,7 +24406,7 @@
 	</item>
 	<item id="10367" article="a" name="dead lizard zaogun">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10364" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -24426,7 +24426,7 @@
 	</item>
 	<item id="10371" article="a" name="dead lizard chosen">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10368" />
 		<attribute key="containersize" value="38" />
 	</item>
@@ -24437,7 +24437,7 @@
 		<attribute key="containersize" value="15" />
 	</item>
 	<item id="10383" name="dead eternal guardian">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10382" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -24596,7 +24596,7 @@
 	</item>
 	<item id="10393" article="a" name="dead wailing widow">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10394" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -24622,7 +24622,7 @@
 	</item>
 	<item id="10399" article="a" name="dead draken spellweaver">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10400" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -24749,7 +24749,7 @@
 	</item>
 	<item id="10430" article="a" name="dead terramite">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10431" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -24821,7 +24821,7 @@
 	</item>
 	<item id="10445" article="a" name="slain ghastly dragon">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10446" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -24888,7 +24888,7 @@
 	</item>
 	<item id="10458" article="a" name="dead lancer beetle">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="10459" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -25685,7 +25685,7 @@
 	</item>
 	<item id="11571" article="a" name="dead brimstone bug">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="11572" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -25960,7 +25960,7 @@
 	</item>
 	<item id="11653" article="a" name="dead draken elite">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="11654" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -26038,7 +26038,7 @@
 	</item>
 	<item id="11667" article="a" name="dead draken abomination">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="11668" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -26078,7 +26078,7 @@
 		<attribute key="classification" value="2" />
 	</item>
 	<item id="11675" article="a" name="dissolved souleater">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="11676" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -26500,7 +26500,7 @@
 	</item>
 	<item id="12058" article="a" name="dead crystal wolf">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12069" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -26871,7 +26871,7 @@
 	</item>
 	<item id="12321" article="a" name="dead boar">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12322" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -26913,7 +26913,7 @@
 	</item>
 	<item id="12329" article="a" name="dead draptor">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12330" />
 		<attribute key="containersize" value="16" />
 	</item>
@@ -26947,7 +26947,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="12336" article="a" name="slain undead cavebear">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12333" />
 		<attribute key="containersize" value="16" />
 	</item>
@@ -26968,7 +26968,7 @@
 	</item>
 	<item id="12340" article="a" name="dead midnight panther">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12337" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -26989,7 +26989,7 @@
 	</item>
 	<item id="12344" article="a" name="dead crustacea gigantica">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12341" />
 		<attribute key="containersize" value="16" />
 	</item>
@@ -27083,19 +27083,19 @@
 	</item>
 	<item id="12494" article="a" name="dead iron servant">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12497" />
 		<attribute key="containersize" value="22" />
 	</item>
 	<item id="12495" article="a" name="dead golden servant">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12500" />
 		<attribute key="containersize" value="22" />
 	</item>
 	<item id="12496" article="a" name="dead diamond servant">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12503" />
 		<attribute key="containersize" value="22" />
 	</item>
@@ -27159,7 +27159,7 @@
 	<item id="12511" name="ornate canopic jar">
 	</item>
 	<item id="12512" article="a" name="dead sandstone scorpion">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12513" />
 		<attribute key="containersize" value="22" />
 	</item>
@@ -27188,7 +27188,7 @@
 	</item>
 	<item id="12520" article="a" name="dead donkey">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12521" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -27209,19 +27209,19 @@
 	</item>
 	<item id="12524" article="a" name="dead white deer">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12527" />
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="12525" article="a" name="dead insectoid">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12536" />
 		<attribute key="containersize" value="44" />
 	</item>
 	<item id="12526" article="a" name="dead slug">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12533" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -27287,7 +27287,7 @@
 	</item>
 	<item id="12539" article="a" name="dead dromedary">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12530" />
 		<attribute key="containersize" value="22" />
 	</item>
@@ -27407,7 +27407,7 @@
 	</item>
 	<item id="12595" article="a" name="dead yielothax">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12596" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -27513,7 +27513,7 @@
 		<attribute key="containersize" value="22" />
 	</item>
 	<item id="12659" article="a" name="dead askarak demon">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12828" />
 		<attribute key="containersize" value="22" />
 	</item>
@@ -27633,7 +27633,7 @@
 		</attribute>
 	</item>
 	<item id="12684" article="a" name="dead deepling">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12685" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -27666,7 +27666,7 @@
 	</item>
 	<item id="12717" article="a" name="dead thornfire wolf">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12718" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -27919,17 +27919,17 @@
 		<attribute key="weight" value="2000" />
 	</item>
 	<item id="12821" article="a" name="dead askarak lord">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12663" />
 		<attribute key="containersize" value="8" />
 	</item>
 	<item id="12822" article="a" name="dead askarak prince">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12831" />
 		<attribute key="containersize" value="8" />
 	</item>
 	<item id="12823" article="a" name="dead shaburak lord">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12660" />
 		<attribute key="containersize" value="8" />
 	</item>
@@ -27995,12 +27995,12 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="12837" article="a" name="dead clay guardian">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12839" />
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="12838" name="unholy ashes">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="12840" />
 		<attribute key="containersize" value="8" />
 	</item>
@@ -28332,7 +28332,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="13774" article="a" name="dead deepling spellsinger">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="13771" />
 		<attribute key="containersize" value="48" />
 		<attribute key="weight" value="2000" />
@@ -28376,12 +28376,12 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="13800" article="a" name="dead Obujos">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="13797" />
 		<attribute key="containersize" value="24" />
 	</item>
 	<item id="13801" article="a" name="dead Tanjis">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="13802" />
 		<attribute key="containersize" value="24" />
 	</item>
@@ -28408,7 +28408,7 @@
 		<attribute key="weight" value="50" />
 	</item>
 	<item id="13845" article="a" name="dead lady bug">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="13846" />
 		<attribute key="containersize" value="18" />
 	</item>
@@ -28447,7 +28447,7 @@
 	</item>
 	<item id="13853" article="a" name="dead calamary">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="13854" />
 		<attribute key="containersize" value="18" />
 		<attribute key="weight" value="6300" />
@@ -28471,7 +28471,7 @@
 	</item>
 	<item id="13857" article="a" name="dead jellyfish">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="13858" />
 		<attribute key="containersize" value="18" />
 		<attribute key="weight" value="6300" />
@@ -28489,7 +28489,7 @@
 	</item>
 	<item id="13860" article="a" name="dead shark">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="13861" />
 		<attribute key="containersize" value="18" />
 		<attribute key="weight" value="6300" />
@@ -28518,7 +28518,7 @@
 	</item>
 	<item id="13865" article="a" name="dead crawler">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="13866" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -28637,7 +28637,7 @@
 	</item>
 	<item id="13973" article="a" name="dead swarmer">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="13970" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -28670,7 +28670,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="13983" article="a" name="dead waspoid">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="13984" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -30274,7 +30274,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="15868" article="a" name="dead armadile">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="15869" />
 		<attribute key="containersize" value="50" />
 	</item>
@@ -30293,7 +30293,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="15872" article="a" name="dead humongous fungus">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="15873" />
 		<attribute key="containersize" value="50" />
 	</item>
@@ -30336,7 +30336,7 @@
 	<item fromid="15898" toid="15905" article="a" name="strange pedestal">
 	</item>
 	<item id="15906" article="a" name="dead weeper">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="15907" />
 		<attribute key="containersize" value="25" />
 	</item>
@@ -30396,7 +30396,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="15991" article="a" name="dead magma crawler">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="15992" />
 		<attribute key="containersize" value="50" />
 	</item>
@@ -30442,7 +30442,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="16067" article="a" name="dead Abyssador">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="16068" />
 		<attribute key="containersize" value="25" />
 	</item>
@@ -30462,7 +30462,7 @@
 	</item>
 	<item id="16071" article="a" name="dead lost berserker">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="16072" />
 		<attribute key="containersize" value="50" />
 	</item>
@@ -30482,7 +30482,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="16075" article="a" name="dead cliff strider">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="16076" />
 		<attribute key="containersize" value="25" />
 	</item>
@@ -30501,7 +30501,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="16079" article="a" name="dead ironblight">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="16080" />
 		<attribute key="containersize" value="25" />
 	</item>
@@ -30521,7 +30521,7 @@
 	</item>
 	<item id="16083" article="a" name="dead hideous fungus">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="16084" />
 		<attribute key="containersize" value="50" />
 	</item>
@@ -30980,7 +30980,7 @@
 		<attribute key="containersize" value="25" />
 	</item>
 	<item id="16149" article="a" name="dead gnomevil">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="16150" />
 		<attribute key="containersize" value="25" />
 	</item>
@@ -31159,7 +31159,7 @@
 		</attribute>
 	</item>
 	<item id="16176" article="a" name="dead crystal golem">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="16177" />
 		<attribute key="containersize" value="25" />
 	</item>
@@ -31217,7 +31217,7 @@
 	</item>
 	<item id="16193" article="a" name="dead wiggler">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="16190" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -31238,7 +31238,7 @@
 	</item>
 	<item id="16197" article="a" name="dead crystalcrusher">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="16194" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -31765,31 +31765,31 @@
 	</item>
 	<item id="17425" article="a" name="dead drillworm">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="17430" />
 		<attribute key="containersize" value="30" />
 	</item>
 	<item id="17426" article="a" name="dead emerald damselfly">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="17433" />
 		<attribute key="containersize" value="15" />
 	</item>
 	<item id="17427" article="a" name="dead salamander">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="17436" />
 		<attribute key="containersize" value="15" />
 	</item>
 	<item id="17428" article="a" name="dead marsh stalker">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="17439" />
 		<attribute key="containersize" value="15" />
 	</item>
 	<item id="17429" article="a" name="dead pigeon">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="17442" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -31865,13 +31865,13 @@
 	</item>
 	<item id="17445" article="a" name="dead corym charlatan">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="17448" />
 		<attribute key="containersize" value="15" />
 	</item>
 	<item id="17446" article="a" name="dead corym skirmisher">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="17451" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -32064,7 +32064,7 @@
 	</item>
 	<item id="17622" article="a" name="dead swampling">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="17623" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -32134,7 +32134,7 @@
 	</item>
 	<item id="17683" article="a" name="dead lost basher">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="17687" />
 		<attribute key="containersize" value="44" />
 	</item>
@@ -32260,7 +32260,7 @@
 	</item>
 	<item id="17718" article="a" name="dead lost thrower">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="17719" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -32835,7 +32835,7 @@
 	</item>
 	<item id="18042" article="a" name="dead amazon">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18043" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -32857,7 +32857,7 @@
 	</item>
 	<item id="18046" article="a" name="dead assassin">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18047" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -32879,7 +32879,7 @@
 	</item>
 	<item id="18050" article="a" name="dead bandit">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18051" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -32901,7 +32901,7 @@
 	</item>
 	<item id="18054" article="a" name="dead barbarian bloodwalker">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18055" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -32923,7 +32923,7 @@
 	</item>
 	<item id="18058" article="a" name="dead barbarian brutetamer">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18059" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -32945,7 +32945,7 @@
 	</item>
 	<item id="18062" article="a" name="dead barbarian headsplitter">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18063" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -32967,7 +32967,7 @@
 	</item>
 	<item id="18066" article="a" name="dead barbarian skullhunter">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18067" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -32989,7 +32989,7 @@
 	</item>
 	<item id="18070" article="a" name="dead crazed beggar">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18071" />
 		<attribute key="containersize" value="50" />
 	</item>
@@ -33011,7 +33011,7 @@
 	</item>
 	<item id="18074" article="a" name="dead black knight">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18075" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33033,7 +33033,7 @@
 	</item>
 	<item id="18078" article="a" name="dead crypt defiler">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18079" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33055,7 +33055,7 @@
 	</item>
 	<item id="18082" article="a" name="dead dark apprentice">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18083" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -33077,7 +33077,7 @@
 	</item>
 	<item id="18086" article="a" name="dead dark magician">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18087" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -33099,7 +33099,7 @@
 	</item>
 	<item id="18090" article="a" name="dead monk">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18091" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33137,7 +33137,7 @@
 	</item>
 	<item id="18097" article="a" name="dead deadeye devious">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18094" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33165,7 +33165,7 @@
 	</item>
 	<item id="18102" article="a" name="dead doomsday cultist">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18103" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33209,7 +33209,7 @@
 	</item>
 	<item id="18110" article="a" name="slain enlightened cultist">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18111" />
 		<attribute key="containersize" value="60" />
 	</item>
@@ -33231,7 +33231,7 @@
 	</item>
 	<item id="18114" article="a" name="dead feverish citizen">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18115" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33253,7 +33253,7 @@
 	</item>
 	<item id="18118" article="a" name="dead fury">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18119" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33275,7 +33275,7 @@
 	</item>
 	<item id="18122" article="a" name="dead gang member">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18123" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33297,7 +33297,7 @@
 	</item>
 	<item id="18126" article="a" name="dead gladiator">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18127" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -33319,7 +33319,7 @@
 	</item>
 	<item id="18130" article="a" name="dead grave robber">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18131" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33444,7 +33444,7 @@
 	</item>
 	<item id="18153" name="dead jesse the wicked">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18150" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33466,7 +33466,7 @@
 	</item>
 	<item id="18157" name="dead lethal lissy">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18154" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33510,7 +33510,7 @@
 	</item>
 	<item id="18165" article="a" name="dead man in the cave">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18162" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33532,7 +33532,7 @@
 	</item>
 	<item id="18169" article="a" name="dead midnight warrior">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18166" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33553,7 +33553,7 @@
 	</item>
 	<item id="18173" name="dead morik the gladiator">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18170" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33595,7 +33595,7 @@
 	</item>
 	<item id="18181" article="a" name="dead nomad">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18178" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33616,7 +33616,7 @@
 	</item>
 	<item id="18185" article="a" name="dead nomad">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18182" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33682,7 +33682,7 @@
 	</item>
 	<item id="18197" article="a" name="dead pirate corsair">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18194" />
 		<attribute key="containersize" value="50" />
 	</item>
@@ -33791,7 +33791,7 @@
 	</item>
 	<item id="18217" name="dead robby the reckless">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18214" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33813,7 +33813,7 @@
 	</item>
 	<item id="18221" name="dead ron the ripper">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18218" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -33835,7 +33835,7 @@
 	</item>
 	<item id="18225" name="dead smuggler baron silvertoe">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18222" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34033,7 +34033,7 @@
 	</item>
 	<item id="18261" name="dead xenia">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18258" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34055,7 +34055,7 @@
 	</item>
 	<item id="18265" article="the" name="remains of Yakchal">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18262" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -34077,7 +34077,7 @@
 	</item>
 	<item id="18269" article="a" name="dead yalahari">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18266" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34099,7 +34099,7 @@
 	</item>
 	<item id="18273" article="a" name="dead zarabustor">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18270" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34143,7 +34143,7 @@
 	</item>
 	<item id="18281" article="a" name="dead dark monk">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18278" />
 		<attribute key="containersize" value="50" />
 	</item>
@@ -34165,7 +34165,7 @@
 	</item>
 	<item id="18285" article="a" name="dead fernfang">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18282" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34187,7 +34187,7 @@
 	</item>
 	<item id="18289" name="dead hemming">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18286" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34209,7 +34209,7 @@
 	</item>
 	<item id="18293" name="dead necropharus">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18290" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34231,7 +34231,7 @@
 	</item>
 	<item id="18297" name="dead rukor zad">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18294" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34281,7 +34281,7 @@
 	</item>
 	<item id="18306" article="a" name="dead yaga the crone">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18307" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34351,7 +34351,7 @@
 	</item>
 	<item id="18318" article="a" name="dead firestarter">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18316" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34372,7 +34372,7 @@
 	</item>
 	<item id="18322" article="a" name="dead nomad">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18319" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34394,7 +34394,7 @@
 	</item>
 	<item id="18326" name="dead doomhowl">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18323" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34760,14 +34760,14 @@
 	</item>
 	<item id="18952" article="a" name="dead nightfiend">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18949" />
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="60000" />
 	</item>
 	<item id="18953" article="a" name="slain pale count">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18954" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -34803,13 +34803,13 @@
 	</item>
 	<item id="18961" article="a" name="slain vampire viscount">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18958" />
 		<attribute key="containersize" value="15" />
 	</item>
 	<item id="18962" article="a" name="dead gravedigger">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18963" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -34830,7 +34830,7 @@
 	</item>
 	<item id="18966" article="a" name="dead elder wyrm">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18967" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -34851,7 +34851,7 @@
 	</item>
 	<item id="18970" article="a" name="dead Tyrn">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18971" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -34872,7 +34872,7 @@
 	</item>
 	<item id="18974" article="a" name="dead the welter">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18975" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34893,7 +34893,7 @@
 	</item>
 	<item id="18978" article="a" name="dead white pale">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18979" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34914,7 +34914,7 @@
 	</item>
 	<item id="18982" article="a" name="dead weakened shlorg">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="18983" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -34969,7 +34969,7 @@
 	</item>
 	<item id="19042" article="a" name="dead forest fury">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="19046" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -35004,7 +35004,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="19049" article="a" name="dead tarnished spirit">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="19052" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -35014,7 +35014,7 @@
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="19051" article="a" name="dead enraged soul">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="19055" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -35167,7 +35167,7 @@
 	</item>
 	<item id="19103" article="a" name="dead noble lion">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="19104" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -35220,7 +35220,7 @@
 	</item>
 	<item id="19117" article="a" name="dead wilting leaf golem">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="19118" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -35891,7 +35891,7 @@
 	</item>
 	<item id="20058" article="a" name="dead shock head">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20059" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -36559,7 +36559,7 @@
 	</item>
 	<item id="20144" article="a" name="dead sight of surrender">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20145" />
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="60000" />
@@ -36598,7 +36598,7 @@
 	</item>
 	<item id="20151" article="a" name="dead guzzlemaw">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20148" />
 		<attribute key="containersize" value="40" />
 		<attribute key="weight" value="55000" />
@@ -36621,7 +36621,7 @@
 	</item>
 	<item id="20155" article="a" name="dead silencer">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20152" />
 		<attribute key="containersize" value="40" />
 		<attribute key="weight" value="55000" />
@@ -36644,7 +36644,7 @@
 	</item>
 	<item id="20159" article="a" name="dead chocking fear">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20156" />
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="55000" />
@@ -36667,7 +36667,7 @@
 	</item>
 	<item id="20163" article="a" name="dead terrorsleep">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20160" />
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="55000" />
@@ -36704,7 +36704,7 @@
 	</item>
 	<item id="20174" article="a" name="dead retching horror">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20171" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -36821,7 +36821,7 @@
 	</item>
 	<item id="20215" article="a" name="dead demon outcast">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20212" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -36859,7 +36859,7 @@
 	</item>
 	<item id="20233" article="a" name="dead frazzlemaw">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20234" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -37284,7 +37284,7 @@
 	<item fromid="20953" toid="20971" article="a" name="slime">
 	</item>
 	<item id="20972" article="a" name="dead glooth golem">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20973" />
 		<attribute key="containersize" value="38" />
 	</item>
@@ -37303,7 +37303,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="20976" article="a" name="dead metal gargoyle">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20977" />
 		<attribute key="containersize" value="28" />
 	</item>
@@ -37322,7 +37322,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="20980" article="a" name="dead blood beast">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20981" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -37341,7 +37341,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="20984" article="a" name="dead rustheap golem">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20985" />
 		<attribute key="containersize" value="40" />
 	</item>
@@ -37360,7 +37360,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="20988" article="a" name="dead glooth anemone">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20989" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -37399,7 +37399,7 @@
 	</item>
 	<item id="20996" article="a" name="dead moohtant">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="20997" />
 		<attribute key="containersize" value="50" />
 	</item>
@@ -37420,7 +37420,7 @@
 	</item>
 	<item id="21000" article="a" name="dead minotaur amazon">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21001" />
 		<attribute key="containersize" value="25" />
 	</item>
@@ -37441,7 +37441,7 @@
 	</item>
 	<item id="21004" article="a" name="dead execowtioner">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21005" />
 		<attribute key="containersize" value="50" />
 	</item>
@@ -37508,7 +37508,7 @@
 	</item>
 	<item id="21095" article="a" name="dead minotaur hunter">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21096" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -37532,7 +37532,7 @@
 	</item>
 	<item id="21099" article="a" name="dead worm priestess">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21100" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -37567,7 +37567,7 @@
 		<attribute key="decayTo" value="21105" />
 	</item>
 	<item id="21108" article="the" name="remains of an glooth blob">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21109" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -37577,7 +37577,7 @@
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="21110" article="the" name="remains of a rot elemental">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21111" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -37591,7 +37591,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="21113" article="the" name="dead devourer">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21114" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -38433,7 +38433,7 @@
 	</item>
 	<item id="21446" article="a" name="dead woodling">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21447" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -38454,7 +38454,7 @@
 	</item>
 	<item id="21450" article="a" name="dead meadow strider">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21451" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -38475,7 +38475,7 @@
 	</item>
 	<item id="21454" article="a" name="dead dawnfly">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21455" />
 		<attribute key="containersize" value="15" />
 	</item>
@@ -38975,7 +38975,7 @@
 	</item>
 	<item id="21882" article="a" name="dead glooth bandit">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21884" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -38996,7 +38996,7 @@
 	</item>
 	<item id="21888" article="a" name="dead glooth brigand">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21889" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -39028,7 +39028,7 @@
 	</item>
 	<item id="21893" article="a" name="dead seacrest serpent">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21894" />
 		<attribute key="containersize" value="36" />
 	</item>
@@ -39259,7 +39259,7 @@
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="21978" article="the" name="remains of a redeemed soul">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21980" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -39293,7 +39293,7 @@
 		<attribute key="weight" value="590" />
 	</item>
 	<item id="21983" article="the" name="dead gloom wolf">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21984" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -39312,12 +39312,12 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="21987" name="dead dawnfire asura">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21989" />
 		<attribute key="containersize" value="24" />
 	</item>
 	<item id="21988" name="dead midnight asura">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21992" />
 		<attribute key="containersize" value="24" />
 	</item>
@@ -39350,7 +39350,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="21995" name="dead omnivora">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="21996" />
 		<attribute key="containersize" value="24" />
 	</item>
@@ -39418,7 +39418,7 @@
 		<attribute key="weight" value="240" />
 	</item>
 	<item id="22010" article="a" name="dead werebear">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="22011" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -39585,7 +39585,7 @@
 		<attribute key="containersize" value="30" />
 	</item>
 	<item id="22067" article="a" name="dead werebadger">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="22071" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -39703,7 +39703,7 @@
 		<attribute key="weight" value="2500" />
 	</item>
 	<item id="22089" article="the" name="remains of feroxa">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="22090" />
 		<attribute key="containersize" value="28" />
 	</item>
@@ -39931,7 +39931,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="22139" name="dead ogre shaman">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="22140" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -39950,7 +39950,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="22143" name="dead ogre brute">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="22144" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -39969,7 +39969,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="22147" name="dead ogre savage">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="22148" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -40838,7 +40838,7 @@
 	<item fromid="22740" toid="22741" name="culled clomp">
 	</item>
 	<item id="22742" name="dead clomp">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="22743" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -41115,7 +41115,7 @@
 		<attribute key="weight" value="390" />
 	</item>
 	<item id="22776" article="a" name="slain vexclaw">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="22777" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -41134,7 +41134,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="22780" article="a" name="slain grimeleech">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="22781" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -41514,7 +41514,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="23392" article="a" name="dead breach brood">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="23393" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -41599,7 +41599,7 @@
 		<attribute key="rotateto" value="23414" />
 	</item>
 	<item id="23412" article="a" name="dead reality reaver">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="23413" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -41873,7 +41873,7 @@
 		</attribute>
 	</item>
 	<item id="23478" article="a" name="dead dread intruder">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="23479" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -42245,7 +42245,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="23557" article="a" name="dead Dreadful Disruptor">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="23558" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -43337,7 +43337,7 @@
 	</item>
 	<item id="25065" article="a" name="dead Dragonking Zyrtarch">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25066" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -43353,7 +43353,7 @@
 	</item>
 	<item id="25068" article="a" name="dead shaper">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25069" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -43369,7 +43369,7 @@
 	</item>
 	<item id="25071" article="a" name="dead shaper matriarch">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25072" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -43385,7 +43385,7 @@
 	</item>
 	<item id="25074" name="remains of an orclops ravager">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25075" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -43404,7 +43404,7 @@
 	</item>
 	<item id="25078" name="remains of an orclops doomhauler">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25080" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -43433,7 +43433,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="25085" article="a" name="remains of time guardian">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25086" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -43535,13 +43535,13 @@
 		</item>
 	<item id="25185" name="dead ice dragon">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25189" />
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="25186" article="a" name="dead Dragon Warden">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25191" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -44302,7 +44302,7 @@
 	</item>
 	<item id="25807" article="a" name="dead nymph">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25806" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -44324,7 +44324,7 @@
 	</item>
 	<item id="25811" article="a" name="dead pixie">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25810" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -44346,7 +44346,7 @@
 	</item>
 	<item id="25815" article="a" name="dead faun">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25814" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -44368,7 +44368,7 @@
 	</item>
 	<item id="25819" article="a" name="dead boogy">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25818" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -44390,7 +44390,7 @@
 	</item>
 	<item id="25823" article="a" name="dead pooka">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25822" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -44412,7 +44412,7 @@
 	</item>
 	<item id="25827" article="a" name="dead twisted pooka">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25826" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -44434,7 +44434,7 @@
 	</item>
 	<item id="25831" name="feathers of a dead swan maiden">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25830" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -44479,7 +44479,7 @@
 	</item>
 	<item id="25846" article="a" name="dead minotaur idol">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25845" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -44502,7 +44502,7 @@
 	</item>
 	<item id="25866" article="a" name="dead the sandking">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="25865" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -46973,7 +46973,7 @@
 	</item>
 	<item id="27494" article="a" name="dead diremaw">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27495" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47041,7 +47041,7 @@
 	</item>
 	<item id="27517" article="a" name="dead fox">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27516" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47063,7 +47063,7 @@
 	</item>
 	<item id="27521" article="a" name="dead werefox">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27520" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47147,7 +47147,7 @@
 	</item>
 	<item id="27545" article="a" name="dead deepworm">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27544" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47174,7 +47174,7 @@
 	</item>
 	<item id="27555" article="a" name="dead tunnel tyrant">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27554" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47194,7 +47194,7 @@
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="27559" article="a" name="dead cave devourer">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27558" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47217,7 +47217,7 @@
 	</item>
 	<item id="27563" article="a" name="dead chasm spawn">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27562" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47318,7 +47318,7 @@
 	</item>
 	<item id="27613" name="dead Last Planegazer">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27612" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47391,7 +47391,7 @@
 	</item>
 	<item id="27633" name="dead The Baron From Below">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27632" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47413,7 +47413,7 @@
 	</item>
 	<item id="27637" name="dead The Count Of The Core">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27636" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47435,7 +47435,7 @@
 	</item>
 	<item id="27641" name="dead The Duke Of The Depths">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27640" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47458,7 +47458,7 @@
 	</item>
 	<item id="27646" article="a" name="dead mole">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27645" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47739,7 +47739,7 @@
 		<attribute key="weight" value="500" />
 	</item>
 	<item id="27707" article="a" name="dead cave spider">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27708" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47764,7 +47764,7 @@
 	</item>
 	<item id="27714" article="a" name="dead black vixen">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27715" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -47806,7 +47806,7 @@
 	</item>
 	<item id="27722" article="a" name="dead shadowpelt">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="27723" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -48344,7 +48344,7 @@
 	</item>
 	<item id="28578" article="a" name="slain animated feather">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28577" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -48365,7 +48365,7 @@
 	</item>
 	<item id="28582" article="a" name="dead brain squid">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28581" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -48386,7 +48386,7 @@
 	</item>
 	<item id="28586" article="a" name="slain flying book">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28585" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -48407,7 +48407,7 @@
 	</item>
 	<item id="28590" article="a" name="slain cursed book">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28589" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -48429,7 +48429,7 @@
 	</item>
 	<item id="28598" article="a" name="slain floating savant">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28597" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -48733,7 +48733,7 @@
 	</item>
 	<item id="28667" article="a" name="dead true frost flower asura">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28668" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -49160,7 +49160,7 @@
 	</item>
 	<item id="28726" article="a" name="dead grand commander soeren">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28727" />
 		<attribute key="containersize" value="28" />
 	</item>
@@ -49196,7 +49196,7 @@
 	</item>
 	<item id="28733" article="a" name="dead grand chaplain gaunder">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28732" />
 		<attribute key="containersize" value="28" />
 	</item>
@@ -49217,7 +49217,7 @@
 	</item>
 	<item id="28737" article="a" name="dead grand canon dominus">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28736" />
 		<attribute key="containersize" value="28" />
 	</item>
@@ -49250,7 +49250,7 @@
 	</item>
 	<item id="28754" article="a" name="dead burning book">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28753" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -49273,7 +49273,7 @@
 	</item>
 	<item id="28770" article="a" name="dead guardian of tales">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28769" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -49294,7 +49294,7 @@
 	</item>
 	<item id="28774" article="a" name="dead icecold book">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28773" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -49316,7 +49316,7 @@
 	</item>
 	<item id="28778" article="a" name="slain energetic book">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28777" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -49338,7 +49338,7 @@
 	</item>
 	<item id="28782" article="a" name="dead rage squid">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28781" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -49360,7 +49360,7 @@
 	</item>
 	<item id="28786" article="a" name="dead squid warden">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28785" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -49384,7 +49384,7 @@
 	</item>
 	<item id="28794" article="the" name="dead Blazing Rose">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28795" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -49426,7 +49426,7 @@
 	</item>
 	<item id="28802" article="the" name="dead Lily of Night">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="28803" />
 		<attribute key="containersize" value="24" />
 	</item>
@@ -50604,7 +50604,7 @@
 	</item>
 	<item id="30013" article="a" name="dead faceless bane">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30012" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -50625,7 +50625,7 @@
 	</item>
 	<item id="30017" article="a" name="dead malofur mangrinder">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30016" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -50647,7 +50647,7 @@
 	</item>
 	<item id="30022" article="a" name="dead plagueroot">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30021" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -50668,7 +50668,7 @@
 	</item>
 	<item id="30026" article="a" name="dead ripper spectre">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30025" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -50767,7 +50767,7 @@
 	</item>
 	<item id="30065" article="a" name="dead lumbering carnivor">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30064" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -50788,7 +50788,7 @@
 	</item>
 	<item id="30069" article="a" name="dead thanatursus">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30068" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -50809,7 +50809,7 @@
 	</item>
 	<item id="30073" article="a" name="dead arachnophobica">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30072" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -50830,7 +50830,7 @@
 	</item>
 	<item id="30077" article="a" name="dead crazed summer vanguard">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30076" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -50851,7 +50851,7 @@
 	</item>
 	<item id="30081" article="a" name="dead crazed summer rearguard">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30080" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -50905,7 +50905,7 @@
 	</item>
 	<item id="30099" article="a" name="dead spiky carnivor">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30098" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -50926,7 +50926,7 @@
 	</item>
 	<item id="30103" article="a" name="dead menacing carnivor">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30102" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -50985,7 +50985,7 @@
 	</item>
 	<item id="30133" article="a" name="dead insane siren">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30135" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -51073,7 +51073,7 @@
 	</item>
 	<item id="30151" name="dead Maxxenius">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30150" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -51094,7 +51094,7 @@
 	</item>
 	<item id="30155" name="dead Alptramun">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30154" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -51115,7 +51115,7 @@
 	</item>
 	<item id="30159" name="dead The Nightmare Beast">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30158" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -51136,7 +51136,7 @@
 	</item>
 	<item id="30163" article="a" name="dead burster spectre">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30162" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -51157,7 +51157,7 @@
 	</item>
 	<item id="30167" article="a" name="dead gazer spectre">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30166" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -51194,7 +51194,7 @@
 	</item>
 	<item id="30175" article="a" name="dead lacewing moth">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30174" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -51215,7 +51215,7 @@
 	</item>
 	<item id="30179" article="a" name="dead hibernal moth">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30178" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -51652,7 +51652,7 @@
 	</item>
 	<item id="30308" article="a" name="dead baleful bunny">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30307" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -51721,7 +51721,7 @@
 		<attribute key="containersize" value="10" />
 	</item>
 	<item id="30335" article="a" name="dead animated snowman">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="30334" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -52518,7 +52518,7 @@
 		<attribute key="containersize" value="32" />
 	</item>
 	<item id="31258" article="a" name="dead cart packed with gold">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31257" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -52663,7 +52663,7 @@
 	</item>
 	<item id="31307" article="a" name="dead gaffir">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31308" />
 	</item>
 	<item id="31308" article="a" name="dead gaffir">
@@ -52852,7 +52852,7 @@
 	</item>
 	<item id="31386" article="a" name="dead sphinx">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31385" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -52873,7 +52873,7 @@
 	</item>
 	<item id="31390" article="a" name="dead manticore">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31389" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -52894,7 +52894,7 @@
 	</item>
 	<item id="31394" article="a" name="dead lamassu">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31393" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -52915,7 +52915,7 @@
 	</item>
 	<item id="31398" article="a" name="dead gryphon">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31397" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -52937,7 +52937,7 @@
 	</item>
 	<item id="31405" article="a" name="dead adult goanna">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31404" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -52958,7 +52958,7 @@
 		<attribute key="containersize" value="32" />
 	</item>
 	<item id="31409" article="a" name="dead young goanna">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31408" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -52979,7 +52979,7 @@
 	</item>
 	<item id="31413" name="dead Urmahlullu The Weakened">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31412" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -53004,7 +53004,7 @@
 	</item>
 	<item id="31419" article="a" name="dead priestess of the wild sun">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31418" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -53025,7 +53025,7 @@
 	</item>
 	<item id="31423" article="a" name="dead black sphinx acolyte">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31422" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -53117,7 +53117,7 @@
 	</item>
 	<item id="31453" article="a" name="dead scarlett etzel">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31452" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -53293,7 +53293,7 @@
 	</item>
 	<item id="31527" article="a" name="dead ogre ruffian">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31526" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -53314,7 +53314,7 @@
 	</item>
 	<item id="31531" article="a" name="dead ogre rowdy">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31530" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -53335,7 +53335,7 @@
 	</item>
 	<item id="31535" article="a" name="dead ogre sage">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31534" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -53357,7 +53357,7 @@
 	</item>
 	<item id="31547" article="a" name="dead cobra assassin">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31546" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -53378,7 +53378,7 @@
 	</item>
 	<item id="31551" article="a" name="dead ugly monster">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31550" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -53661,7 +53661,7 @@
 	</item>
 	<item id="31599" article="a" name="dead lichwarrior">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31598" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -53681,7 +53681,7 @@
 		<attribute key="containersize" value="32" />
 	</item>
 	<item id="31611" article="a" name="dead king zelos">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31610" />
 		<attribute key="containersize" value="32" />
 	</item>
@@ -53811,7 +53811,7 @@
 	</item>
 	<item id="31635" article="a" name="dead cobra scout">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31636" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -53832,7 +53832,7 @@
 	</item>
 	<item id="31639" article="a" name="dead cobra vizier">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31640" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -53869,7 +53869,7 @@
 	</item>
 	<item id="31646" article="a" name="dead burning gladiator">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31645" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -53890,7 +53890,7 @@
 	</item>
 	<item id="31650" article="a" name="dead crypt warden">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31649" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -53911,7 +53911,7 @@
 	</item>
 	<item id="31654" name="dead Guard Captain Quaid">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31653" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -53932,7 +53932,7 @@
 	</item>
 	<item id="31658" article="a" name="dead feral sphinx">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31657" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -53953,7 +53953,7 @@
 	</item>
 	<item id="31662" article="a" name="dead earworm">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31661" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -54182,7 +54182,7 @@
 	</item>
 	<item id="31923" article="a" name="dead custodian">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="31922" />
 		<attribute key="containersize" value="10" />
 	</item>
@@ -54780,7 +54780,7 @@
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="32272" article="a" name="dead brain head">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="32271" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -55568,7 +55568,7 @@
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="32576" article="a" name="dead cerebellum">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="32575" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -55693,7 +55693,7 @@
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="32610" article="a" name="dead lost soul">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="32609" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -55905,7 +55905,7 @@
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="32702" article="a" name="dead pale worm">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="32701" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -55978,7 +55978,7 @@
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="32733" article="a" name="dead wormling">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="32732" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -55998,7 +55998,7 @@
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="32737" article="a" name="dead fear feaster">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="32736" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -56018,7 +56018,7 @@
 		<attribute key="containersize" value="20" />
 	</item>
 	<item id="32741" article="a" name="dead unwelcome">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="32740" />
 		<attribute key="containersize" value="20" />
 	</item>
@@ -56901,7 +56901,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33797" article="a" name="dead bony sea devil">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33796" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -56920,7 +56920,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33801" article="a" name="dead cloak of terror">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33800" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -56939,7 +56939,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33805" article="a" name="dead many faces">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33804" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -56958,7 +56958,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33809" article="a" name="dead branchy crawler">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33808" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -56977,7 +56977,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33813" article="a" name="dead vibrant phantom">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33812" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -56996,7 +56996,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33817" article="a" name="dead brachiodemon">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33816" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57015,7 +57015,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33821" article="a" name="dead werehyaena">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33820" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57034,7 +57034,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33825" article="a" name="dead werelion">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33824" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57057,7 +57057,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33859" article="a" name="dead goshnar's cruelty">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33858" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57076,7 +57076,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33863" article="a" name="dead goshnar's greed">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33862" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57095,7 +57095,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33867" article="a" name="dead goshnar's spite">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33866" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57114,7 +57114,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33871" article="a" name="dead goshnar's malice">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33870" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57133,7 +57133,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33875" article="a" name="dead goshnar's hatred">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33874" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57157,7 +57157,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33889" article="a" name="dead goshnars megalomania">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33888" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57186,7 +57186,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33897" article="a" name="dead rottem golem">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33896" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57205,7 +57205,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33901" article="a" name="dead infernal demon">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33900" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57224,7 +57224,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33905" article="a" name="dead turbulent elemental">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33904" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57243,7 +57243,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33909" article="a" name="dead courage leech">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33908" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57375,7 +57375,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33957" article="a" name="dead lion knight">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33956" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57394,7 +57394,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33961" article="a" name="dead lion archer">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33960" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57413,7 +57413,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33965" article="a" name="dead lion warlock">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33964" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57451,7 +57451,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33973" article="a" name="dead drume">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33972" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57470,7 +57470,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33977" article="a" name="dead usurper knight">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33976" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -57489,7 +57489,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="33981" article="a" name="dead usurper archer">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="33980" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -58225,7 +58225,7 @@
 		<attribute key="containersize" value="24" />
 	</item>
 	<item id="34121" article="a" name="dead capricious phantom">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="34120" />
 		<attribute key="containersize" value="24" />
 	</item>
@@ -58245,7 +58245,7 @@
 		<attribute key="containersize" value="24" />
 	</item>
 	<item id="34125" article="a" name="dead infernal phantom">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="34124" />
 		<attribute key="containersize" value="24" />
 	</item>
@@ -58285,7 +58285,7 @@
 		<attribute key="containersize" value="24" />
 	</item>
 	<item id="34133" article="a" name="dead mould phantom">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="34132" />
 		<attribute key="containersize" value="24" />
 	</item>
@@ -58639,12 +58639,12 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="34184" article="a" name="dead usurper warlock">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="34183" />
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="34185" article="a" name="dead werelioness">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="34186" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -58663,7 +58663,7 @@
 		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="34189" article="a" name="dead werehyaena shaman">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="34191" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -59459,7 +59459,7 @@
 	</item>
 	<item id="35358" article="a" name="dead exotic cave spider">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="35359" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -59501,7 +59501,7 @@
 	</item>
 	<item id="35372" article="a" name="dead pirat cutthroat">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="35371" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -59528,7 +59528,7 @@
 	</item>
 	<item id="35380" article="a" name="dead pirat scoundrel">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="35379" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -59873,7 +59873,7 @@
 	</item>
 	<item id="35690" article="a" name="dead exotic bat">
 		<attribute key="fluidsource" value="slime" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="35689" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -60641,7 +60641,7 @@
 		<attribute key="containersize" value="25" />
 	</item>
 	<item id="36612" article="a" name="dead the abomination">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="36611" />
 		<attribute key="containersize" value="25" />
 	</item>
@@ -61226,7 +61226,7 @@
 	</item>
 	<item id="36679" article="a" name="dead lavaworm">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="36678" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -61248,7 +61248,7 @@
 	</item>
 	<item id="36684" article="a" name="dead tremendous tyrant">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="36683" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -61270,7 +61270,7 @@
 	</item>
 	<item id="36688" article="a" name="dead varnished diremaw">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="36687" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -61292,7 +61292,7 @@
 	</item>
 	<item id="36692" article="a" name="dead streaked devourer">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="36691" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -61314,7 +61314,7 @@
 	</item>
 	<item id="36696" article="a" name="dead eyeless devourer">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="36695" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -61336,7 +61336,7 @@
 	</item>
 	<item id="36701" article="a" name="dead blemished spawn">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="36700" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -61378,7 +61378,7 @@
 	</item>
 	<item id="36719" article="a" name="dead afflicted strider">
 		<attribute key="fluidsource" value="blood" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="36718" />
 		<attribute key="containersize" value="30" />
 	</item>
@@ -61513,7 +61513,7 @@
 	<item id="36764" article="a" name="dead lavafungus">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="36763" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="36765" article="a" name="dead cave chimera">
@@ -61535,7 +61535,7 @@
 	<item id="36768" article="a" name="dead cave chimera">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="36767" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="36769" name="lavaworm spike roots">
@@ -61641,7 +61641,7 @@
 	<item id="36800" article="a" name="dead girtablilu warrior">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="36799" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="36801" article="a" name="dead bashmu">
@@ -61663,7 +61663,7 @@
 	<item id="36804" article="a" name="dead bashmu">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="36803" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="36805" article="a" name="carnisylvan finger">
@@ -61760,7 +61760,7 @@
 	<item id="36843" article="a" name="dead brainstealer">
 		<attribute key="containerSize" value="25" />
 		<attribute key="decayTo" value="36842" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 	</item>
 	<item id="36844" article="a" name="dead magma bubble">
 		<attribute key="decayTo" value="0" />
@@ -61779,7 +61779,7 @@
 	<item id="36847" article="a" name="dead magma bubble">
 		<attribute key="containerSize" value="25" />
 		<attribute key="decayTo" value="36846" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 	</item>
 	<item id="36865" article="a" name="plushie of a murmillion">
 		<attribute key="wrapableto" value="23398" />
@@ -61826,7 +61826,7 @@
 	<item id="36881" article="a" name="dead hulking carnisylvan">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="36880" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="36882" article="a" name="dead carnisylvan sapling">
@@ -61848,7 +61848,7 @@
 	<item id="36885" article="a" name="dead carnisylvan sapling">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="36884" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="36887" article="a" name="dead poisonous carnisylvan">
@@ -61871,7 +61871,7 @@
 	<item id="36890" article="a" name="dead poisonous carnisylvan">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="36889" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="36891" article="a" name="dead dark carnisylvan">
@@ -62118,7 +62118,7 @@
 	<item id="36963" article="a" name="dead venerable girtablilu">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="36964" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="36964" article="a" name="dead venerable girtablilu">
@@ -62142,7 +62142,7 @@
 	<item id="36967" article="a" name="dead juvenile bashmu">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="36968" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="36968" article="a" name="dead juvenile bashmu">
@@ -62188,7 +62188,7 @@
 	<item id="36982" article="a" name="dead Neferi the Spy">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="36983" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="36983" article="a" name="dead Neferi the Spy">
@@ -64901,7 +64901,7 @@
 	<item id="39204" article="a" name="dead parder">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39203" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39205" article="a" name="dead jungle moa">
@@ -64922,7 +64922,7 @@
 	<item id="39208" article="a" name="dead jungle moa">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39207" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39209" article="a" name="dead two-headed turtle">
@@ -64943,7 +64943,7 @@
 	<item id="39212" article="a" name="dead two-headed turtle">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39211" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39214" article="a" name="dead corrupt naga">
@@ -64964,7 +64964,7 @@
 	<item id="39217" article="a" name="dead corrupt naga">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39216" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39218" article="a" name="dead rogue naga">
@@ -64985,7 +64985,7 @@
 	<item id="39221" article="a" name="dead rogue naga">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39220" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39222" article="a" name="dead naga archer">
@@ -65006,7 +65006,7 @@
 	<item id="39225" article="a" name="dead naga archer">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39224" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39226" article="a" name="dead naga warrior">
@@ -65116,7 +65116,7 @@
 	<item id="39275" article="a" name="dead sulphider">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39274" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39276" article="a" name="dead sulphur spouter">
@@ -65137,7 +65137,7 @@
 	<item id="39279" article="a" name="dead sulphur spouter">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39278" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39280" article="a" name="dead gore horn">
@@ -65158,7 +65158,7 @@
 	<item id="39283" article="a" name="dead gore horn">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39282" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39284" article="a" name="dead sabretooth">
@@ -65179,7 +65179,7 @@
 	<item id="39287" article="a" name="dead sabretooth">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39286" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39288" article="a" name="dead emerald tortoise">
@@ -65200,7 +65200,7 @@
 	<item id="39291" article="a" name="dead emerald tortoise">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39290" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39292" article="a" name="dead undertaker">
@@ -65221,7 +65221,7 @@
 	<item id="39295" article="a" name="dead undertaker">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39294" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39296" article="a" name="dead nighthunter">
@@ -65242,7 +65242,7 @@
 	<item id="39299" article="a" name="dead nighthunter">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39298" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39300" article="a" name="dead hulking prehemoth">
@@ -65263,7 +65263,7 @@
 	<item id="39303" article="a" name="dead hulking prehemoth">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39302" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39304" article="a" name="dead stalking stalk">
@@ -65284,7 +65284,7 @@
 	<item id="39307" article="a" name="dead stalking stalk">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39306" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39308" article="a" name="dead fungosaurus">
@@ -65305,7 +65305,7 @@
 	<item id="39311" article="a" name="dead fungosaurus">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39310" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39312" article="a" name="dead mantosaurus">
@@ -65326,7 +65326,7 @@
 	<item id="39315" article="a" name="dead mantosaurus">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39314" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39316" article="a" name="dead headpecker">
@@ -65347,7 +65347,7 @@
 	<item id="39319" article="a" name="dead headpecker">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39318" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39320" article="a" name="dead noxious ripptor">
@@ -65368,7 +65368,7 @@
 	<item id="39323" article="a" name="dead noxious ripptor">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39322" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39324" article="a" name="dead gorerilla">
@@ -65389,7 +65389,7 @@
 	<item id="39327" article="a" name="dead gorerilla">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39326" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39328" article="a" name="dead shrieking cry-stal">
@@ -65410,7 +65410,7 @@
 	<item id="39331" article="a" name="dead shrieking cry-stal">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39330" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39332" article="a" name="dead mercurial menace">
@@ -65431,7 +65431,7 @@
 	<item id="39335" article="a" name="dead mercurial menace">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39334" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39336" article="a" name="damselfly wing">
@@ -65466,7 +65466,7 @@
 	<item id="39344" article="a" name="dead foam stalker">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39343" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item fromid="39351" toid="39352" article="a" name="closed door">
@@ -65494,7 +65494,7 @@
 	<item id="39366" article="a" name="dead makara">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39365" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item fromid="39369" toid="39371" name="mossy floor" />
@@ -65901,7 +65901,7 @@
 	<item id="39530" article="a" name="dead the primal menace">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="39529" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="39531" name="omnious device" />
@@ -66695,7 +66695,7 @@
 		</attribute>
 		<attribute key="classification" value="4" />
 	</item>
-	<item id="40599" article="a" name="dormant stone">
+	<item id="40599" article="a" name="dormant orb">
 		<attribute key="description" value="Use it on a revealed item to empty one filled open slot, picked at random. It always works." />
 		<attribute key="weight" value="50" />
 	</item>
@@ -66719,7 +66719,7 @@
 	<item id="42053" article="a" name="dead iks">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="42052" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="42054" article="a" name="dead iks">
@@ -66742,7 +66742,7 @@
 	<item id="42057" article="a" name="dead iks">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="42056" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="42058" article="a" name="dead iks">
@@ -66765,7 +66765,7 @@
 	<item id="42061" article="a" name="dead iks">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="42060" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="42062" article="a" name="dead iks">
@@ -66788,7 +66788,7 @@
 	<item id="42065" article="a" name="dead iks">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="42064" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="42066" name="Ahau's remains">
@@ -66811,7 +66811,7 @@
 	<item id="42069" name="Ahau's remains">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="42072" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="42070" article="a" name="dead cursed ape">
@@ -66834,7 +66834,7 @@
 	<item id="42073" article="a" name="dead cursed ape">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="42072" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="42075" article="a" name="puddle of goo">
@@ -66861,7 +66861,7 @@
 	<item id="42210" article="a" name="dead crape man">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="42209" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="42211" article="a" name="dead liodile">
@@ -66884,7 +66884,7 @@
 	<item id="42214" article="a" name="dead liodile">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="42213" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="42215" article="a" name="dead boar man">
@@ -66907,7 +66907,7 @@
 	<item id="42218" article="a" name="dead boar man">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="42217" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="42219" article="a" name="dead harpy">
@@ -66930,7 +66930,7 @@
 	<item id="42222" article="a" name="dead harpy">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="42221" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="42223" article="a" name="dead carnivostrich">
@@ -66953,7 +66953,7 @@
 	<item id="42226" article="a" name="dead carnivostrich">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="42225" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="42227" article="a" name="dead rhindeer">
@@ -66976,7 +66976,7 @@
 	<item id="42230" article="a" name="dead rhindeer">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="42229" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="42247" article="a" name="dead monster">
@@ -67555,7 +67555,7 @@
 	<item id="43555" article="a" name="dead mycobiontic beetle">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43554" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43556" article="a" name="dead meandering mushroom">
@@ -67578,7 +67578,7 @@
 	<item id="43559" article="a" name="dead meandering mushroom">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43558" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43560" article="a" name="dead darklight construct">
@@ -67624,7 +67624,7 @@
 	<item id="43567" article="a" name="dead converter">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43566" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43568" article="a" name="dead darklight matter">
@@ -67647,7 +67647,7 @@
 	<item id="43571" article="a" name="dead darklight matter">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43570" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43572" article="a" name="dead oozing corpus">
@@ -67670,7 +67670,7 @@
 	<item id="43575" article="a" name="dead oozing corpus">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43574" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43576" article="a" name="dead oozing carcass">
@@ -67693,7 +67693,7 @@
 	<item id="43579" article="a" name="dead oozing carcass">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43578" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43580" article="a" name="dead darklight emitter">
@@ -67716,7 +67716,7 @@
 	<item id="43583" article="a" name="dead darklight emitter">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43582" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43667" article="a" name="dead elder bloodjaw">
@@ -67734,7 +67734,7 @@
 	<item id="43669" article="a" name="dead elder bloodjaw">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43668" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43729" name="werecrocodile tongue">
@@ -67802,7 +67802,7 @@
 	<item id="43754" article="a" name="dead werecrocodile">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43753" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43755" article="a" name="dead werepanther">
@@ -67825,7 +67825,7 @@
 	<item id="43758" article="a" name="dead werepanther">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43757" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43764" article="a" name="dead feral werecrocodile">
@@ -67848,7 +67848,7 @@
 	<item id="43767" article="a" name="dead feral werecrocodile">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43766" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43810" article="a" name="large seashell" />
@@ -67877,7 +67877,7 @@
 	<item id="43816" article="a" name="dead bloated man-maggot">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43815" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43817" article="a" name="dead rotten man-maggots">
@@ -67900,7 +67900,7 @@
 	<item id="43820" article="a" name="dead rotten man-maggots">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43819" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43821" article="a" name="dead walking pillar">
@@ -67923,7 +67923,7 @@
 	<item id="43824" article="a" name="dead walking pillar">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43823" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43825" article="a" name="dead wandering pillar">
@@ -67946,7 +67946,7 @@
 	<item id="43828" article="a" name="dead wandering pillar">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43827" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43829" article="a" name="dead sopping carcass">
@@ -67967,7 +67967,7 @@
 	<item id="43832" article="a" name="dead sopping carcass">
 		<attribute key="containerSize" value="8" />
 		<attribute key="decayTo" value="43831" />
-		<attribute key="duration" value="5" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="slime" />
 	</item>
 	<item id="43833" article="a" name="dead sopping corpus">
@@ -67988,7 +67988,7 @@
 	<item id="43836" article="a" name="dead sopping corpus">
 		<attribute key="containerSize" value="8" />
 		<attribute key="decayTo" value="43835" />
-		<attribute key="duration" value="5" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="slime" />
 	</item>
 	<item id="43837" article="a" name="dead darklight source">
@@ -68011,7 +68011,7 @@
 	<item id="43840" article="a" name="dead darklight source">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43839" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43841" article="a" name="dead darklight striker">
@@ -68034,7 +68034,7 @@
 	<item id="43844" article="a" name="dead darklight striker">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="43843" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="43846" article="a" name="decayed finger bone">
@@ -68889,7 +68889,7 @@
 	<item id="44039" article="a" name="dead ayana the crimson curse">
 		<attribute key="containerSize" value="30" />
 		<attribute key="decayTo" value="44038" />
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="fluidSource" value="blood" />
 	</item>
 	<item id="44064" article="an" name="training shield">
@@ -74243,7 +74243,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="49990" article="a" name="dead spellreaper inferniarch">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="49989" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -74262,7 +74262,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="49994" article="a" name="dead hellhunter inferniarch">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="49993" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -74281,7 +74281,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="49998" article="a" name="dead brinebrute inferniarch">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="49997" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -74300,7 +74300,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="50002" article="a" name="dead sineater inferniarch">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="50001" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -74319,7 +74319,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="50006" article="a" name="dead broodrider inferniarch">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="50005" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -74338,7 +74338,7 @@
 		<attribute key="containersize" value="48" />
 	</item>
 	<item id="50010" article="a" name="dead gorger inferniarch">
-		<attribute key="duration" value="10" />
+		<attribute key="duration" value="3" />
 		<attribute key="decayTo" value="50009" />
 		<attribute key="containersize" value="48" />
 	</item>
@@ -76264,7 +76264,7 @@
 	<item id="51237" article="a" name="voodoo mask">
 		<attribute key="wrapableto" value="23398" />
 		</item>
-	<item id="51259" article="a" name="shaping stone">
+	<item id="51259" article="a" name="shaping orb">
 		<attribute key="description" value="Use it on a revealed item to fill one open slot with a random bonus. It always works." />
 		<attribute key="weight" value="50" />
 	</item>

@@ -14,7 +14,7 @@ local function creatureSayCallback(cid, type, msg)
 		return false
 	end
 	local player = Player(cid)
-	local items = {[1] = 2190, [2] = 2182}
+	local items = {[1] = 3074, [2] = 3066} -- sorcerer: wand of vortex, druid: snakebite rod
 	local itemId = items[player:getVocation():getBase():getId()]
 	if msgcontains(msg, 'first rod') or msgcontains(msg, 'first wand') then
 		if player:isMage() then

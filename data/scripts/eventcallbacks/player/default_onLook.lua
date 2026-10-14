@@ -65,7 +65,34 @@ local function appendDecayInfo(description, item, itemType)
 	return description
 end
 
+-- Signs lie under decoration. The map often stacks a plain scenery item
+-- (grass, debris, ...) on top of a sign, and "look" reports the top item, so
+-- players read "You see grass." instead of what the sign says. When the item
+-- looked at is fixed scenery with no text, and a readable item with text sits
+-- on the same tile, describe that item instead.
+local function findSignUnder(thing)
+	if not thing:isItem() then
+		return nil
+	end
+	local itemType = thing:getType()
+	if itemType:isContainer() or itemType:isPickupable()
+		or thing:hasAttribute(ITEM_ATTRIBUTE_TEXT) or thing:getActionId() ~= 0 or thing:getUniqueId() > 0 then
+		return nil
+	end
+	local tile = thing:getTile()
+	if not tile then
+		return nil
+	end
+	for _, item in ipairs(tile:getItems() or {}) do
+		if item ~= thing and item:hasAttribute(ITEM_ATTRIBUTE_TEXT) and item:getAttribute(ITEM_ATTRIBUTE_TEXT) ~= "" then
+			return item
+		end
+	end
+	return nil
+end
+
 event.onLook = function(self, thing, position, distance, description)
+	thing = findSignUnder(thing) or thing
 	local minDist = 3
 	if thing:isCreature() and thing:isNpc() and distance <= minDist then
 		self:say("hi", TALKTYPE_PRIVATE_PN, false, thing)
