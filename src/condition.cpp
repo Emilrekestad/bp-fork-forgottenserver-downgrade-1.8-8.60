@@ -714,10 +714,12 @@ bool ConditionAttributes::setParam(ConditionParam_t param, int32_t value)
 	bool ret = ConditionGeneric::setParam(param, value);
 
 	switch (param) {
+		// Knight Claws 2026-11-21: fist is the fourth melee skill, so melee buffs raise it too.
 		case CONDITION_PARAM_SKILL_MELEE: {
 			skills[SKILL_CLUB] = value;
 			skills[SKILL_AXE] = value;
 			skills[SKILL_SWORD] = value;
+			skills[SKILL_FIST] = value;
 			return true;
 		}
 
@@ -725,6 +727,7 @@ bool ConditionAttributes::setParam(ConditionParam_t param, int32_t value)
 			skillsPercent[SKILL_CLUB] = value;
 			skillsPercent[SKILL_AXE] = value;
 			skillsPercent[SKILL_SWORD] = value;
+			skillsPercent[SKILL_FIST] = value;
 			return true;
 		}
 

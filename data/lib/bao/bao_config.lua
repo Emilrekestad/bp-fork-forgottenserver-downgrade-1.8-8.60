@@ -46,27 +46,25 @@ BaoConfig.TierOrder = {
 }
 
 BaoConfig.Ranks = {
-	-- (!) masteriesRequired must stay BELOW the number of hunts whose minRank
-	-- is less than this rank's id — mastery count can only ever be drawn from
-	-- hunts you have already unlocked, so a threshold above that number makes
-	-- the rank mathematically unreachable and silently kills every tier above
-	-- it. The audit found exactly that: rank 5 asked for 45 against 44
-	-- reachable hunts, and rank 6 for 65 against 55, which locked away 17
-	-- hunts, four story chapters, two shop tiers and both endgame reward
-	-- pools. bao_rank.lua asserts this at startup now; if you retune a
-	-- threshold or add a tier, read that warning rather than guessing.
-	--
-	-- The ratios below preserve the original curve's intent (each rank asks
-	-- for a progressively larger share of what is available: 43%, 47%, 59%,
-	-- 78%, 86%, 95%) while leaving real headroom at the top two.
-	{ id = 0, name = "Stray",              repThreshold = 0,       masteriesRequired = 0,  storyChapter = 0 },
-	{ id = 1, name = "Tracker",            repThreshold = 2500,    masteriesRequired = 3,  storyChapter = 1 },
-	{ id = 2, name = "Hunter",             repThreshold = 15000,   masteriesRequired = 13, storyChapter = 2 },
-	{ id = 3, name = "Veteran",            repThreshold = 60000,   masteriesRequired = 27, storyChapter = 3 },
-	{ id = 4, name = "Beast Slayer",       repThreshold = 200000,  masteriesRequired = 43, storyChapter = 5 },
-	{ id = 5, name = "Master Hunter",      repThreshold = 600000,  masteriesRequired = 61, storyChapter = 6 },
-	{ id = 6, name = "Legend of the Hunt", repThreshold = 1500000, masteriesRequired = 76, storyChapter = 8, finalBoss = nil },
+	-- One ladder (owner 2026-11-01): Trust. A player only ever sees "Trust 3",
+	-- which is rank id + 1, and a bar. repThreshold is the Trust total that
+	-- reaches the level. Reaching it is enough: there is no second requirement
+	-- and no trip to Bao. The internal names (rank, reputation, marks) and the
+	-- tier strings stay, because the database and the reward tables use them.
+	{ id = 0, repThreshold = 0 },
+	{ id = 1, repThreshold = 2500 },
+	{ id = 2, repThreshold = 15000 },
+	{ id = 3, repThreshold = 60000 },
+	{ id = 4, repThreshold = 200000 },
+	{ id = 5, repThreshold = 600000 },
 }
+
+BaoConfig.MaxRankId = 5
+
+-- The only name a rank has.
+function BaoConfig.trustName(rankId)
+	return "Trust " .. (rankId + 1)
+end
 
 -- Starter hunt set — one representative hunt per tier, real audited monsters
 -- (populated loot, live spawns, not rewardBoss uniques). Phase 10 expands
@@ -76,7 +74,7 @@ BaoConfig.Hunts = {
 
 	-- ── I - Doorstep · rank 0 · 24 hunts ──────────────────
 	["wolf_stray"] = {
-		tier = "I - Doorstep", displayName = "First Blood",
+		tier = "I - Doorstep",
 		kind = "single", target = "Wolf", requiredCount = 150,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -90,7 +88,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["troll_stray"] = {
-		tier = "I - Doorstep", displayName = "Trouble in the Hills",
+		tier = "I - Doorstep",
 		kind = "single", target = "Troll", requiredCount = 150,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -104,7 +102,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["orc_stray"] = {
-		tier = "I - Doorstep", displayName = "The Warband Grows",
+		tier = "I - Doorstep",
 		kind = "single", target = "Orc", requiredCount = 150,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -118,7 +116,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["skeleton_stray"] = {
-		tier = "I - Doorstep", displayName = "They Do Not Stay Buried",
+		tier = "I - Doorstep",
 		kind = "single", target = "Skeleton", requiredCount = 150,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -132,7 +130,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["dworc_venomsniper_stray"] = {
-		tier = "I - Doorstep", displayName = "Poison from the Dark",
+		tier = "I - Doorstep",
 		kind = "single", target = "Dworc Venomsniper", requiredCount = 150,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -146,7 +144,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["crocodile_stray"] = {
-		tier = "I - Doorstep", displayName = "Teeth in the Shallows",
+		tier = "I - Doorstep",
 		kind = "single", target = "Crocodile", requiredCount = 110,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -160,7 +158,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["rotworm_stray"] = {
-		tier = "I - Doorstep", displayName = "Work Beneath the Fields",
+		tier = "I - Doorstep",
 		kind = "single", target = "Rotworm", requiredCount = 150,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -174,7 +172,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["dworc_fleshhunter_stray"] = {
-		tier = "I - Doorstep", displayName = "The Small Cruel Ones",
+		tier = "I - Doorstep",
 		kind = "single", target = "Dworc Fleshhunter", requiredCount = 140,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -188,7 +186,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["marsh_stalker_stray"] = {
-		tier = "I - Doorstep", displayName = "Patience in the Reeds",
+		tier = "I - Doorstep",
 		kind = "single", target = "Marsh Stalker", requiredCount = 120,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -202,7 +200,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["minotaur_stray"] = {
-		tier = "I - Doorstep", displayName = "Bulls of the Labyrinth",
+		tier = "I - Doorstep",
 		kind = "single", target = "Minotaur", requiredCount = 120,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -216,7 +214,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["dworc_voodoomaster_stray"] = {
-		tier = "I - Doorstep", displayName = "Charms and Bad Intentions",
+		tier = "I - Doorstep",
 		kind = "single", target = "Dworc Voodoomaster", requiredCount = 150,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -230,7 +228,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["toad_stray"] = {
-		tier = "I - Doorstep", displayName = "Wet Work",
+		tier = "I - Doorstep",
 		kind = "single", target = "Toad", requiredCount = 90,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -244,7 +242,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["nomad_stray"] = {
-		tier = "I - Doorstep", displayName = "Nobody Owns the Desert",
+		tier = "I - Doorstep",
 		kind = "single", target = "Nomad", requiredCount = 80,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -258,7 +256,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["gnarlhound_stray"] = {
-		tier = "I - Doorstep", displayName = "The Pack at the Treeline",
+		tier = "I - Doorstep",
 		kind = "single", target = "Gnarlhound", requiredCount = 60,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -272,7 +270,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["minotaur_archer_stray"] = {
-		tier = "I - Doorstep", displayName = "Arrows in the Maze",
+		tier = "I - Doorstep",
 		kind = "single", target = "Minotaur Archer", requiredCount = 120,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -286,7 +284,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["ghoul_stray"] = {
-		tier = "I - Doorstep", displayName = "What Walks in the Graveyard",
+		tier = "I - Doorstep",
 		kind = "single", target = "Ghoul", requiredCount = 120,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -300,7 +298,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["kongra_stray"] = {
-		tier = "I - Doorstep", displayName = "Fury of the Ape King's Kin",
+		tier = "I - Doorstep",
 		kind = "single", target = "Kongra", requiredCount = 40,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -314,7 +312,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["tarantula_stray"] = {
-		tier = "I - Doorstep", displayName = "Eight Legs, No Mercy",
+		tier = "I - Doorstep",
 		kind = "single", target = "Tarantula", requiredCount = 50,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -328,7 +326,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["cyclops_stray"] = {
-		tier = "I - Doorstep", displayName = "One Eye, One Purpose",
+		tier = "I - Doorstep",
 		kind = "single", target = "Cyclops", requiredCount = 50,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -342,7 +340,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["gargoyle_stray"] = {
-		tier = "I - Doorstep", displayName = "Stone That Moves",
+		tier = "I - Doorstep",
 		kind = "single", target = "Gargoyle", requiredCount = 50,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -356,7 +354,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["mummy_stray"] = {
-		tier = "I - Doorstep", displayName = "Wrapped and Still Angry",
+		tier = "I - Doorstep",
 		kind = "single", target = "Mummy", requiredCount = 50,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -370,7 +368,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["mutated_human_stray"] = {
-		tier = "I - Doorstep", displayName = "They Were People Once",
+		tier = "I - Doorstep",
 		kind = "single", target = "Mutated Human", requiredCount = 50,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -384,7 +382,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["terramite_stray"] = {
-		tier = "I - Doorstep", displayName = "Under the Sand",
+		tier = "I - Doorstep",
 		kind = "single", target = "Terramite", requiredCount = 40,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -398,7 +396,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["mammoth_stray"] = {
-		tier = "I - Doorstep", displayName = "The Old Giants of the Ice",
+		tier = "I - Doorstep",
 		kind = "single", target = "Mammoth", requiredCount = 40,
 		repeatable = true, minRank = 0,
 		rewards = {
@@ -414,7 +412,7 @@ BaoConfig.Hunts = {
 
 	-- ── II - Outskirts · rank 1 · 18 hunts ──────────────────
 	["quara_mantassin_scout_tracker"] = {
-		tier = "II - Outskirts", displayName = "Scouts in the Shallows",
+		tier = "II - Outskirts",
 		kind = "single", target = "Quara Mantassin Scout", requiredCount = 200,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -428,7 +426,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["minotaur_mage_tracker"] = {
-		tier = "II - Outskirts", displayName = "Horns and Sorcery",
+		tier = "II - Outskirts",
 		kind = "single", target = "Minotaur Mage", requiredCount = 200,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -442,7 +440,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["gozzler_tracker"] = {
-		tier = "II - Outskirts", displayName = "Greedy Little Things",
+		tier = "II - Outskirts",
 		kind = "single", target = "Gozzler", requiredCount = 200,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -456,7 +454,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["quara_constrictor_scout_tracker"] = {
-		tier = "II - Outskirts", displayName = "Coils in the Current",
+		tier = "II - Outskirts",
 		kind = "single", target = "Quara Constrictor Scout", requiredCount = 140,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -470,7 +468,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["cyclops_smith_tracker"] = {
-		tier = "II - Outskirts", displayName = "The Forge in the Cave",
+		tier = "II - Outskirts",
 		kind = "single", target = "Cyclops Smith", requiredCount = 150,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -484,7 +482,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["orc_leader_tracker"] = {
-		tier = "II - Outskirts", displayName = "Cut the Head Off",
+		tier = "II - Outskirts",
 		kind = "single", target = "Orc Leader", requiredCount = 140,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -498,7 +496,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["elder_bonelord_tracker"] = {
-		tier = "II - Outskirts", displayName = "Too Many Eyes",
+		tier = "II - Outskirts",
 		kind = "single", target = "Elder Bonelord", requiredCount = 130,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -512,7 +510,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["ice_golem_tracker"] = {
-		tier = "II - Outskirts", displayName = "Cold That Walks",
+		tier = "II - Outskirts",
 		kind = "single", target = "Ice Golem", requiredCount = 170,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -526,7 +524,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["acolyte_of_the_cult_tracker"] = {
-		tier = "II - Outskirts", displayName = "Faith in the Wrong Thing",
+		tier = "II - Outskirts",
 		kind = "single", target = "Acolyte of the Cult", requiredCount = 170,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -540,7 +538,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["quara_predator_scout_tracker"] = {
-		tier = "II - Outskirts", displayName = "Hunters of the Deep Shelf",
+		tier = "II - Outskirts",
 		kind = "single", target = "Quara Predator Scout", requiredCount = 70,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -554,7 +552,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["mutated_rat_tracker"] = {
-		tier = "II - Outskirts", displayName = "The Sewers Changed Them",
+		tier = "II - Outskirts",
 		kind = "single", target = "Mutated Rat", requiredCount = 120,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -568,7 +566,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["necromancer_tracker"] = {
-		tier = "II - Outskirts", displayName = "Stop Him Raising More",
+		tier = "II - Outskirts",
 		kind = "single", target = "Necromancer", requiredCount = 110,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -582,7 +580,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["bonebeast_tracker"] = {
-		tier = "II - Outskirts", displayName = "Held Together By Spite",
+		tier = "II - Outskirts",
 		kind = "single", target = "Bonebeast", requiredCount = 130,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -596,7 +594,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["quara_pincher_scout_tracker"] = {
-		tier = "II - Outskirts", displayName = "Claws Below the Waterline",
+		tier = "II - Outskirts",
 		kind = "single", target = "Quara Pincher Scout", requiredCount = 80,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -610,7 +608,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["dragon_tracker"] = {
-		tier = "II - Outskirts", displayName = "Your First Dragon",
+		tier = "II - Outskirts",
 		kind = "single", target = "Dragon", requiredCount = 70,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -624,7 +622,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["ancient_scarab_tracker"] = {
-		tier = "II - Outskirts", displayName = "Older Than the Tombs",
+		tier = "II - Outskirts",
 		kind = "single", target = "Ancient Scarab", requiredCount = 70,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -638,7 +636,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["quara_hydromancer_scout_tracker"] = {
-		tier = "II - Outskirts", displayName = "They Call the Water",
+		tier = "II - Outskirts",
 		kind = "single", target = "Quara Hydromancer Scout", requiredCount = 60,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -652,7 +650,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["crystal_spider_tracker"] = {
-		tier = "II - Outskirts", displayName = "Webs of Glass",
+		tier = "II - Outskirts",
 		kind = "single", target = "Crystal Spider", requiredCount = 50,
 		repeatable = true, minRank = 1,
 		rewards = {
@@ -668,7 +666,7 @@ BaoConfig.Hunts = {
 
 	-- ── III - Far Roads · rank 2 · 22 hunts ──────────────────
 	["mutated_bat_hunter"] = {
-		tier = "III - Far Roads", displayName = "Wings from the Rot",
+		tier = "III - Far Roads",
 		kind = "single", target = "Mutated Bat", requiredCount = 300,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -683,7 +681,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["askarak_demon_hunter"] = {
-		tier = "III - Far Roads", displayName = "Small Demons, Real Ones",
+		tier = "III - Far Roads",
 		kind = "single", target = "Askarak Demon", requiredCount = 225,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -698,7 +696,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["blood_priest_hunter"] = {
-		tier = "III - Far Roads", displayName = "Their Altars Run Red",
+		tier = "III - Far Roads",
 		kind = "single", target = "Blood Priest", requiredCount = 300,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -713,7 +711,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["brimstone_bug_hunter"] = {
-		tier = "III - Far Roads", displayName = "They Bite Through Stone",
+		tier = "III - Far Roads",
 		kind = "single", target = "Brimstone Bug", requiredCount = 275,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -728,7 +726,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["giant_spider_hunter"] = {
-		tier = "III - Far Roads", displayName = "The Web Across the Road",
+		tier = "III - Far Roads",
 		kind = "single", target = "Giant Spider", requiredCount = 275,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -743,7 +741,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["quara_hydromancer_hunter"] = {
-		tier = "III - Far Roads", displayName = "Masters of the Tide",
+		tier = "III - Far Roads",
 		kind = "single", target = "Quara Hydromancer", requiredCount = 300,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -758,7 +756,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["massive_energy_elemental_hunter"] = {
-		tier = "III - Far Roads", displayName = "Lightning With a Shape",
+		tier = "III - Far Roads",
 		kind = "single", target = "Massive Energy Elemental", requiredCount = 300,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -773,7 +771,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["boogy_hunter"] = {
-		tier = "III - Far Roads", displayName = "What the Fey Sent",
+		tier = "III - Far Roads",
 		kind = "single", target = "Boogy", requiredCount = 275,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -788,7 +786,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["ogre_savage_hunter"] = {
-		tier = "III - Far Roads", displayName = "No Words, Only Clubs",
+		tier = "III - Far Roads",
 		kind = "single", target = "Ogre Savage", requiredCount = 250,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -803,7 +801,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["minotaur_cult_follower_hunter"] = {
-		tier = "III - Far Roads", displayName = "The Horned Faithful",
+		tier = "III - Far Roads",
 		kind = "single", target = "Minotaur Cult Follower", requiredCount = 225,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -818,7 +816,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["braindeath_hunter"] = {
-		tier = "III - Far Roads", displayName = "It Thinks. Do Not Let It.",
+		tier = "III - Far Roads",
 		kind = "single", target = "Braindeath", requiredCount = 275,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -833,7 +831,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["lizard_legionnaire_hunter"] = {
-		tier = "III - Far Roads", displayName = "The Zaoan Line",
+		tier = "III - Far Roads",
 		kind = "single", target = "Lizard Legionnaire", requiredCount = 250,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -848,7 +846,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["souleater_hunter"] = {
-		tier = "III - Far Roads", displayName = "It Takes More Than Your Life",
+		tier = "III - Far Roads",
 		kind = "single", target = "Souleater", requiredCount = 300,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -863,7 +861,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["lizard_dragon_priest_hunter"] = {
-		tier = "III - Far Roads", displayName = "They Pray to Dragons",
+		tier = "III - Far Roads",
 		kind = "single", target = "Lizard Dragon Priest", requiredCount = 250,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -878,7 +876,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["nightmare_scion_hunter"] = {
-		tier = "III - Far Roads", displayName = "Born of Bad Sleep",
+		tier = "III - Far Roads",
 		kind = "single", target = "Nightmare Scion", requiredCount = 250,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -893,7 +891,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["lizard_high_guard_hunter"] = {
-		tier = "III - Far Roads", displayName = "The Emperor's Wall",
+		tier = "III - Far Roads",
 		kind = "single", target = "Lizard High Guard", requiredCount = 190,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -908,7 +906,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["werebadger_hunter"] = {
-		tier = "III - Far Roads", displayName = "Small, Furious, Cursed",
+		tier = "III - Far Roads",
 		kind = "single", target = "Werebadger", requiredCount = 200,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -923,7 +921,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["lizard_zaogun_hunter"] = {
-		tier = "III - Far Roads", displayName = "Officers of the Scale",
+		tier = "III - Far Roads",
 		kind = "single", target = "Lizard Zaogun", requiredCount = 120,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -938,7 +936,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["werewolf_hunter"] = {
-		tier = "III - Far Roads", displayName = "Under a Full Moon",
+		tier = "III - Far Roads",
 		kind = "single", target = "Werewolf", requiredCount = 180,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -953,7 +951,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["lizard_magistratus_hunter"] = {
-		tier = "III - Far Roads", displayName = "They Pass Judgement",
+		tier = "III - Far Roads",
 		kind = "single", target = "Lizard Magistratus", requiredCount = 80,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -968,7 +966,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["lizard_noble_hunter"] = {
-		tier = "III - Far Roads", displayName = "Blood of the Scaled Court",
+		tier = "III - Far Roads",
 		kind = "single", target = "Lizard Noble", requiredCount = 80,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -983,7 +981,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["lizard_chosen_hunter"] = {
-		tier = "III - Far Roads", displayName = "Chosen For What, They Never Say",
+		tier = "III - Far Roads",
 		kind = "single", target = "Lizard Chosen", requiredCount = 110,
 		repeatable = true, minRank = 2,
 		rewards = {
@@ -1000,7 +998,7 @@ BaoConfig.Hunts = {
 
 	-- ── IV - Deep Country · rank 3 · 18 hunts ──────────────────
 	["nightmare_veteran"] = {
-		tier = "IV - Deep Country", displayName = "Ride Them Down",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Nightmare", requiredCount = 500,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1015,7 +1013,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["hydra_veteran"] = {
-		tier = "IV - Deep Country", displayName = "Cut One, Two Return",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Hydra", requiredCount = 500,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1030,7 +1028,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["werelioness_veteran"] = {
-		tier = "IV - Deep Country", displayName = "The Pride Hunts Back",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Werelioness", requiredCount = 500,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1045,7 +1043,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["white_lion_veteran"] = {
-		tier = "IV - Deep Country", displayName = "Snow and Teeth",
+		tier = "IV - Deep Country",
 		kind = "single", target = "White Lion", requiredCount = 500,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1060,7 +1058,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["destroyer_veteran"] = {
-		tier = "IV - Deep Country", displayName = "Engines of Ruin",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Destroyer", requiredCount = 400,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1075,7 +1073,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["behemoth_veteran"] = {
-		tier = "IV - Deep Country", displayName = "Big, Slow, Unbothered",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Behemoth", requiredCount = 375,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1090,7 +1088,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["hellspawn_veteran"] = {
-		tier = "IV - Deep Country", displayName = "Spawn of the Lower Pits",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Hellspawn", requiredCount = 425,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1105,7 +1103,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["pirat_artillerist_veteran"] = {
-		tier = "IV - Deep Country", displayName = "They Brought Cannons",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Pirat Artillerist", requiredCount = 500,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1120,7 +1118,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["stone_devourer_veteran"] = {
-		tier = "IV - Deep Country", displayName = "It Eats the Mountain",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Stone Devourer", requiredCount = 350,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1135,7 +1133,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["deepling_elite_veteran"] = {
-		tier = "IV - Deep Country", displayName = "The Deep Sends Its Best",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Deepling Elite", requiredCount = 475,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1150,7 +1148,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["serpent_spawn_veteran"] = {
-		tier = "IV - Deep Country", displayName = "Coils in the Old Forest",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Serpent Spawn", requiredCount = 500,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1165,7 +1163,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["draken_spellweaver_veteran"] = {
-		tier = "IV - Deep Country", displayName = "Scales and Spellwork",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Draken Spellweaver", requiredCount = 300,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1180,7 +1178,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["warlock_veteran"] = {
-		tier = "IV - Deep Country", displayName = "They Studied Too Long",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Warlock", requiredCount = 425,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1195,7 +1193,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["infernalist_veteran"] = {
-		tier = "IV - Deep Country", displayName = "He Opened the Wrong Door",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Infernalist", requiredCount = 400,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1210,7 +1208,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["medusa_veteran"] = {
-		tier = "IV - Deep Country", displayName = "Do Not Meet Her Eyes",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Medusa", requiredCount = 325,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1225,7 +1223,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["ghastly_dragon_veteran"] = {
-		tier = "IV - Deep Country", displayName = "The Ghastly Roads",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Ghastly Dragon", requiredCount = 190,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1240,7 +1238,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["demon_veteran"] = {
-		tier = "IV - Deep Country", displayName = "A Real Demon, Finally",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Demon", requiredCount = 180,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1255,7 +1253,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["undead_dragon_veteran"] = {
-		tier = "IV - Deep Country", displayName = "It Died and Kept Flying",
+		tier = "IV - Deep Country",
 		kind = "single", target = "Undead Dragon", requiredCount = 180,
 		repeatable = true, minRank = 3,
 		rewards = {
@@ -1272,7 +1270,7 @@ BaoConfig.Hunts = {
 
 	-- ── V - The Wilds · rank 4 · 19 hunts ──────────────────
 	["ripper_spectre_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "It Tears Without Hands",
+		tier = "V - The Wilds",
 		kind = "single", target = "Ripper Spectre", requiredCount = 900,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1287,7 +1285,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["retching_horror_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "Do Not Look Too Long",
+		tier = "V - The Wilds",
 		kind = "single", target = "Retching Horror", requiredCount = 900,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1302,7 +1300,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["arachnophobica_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "Every Fear at Once",
+		tier = "V - The Wilds",
 		kind = "single", target = "Arachnophobica", requiredCount = 900,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1317,7 +1315,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["crazed_summer_rearguard_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "The Summer Court Broke",
+		tier = "V - The Wilds",
 		kind = "single", target = "Crazed Summer Rearguard", requiredCount = 900,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1332,7 +1330,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["crazed_winter_rearguard_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "The Winter Court Followed",
+		tier = "V - The Wilds",
 		kind = "single", target = "Crazed Winter Rearguard", requiredCount = 900,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1347,7 +1345,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["mitmah_seer_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "They See You Coming",
+		tier = "V - The Wilds",
 		kind = "single", target = "Mitmah Seer", requiredCount = 900,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1362,7 +1360,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["feral_werecrocodile_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "Jaws of the Swamp",
+		tier = "V - The Wilds",
 		kind = "single", target = "Feral Werecrocodile", requiredCount = 775,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1377,7 +1375,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["ogre_sage_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "Old Ogres Are Worse",
+		tier = "V - The Wilds",
 		kind = "single", target = "Ogre Sage", requiredCount = 900,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1392,7 +1390,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["grim_reaper_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "He Has Come For Someone",
+		tier = "V - The Wilds",
 		kind = "single", target = "Grim Reaper", requiredCount = 900,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1407,7 +1405,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["hateful_soul_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "It Remembers Being Wronged",
+		tier = "V - The Wilds",
 		kind = "single", target = "Hateful Soul", requiredCount = 250,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1422,7 +1420,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["makara_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "The Thing in the Delta",
+		tier = "V - The Wilds",
 		kind = "single", target = "Makara", requiredCount = 900,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1437,7 +1435,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["orewalker_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "Iron That Walks",
+		tier = "V - The Wilds",
 		kind = "single", target = "Orewalker", requiredCount = 700,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1452,7 +1450,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["burster_spectre_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "It Comes Apart Loudly",
+		tier = "V - The Wilds",
 		kind = "single", target = "Burster Spectre", requiredCount = 775,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1467,7 +1465,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["young_goanna_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "The Sunlands Bite",
+		tier = "V - The Wilds",
 		kind = "single", target = "Young Goanna", requiredCount = 800,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1482,7 +1480,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["vexclaw_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "Claws in the Dark",
+		tier = "V - The Wilds",
 		kind = "single", target = "Vexclaw", requiredCount = 600,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1497,7 +1495,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["thanatursus_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "Bear-Shaped Nightmare",
+		tier = "V - The Wilds",
 		kind = "single", target = "Thanatursus", requiredCount = 700,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1512,7 +1510,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["deathling_spellsinger_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "Hymns of the Drowned Choir",
+		tier = "V - The Wilds",
 		kind = "single", target = "Deathling Spellsinger", requiredCount = 700,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1527,7 +1525,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["priestess_of_the_wild_sun_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "Their Sun Is Not Ours",
+		tier = "V - The Wilds",
 		kind = "single", target = "Priestess of the Wild Sun", requiredCount = 600,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1542,7 +1540,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["cliff_strider_beastslayer"] = {
-		tier = "V - The Wilds", displayName = "It Steps Over Mountains",
+		tier = "V - The Wilds",
 		kind = "single", target = "Cliff Strider", requiredCount = 525,
 		repeatable = true, minRank = 4,
 		rewards = {
@@ -1559,7 +1557,7 @@ BaoConfig.Hunts = {
 
 	-- ── VI - The Frontier · rank 5 · 14 hunts ──────────────────
 	["quara_plunderer_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "The Deep Comes Raiding",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Quara Plunderer", requiredCount = 1400,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1575,7 +1573,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["sulphur_spouter_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "It Breathes the Pit",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Sulphur Spouter", requiredCount = 1150,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1591,7 +1589,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["hellflayer_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "Flayers of the Infernal Gate",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Hellflayer", requiredCount = 1400,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1607,7 +1605,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["headpecker_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "Aim For the Legs",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Headpecker", requiredCount = 1350,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1623,7 +1621,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["hulking_prehemoth_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "Older Than the Mountains",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Hulking Prehemoth", requiredCount = 1050,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1639,7 +1637,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["gorerilla_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "The Canopy Screams",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Gorerilla", requiredCount = 1300,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1655,7 +1653,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["cursed_book_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "Do Not Read It",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Cursed Book", requiredCount = 1100,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1671,7 +1669,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["shrieking_cry_stal_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "The Sound Comes First",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Shrieking Cry-Stal", requiredCount = 1050,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1687,7 +1685,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["brachiodemon_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "The Many-Limbed Horror",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Brachiodemon", requiredCount = 875,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1703,7 +1701,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["infernal_demon_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "Herald of the Soul War",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Infernal Demon", requiredCount = 700,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1719,7 +1717,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["elite_pirat_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "The Best They Have",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Elite Pirat", requiredCount = 1100,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1735,7 +1733,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["many_faces_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "The Thousand Masks",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Many Faces", requiredCount = 725,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1751,7 +1749,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["distorted_phantom_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "Echoes That Should Not Be",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Distorted Phantom", requiredCount = 850,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1767,7 +1765,7 @@ BaoConfig.Hunts = {
 		},
 	},
 	["bony_sea_devil_masterhunter"] = {
-		tier = "VI - The Frontier", displayName = "Bones of the Drowned Court",
+		tier = "VI - The Frontier",
 		kind = "single", target = "Bony Sea Devil", requiredCount = 925,
 		repeatable = true, minRank = 5,
 		rewards = {
@@ -1783,6 +1781,11 @@ BaoConfig.Hunts = {
 		},
 	},
 }
+
+-- Owner 2026-11-02: a hunt is called what you kill, not a story title.
+for _, hunt in pairs(BaoConfig.Hunts) do
+	hunt.displayName = hunt.target
+end
 
 -- Each pool's `items` list is what rollRareTier (bao_reward.lua) actually
 -- rolls against and grants — a pool with several entries is itself a
@@ -1997,9 +2000,9 @@ BaoConfig.RewardPools = {
 --
 -- (!) Bao never grants a plain item. Anything that comes out of this table is
 -- rolled DORMANT (RarityStats.rollRarity(item, true)) -- unrevealed until the
--- player wakes it at a Dormant Shrine or with a Dormant Waker, and Bao already
--- sells the Dormancy Rune in his own shop. The hunt pays the Dormant, the shop
--- sells the way to open it, and the rarity system decides what it becomes.
+-- player reveals it with a Revealer Torch or at an imbuing shrine. The hunt
+-- pays the item, Surged monsters drop the Rune of Mystery that makes more of
+-- them, and the rarity system decides what it becomes.
 --
 -- `chance` is the percent of masteries that pay gear instead of supplies,
 -- doubled on a first mastery. `vocs` is the list of BASE vocation ids that may
@@ -2094,6 +2097,7 @@ BaoConfig.GearPools = {
 		{ id = 27650, class = 3, vocs = {4, 3} }, -- gnome shield (lvl 200)
 		{ id = 27450, class = 3, vocs = {4} }, -- slayer of destruction (lvl 200)
 		{ id = 27453, class = 3, vocs = {4} }, -- mace of destruction (lvl 200)
+		{ id = 50168, class = 3, vocs = {4} }, -- nunchaku of destruction (lvl 200)
 		{ id = 29422, class = 3, vocs = {4} }, -- winterblade (lvl 200)
 		{ id = 29421, class = 3, vocs = {4} }, -- summerblade (lvl 200)
 		{ id = 27458, class = 3, vocs = {2} }, -- rod of destruction (lvl 200)
@@ -2109,6 +2113,7 @@ BaoConfig.GearPools = {
 		{ id = 30396, class = 1, vocs = {4} }, -- cobra axe (lvl 220)
 		{ id = 30398, class = 1, vocs = {4} }, -- cobra sword (lvl 220)
 		{ id = 30395, class = 1, vocs = {4} }, -- cobra club (lvl 220)
+		{ id = 50167, class = 1, vocs = {4} }, -- cobra bo (lvl 220)
 		{ id = 34153, class = 1, vocs = {1, 2} }, -- lion spellbook (lvl 220)
 		{ id = 36670, class = 1, vocs = {1} }, -- eldritch cowl (lvl 250)
 		{ id = 36667, class = 1, vocs = {3} }, -- eldritch breeches (lvl 250)
@@ -2128,6 +2133,7 @@ BaoConfig.GearPools = {
 		{ id = 30399, class = 3, vocs = {1} }, -- cobra wand (lvl 270)
 		{ id = 34157, class = 3, vocs = {4} }, -- lion plate (lvl 270)
 		{ id = 34155, class = 3, vocs = {4} }, -- lion longsword (lvl 270)
+		{ id = 50162, class = 3, vocs = {4} }, -- lion claws (lvl 270)
 		{ id = 34150, class = 3, vocs = {3} }, -- lion longbow (lvl 270)
 		{ id = 28724, class = 3, vocs = {4} }, -- falcon battleaxe (lvl 300)
 		{ id = 28715, class = 4, vocs = {4, 3} }, -- falcon coif (lvl 300)
@@ -2136,6 +2142,7 @@ BaoConfig.GearPools = {
 		{ id = 28717, class = 4, vocs = {1} }, -- falcon wand (lvl 300)
 		{ id = 28716, class = 4, vocs = {2} }, -- falcon rod (lvl 300)
 		{ id = 28723, class = 4, vocs = {4} }, -- falcon longsword (lvl 300)
+		{ id = 50161, class = 4, vocs = {4} }, -- falcon sai (lvl 300)
 		{ id = 28719, class = 4, vocs = {4} }, -- falcon plate (lvl 300)
 	} },
 	["VII - World's End"] = { chance = 8, items = {
@@ -2153,6 +2160,7 @@ BaoConfig.GearPools = {
 		{ id = 34094, class = 3, vocs = {3} }, -- soulshell (lvl 400)
 		{ id = 34096, class = 3, vocs = {2} }, -- soulshroud (lvl 400)
 		{ id = 34083, class = 3, vocs = {4} }, -- soulshredder (lvl 400)
+		{ id = 50159, class = 3, vocs = {4} }, -- soulkamas (lvl 400)
 		{ id = 39147, class = 3, vocs = {4} }, -- spiritthorn armor (lvl 400)
 		{ id = 39148, class = 3, vocs = {4} }, -- spiritthorn helmet (lvl 400)
 		{ id = 34090, class = 3, vocs = {1} }, -- soultainter (lvl 400)
@@ -2161,6 +2169,8 @@ BaoConfig.GearPools = {
 		{ id = 43864, class = 4, vocs = {4} }, -- sanguine blade (lvl 600)
 		{ id = 43882, class = 4, vocs = {1} }, -- sanguine coil (lvl 600)
 		{ id = 43870, class = 4, vocs = {4} }, -- sanguine razor (lvl 600)
+		{ id = 50157, class = 4, vocs = {4} }, -- sanguine claws (lvl 600)
+		{ id = 50158, class = 5, vocs = {4} }, -- grand sanguine claws (lvl 600)
 	} },
 }
 

@@ -95,6 +95,7 @@ monster.loot = {
 	{ name = "cluster of solace", chance = 4620 },
 	{ name = "dead weight", chance = 14180 },
 	{ name = "hemp rope", chance = 14180 },
+	{ name = "dream matter", chance = 400 }, -- umbral upgrades (owner 2026-11-22)
 }
 
 monster.attacks = {

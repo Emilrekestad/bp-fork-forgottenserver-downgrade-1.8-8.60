@@ -97,6 +97,7 @@ monster.loot = {
 	{ name = "cluster of solace", chance = 8920 },
 	{ name = "frazzle tongue", chance = 15000 },
 	{ name = "frazzle skin", chance = 14000 },
+	{ name = "dream matter", chance = 400 }, -- umbral upgrades (owner 2026-11-22)
 }
 
 monster.attacks = {

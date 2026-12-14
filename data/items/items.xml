@@ -6208,7 +6208,7 @@
 	</item>
 	<item id="3087" article="a" name="power ring">
 		<attribute key="showduration" value="1" />
-		<attribute key="skillfist" value="6" />
+		<attribute key="skillfist" value="4" />
 		<attribute key="duration" value="1800" />
 		<attribute key="transformdeequipto" value="3050" />
 		<attribute key="decayTo" value="0" />
@@ -24513,13 +24513,14 @@
 		</attribute>
 	</item>
 	<item id="10389" article="a" name="traditional sai">
+		<attribute key="classification" value="3" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="physical" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="28" />
-		<attribute key="defense" value="15" />
+		<attribute key="attack" value="40" />
+		<attribute key="defense" value="21" />
 		<attribute key="weight" value="5000" />
-		<attribute key="imbuementslot" value="2">
+		<attribute key="imbuementslot" value="3">
+			<attribute key="elemental damage" value="3" />
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
@@ -24529,7 +24530,7 @@
 			<attribute key="level" value="30" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="10390" article="a" name="Zaoan sword">
@@ -24554,13 +24555,14 @@
 		</attribute>
 	</item>
 	<item id="10391" article="a" name="drachaku">
+		<attribute key="classification" value="2" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="41" />
-		<attribute key="defense" value="16" />
+		<attribute key="attack" value="51" />
+		<attribute key="defense" value="20" />
 		<attribute key="weight" value="6000" />
 		<attribute key="imbuementslot" value="2">
+			<attribute key="elemental damage" value="3" />
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
@@ -24570,7 +24572,7 @@
 			<attribute key="level" value="90" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="10392" article="a" name="twin hooks">
@@ -32384,23 +32386,17 @@
 		<attribute key="weight" value="70" />
 	</item>
 	<item id="17828" article="a" name="pair of iron fists">
+		<attribute key="classification" value="2" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="physical" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="40" />
-		<attribute key="defense" value="15" />
+		<attribute key="attack" value="51" />
+		<attribute key="defense" value="27" />
 		<attribute key="weight" value="4500" />
-		<attribute key="imbuementslot" value="2">
-			<attribute key="life leech" value="3" />
-			<attribute key="mana leech" value="3" />
-			<attribute key="critical hit" value="3" />
-			<attribute key="skillboost fist" value="3" />
-		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="80" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="17829" article="a" name="buckle">
@@ -42065,6 +42061,7 @@
 		<attribute key="showAttributes" value="1" />
 		<attribute key="absorbpercentphysical" value="5" />
 		<attribute key="skillclub" value="4" />
+		<attribute key="skillfist" value="4" />
 		<attribute key="skillaxe" value="4" />
 		<attribute key="skillsword" value="4" />
 		<attribute key="duration" value="1800" />
@@ -42148,6 +42145,7 @@
 		<attribute key="showAttributes" value="1" />
 		<attribute key="absorbpercentphysical" value="3" />
 		<attribute key="skillclub" value="3" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="skillaxe" value="3" />
 		<attribute key="skillsword" value="3" />
 		<attribute key="duration" value="1800" />
@@ -49035,6 +49033,7 @@
 		<attribute key="absorbpercentice" value="7" />
 		<attribute key="skilldist" value="3" />
 		<attribute key="skillclub" value="3" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="skillaxe" value="3" />
 		<attribute key="skillsword" value="3" />
 		<attribute key="armor" value="10" />
@@ -51955,6 +51954,7 @@
 		<attribute key="showAttributes" value="1" />
 		<attribute key="absorbpercentphysical" value="5" />
 		<attribute key="skillclub" value="1" />
+		<attribute key="skillfist" value="1" />
 		<attribute key="skillaxe" value="1" />
 		<attribute key="skillsword" value="1" />
 		<attribute key="armor" value="9" />
@@ -53474,6 +53474,7 @@
 		<attribute key="absorbpercentphysical" value="5" />
 		<attribute key="absorbpercentpoison" value="5" />
 		<attribute key="skillclub" value="2" />
+		<attribute key="skillfist" value="2" />
 		<attribute key="skillaxe" value="2" />
 		<attribute key="skillsword" value="2" />
 		<attribute key="armor" value="9" />
@@ -55729,6 +55730,7 @@
 		<attribute key="absorbpercentfire" value="2" />
 		<attribute key="skilldist" value="2" />
 		<attribute key="skillclub" value="2" />
+		<attribute key="skillfist" value="2" />
 		<attribute key="skillaxe" value="2" />
 		<attribute key="skillsword" value="2" />
 		<attribute key="armor" value="9" />
@@ -56498,6 +56500,7 @@
 		<attribute key="type" value="teleport" />
 		<attribute key="effect" value="teleport" />
 	</item>
+	<item fromid="33009" toid="33016" article="a" name="machine" />
 	<item fromid="33018" toid="33025" name="shrine" editorsuffix="(soul war quest)" />
 	<item fromid="33026" toid="33027" name="heart lamp">
 		<attribute key="wrapableto" value="23398" />
@@ -58125,6 +58128,7 @@
 		<attribute key="absorbpercentphysical" value="7" />
 		<attribute key="absorbpercentfire" value="5" />
 		<attribute key="skillclub" value="1" />
+		<attribute key="skillfist" value="1" />
 		<attribute key="skillaxe" value="1" />
 		<attribute key="skillsword" value="1" />
 		<attribute key="speed" value="15" />
@@ -58522,6 +58526,7 @@
 	<item id="34157" article="a" name="lion plate">
 		<attribute key="absorbpercentphysical" value="6" />
 		<attribute key="skillclub" value="3" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="skillaxe" value="3" />
 		<attribute key="skillsword" value="3" />
 		<attribute key="armor" value="17" />
@@ -64279,6 +64284,7 @@
 		<attribute key="skillsword" value="4" />
 		<attribute key="skillaxe" value="4" />
 		<attribute key="skillclub" value="4" />
+		<attribute key="skillfist" value="4" />
 		<attribute key="armor" value="20" />
 		<attribute key="weight" value="16000" />
 		<attribute key="imbuementslot" value="2">
@@ -64303,6 +64309,7 @@
 		<attribute key="skillsword" value="3" />
 		<attribute key="skillaxe" value="3" />
 		<attribute key="skillclub" value="3" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="armor" value="12" />
 		<attribute key="weight" value="4400" />
 		<attribute key="imbuementslot" value="2">
@@ -64717,6 +64724,7 @@
 		<attribute key="absorbpercentenergy" value="4" />
 		<attribute key="absorbpercentice" value="4" />
 		<attribute key="skillclub" value="3" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="skillaxe" value="3" />
 		<attribute key="skillsword" value="3" />
 		<attribute key="armor" value="2" />
@@ -65055,6 +65063,7 @@
 		<attribute key="absorbpercentphysical" value="7" />
 		<attribute key="absorbpercentice" value="15" />
 		<attribute key="skillclub" value="3" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="skillaxe" value="3" />
 		<attribute key="skillsword" value="3" />
 		<attribute key="transformDeEquipTo" value="39233" />
@@ -66562,6 +66571,7 @@
 		<attribute key="absorbpercentphysical" value="3" />
 		<attribute key="absorbpercentice" value="7" />
 		<attribute key="skillclub" value="1" />
+		<attribute key="skillfist" value="1" />
 		<attribute key="skillaxe" value="1" />
 		<attribute key="skillsword" value="1" />
 		<attribute key="armor" value="9" />
@@ -66586,6 +66596,7 @@
 		<attribute key="absorbpercentphysical" value="5" />
 		<attribute key="absorbpercentpoison" value="5" />
 		<attribute key="skillclub" value="2" />
+		<attribute key="skillfist" value="2" />
 		<attribute key="skillaxe" value="2" />
 		<attribute key="skillsword" value="2" />
 		<attribute key="armor" value="9" />
@@ -68399,6 +68410,7 @@
 		<attribute key="absorbpercentdeath" value="6" />
 		<attribute key="skillaxe" value="4" />
 		<attribute key="skillclub" value="4" />
+		<attribute key="skillfist" value="4" />
 		<attribute key="skillsword" value="4" />
 		<attribute key="armor" value="12" />
 		<attribute key="weight" value="3800" />
@@ -69026,6 +69038,7 @@
 		<attribute key="skillaxe" value="3" />
 		<attribute key="skillsword" value="3" />
 		<attribute key="skillclub" value="3" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="absorbpercentphysical" value="8" />
 		<attribute key="weight" value="15200" />
 		<attribute key="imbuementslot" value="2">
@@ -69196,6 +69209,7 @@
 		<attribute key="skillaxe" value="2" />
 		<attribute key="skillsword" value="2" />
 		<attribute key="skillclub" value="2" />
+		<attribute key="skillfist" value="2" />
 		<attribute key="absorbpercentphysical" value="4" />
 		<attribute key="absorbpercentenergy" value="2" />
 		<attribute key="weight" value="5100" />
@@ -73285,6 +73299,7 @@
 		<attribute key="skillsword" value="2" />
 		<attribute key="skillaxe" value="2" />
 		<attribute key="skillclub" value="2" />
+		<attribute key="skillfist" value="2" />
 		<attribute key="absorbpercentphysical" value="3" />
 		<attribute key="absorbpercentdeath" value="6" />
 		<attribute key="weight" value="2600" />
@@ -74684,13 +74699,13 @@
 	</item>
 	<item id="50157" article="a" name="sanguine claws">
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="earth" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="47" />
-		<attribute key="criticalhitchance" value="1000" />
-		<attribute key="magiclevelpoints" value="2" />
-		<attribute key="defense" value="21" />
-		<attribute key="skillfist" value="5" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementearth" value="46" />
+		<attribute key="manaleechamount" value="100" />
+		<attribute key="lifeleechamount" value="300" />
+		<attribute key="extradef" value="3" />
+		<attribute key="defense" value="32" />
+		<attribute key="skillfist" value="4" />
 		<attribute key="weight" value="7100" />
 		<attribute key="imbuementslot" value="3">
 			<attribute key="life leech" value="3" />
@@ -74702,25 +74717,26 @@
 			<attribute key="level" value="600" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 		<attribute key="augments" value="1">
-			<attribute key="sweeping takedown" value="base damage">
+			<attribute key="fierce berserk" value="base damage">
 				<attribute key="value" value="4"/>
 			</attribute>
 		</attribute>
 	</item>
 	<item id="50158" article="a" name="grand sanguine claws">
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="earth" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="47" />
-		<attribute key="defense" value="21" />
-		<attribute key="criticalhitchance" value="1000" />
-		<attribute key="magiclevelpoints" value="2" />
-		<attribute key="skillfist" value="5" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementearth" value="46" />
+		<attribute key="manaleechamount" value="100" />
+		<attribute key="lifeleechamount" value="300" />
+		<attribute key="extradef" value="3" />
+		<attribute key="defense" value="32" />
+		<attribute key="skillfist" value="4" />
 		<attribute key="weight" value="6900" />
-		<attribute key="imbuementslot" value="3">
+		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
@@ -74730,23 +74746,23 @@
 			<attribute key="level" value="600" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 		<attribute key="augments" value="1">
-			<attribute key="sweeping takedown" value="base damage">
+			<attribute key="fierce berserk" value="base damage">
 				<attribute key="value" value="8"/>
 			</attribute>
 		</attribute>
 	</item>
 	<item id="50159" article="a" name="soulkamas">
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
 		<attribute key="slotType" value="two-handed" />
+		<attribute key="attack" value="10" />
+		<attribute key="elementenergy" value="47" />
 		<attribute key="criticalhitchance" value="1000" />
-		<attribute key="attack" value="46" />
-		<attribute key="defense" value="21" />
+		<attribute key="defense" value="35" />
 		<attribute key="skillfist" value="5" />
-		<attribute key="magiclevelpoints" value="1" />
 		<attribute key="weight" value="8400" />
 		<attribute key="imbuementslot" value="3">
 			<attribute key="life leech" value="3" />
@@ -74758,17 +74774,16 @@
 			<attribute key="level" value="400" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="50160" article="a" name="naga katar">
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="earth" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="44" />
-		<attribute key="defense" value="21" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementearth" value="44" />
+		<attribute key="extradef" value="3" />
+		<attribute key="defense" value="31" />
 		<attribute key="skillfist" value="3" />
-		<attribute key="magiclevelpoints" value="1" />
 		<attribute key="weight" value="6000" />
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3" />
@@ -74780,20 +74795,21 @@
 			<attribute key="level" value="300" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50161" article="a" name="falcon sai">
+		<attribute key="classification" value="4" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="physical" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="lifeleechamount" value="1400" />
-		<attribute key="lifeleechchance" value="10000" />
-		<attribute key="attack" value="45" />
-		<attribute key="defense" value="20" />
-		<attribute key="skillfist" value="4" />
+		<attribute key="attack" value="52" />
+		<attribute key="absorbpercentenergy" value="7" />
+		<attribute key="extradef" value="3" />
+		<attribute key="defense" value="33" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="weight" value="8200" />
 		<attribute key="imbuementslot" value="2">
+			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
 			<attribute key="skillboost fist" value="3" />
@@ -74802,54 +74818,57 @@
 			<attribute key="level" value="300" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50162" article="a" name="lion claws">
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="criticalhitchance" value="1000" />
-		<attribute key="attack" value="45" />
-		<attribute key="defense" value="19" />
-		<attribute key="skillfist" value="4" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementenergy" value="44" />
+		<attribute key="extradef" value="2" />
+		<attribute key="defense" value="31" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="weight" value="7800" />
 		<attribute key="imbuementslot" value="2">
+			<attribute key="elemental damage" value="3" />
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
+			<attribute key="critical hit" value="3" />
 			<attribute key="skillboost fist" value="3" />
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="270" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50163" article="a" name="crude umbral katar">
+		<attribute key="classification" value="2" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="physical" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="41" />
-		<attribute key="defense" value="16" />
-		<attribute key="skillfist" value="1" />
+		<attribute key="attack" value="48" />
+		<attribute key="extradef" value="1" />
+		<attribute key="defense" value="24" />
 		<attribute key="weight" value="7900" />
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="75" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50164" article="an" name="umbral katar">
+		<attribute key="classification" value="3" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="physical" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="42" />
-		<attribute key="defense" value="17" />
-		<attribute key="skillfist" value="2" />
+		<attribute key="attack" value="50" />
+		<attribute key="extradef" value="2" />
+		<attribute key="defense" value="27" />
 		<attribute key="weight" value="7400" />
 		<attribute key="imbuementslot" value="1">
+			<attribute key="elemental damage" value="3" />
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
@@ -74859,18 +74878,19 @@
 			<attribute key="level" value="120" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50165" article="an" name="umbral master katar">
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="physical" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="43" />
-		<attribute key="defense" value="18" />
-		<attribute key="skillfist" value="3" />
+		<attribute key="attack" value="52" />
+		<attribute key="extradef" value="3" />
+		<attribute key="defense" value="30" />
+		<attribute key="skillfist" value="1" />
 		<attribute key="weight" value="6900" />
-		<attribute key="imbuementslot" value="2">
+		<attribute key="imbuementslot" value="1">
+			<attribute key="elemental damage" value="3" />
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
@@ -74880,53 +74900,55 @@
 			<attribute key="level" value="250" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50166" article="a" name="light jo staff">
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
 		<attribute key="slotType" value="two-handed" />
 		<attribute key="attack" value="10" />
-		<attribute key="defense" value="6" />
-		<attribute key="skillfist" value="1" />
+		<attribute key="defense" value="25" />
 		<attribute key="weight" value="1700" />
 		<attribute key="script" value="moveevent;weapon">
+			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="50167" article="a" name="cobra bo">
+		<attribute key="classification" value="4" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="earth" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="44" />
-		<attribute key="defense" value="20" />
-		<attribute key="skillfist" value="4" />
-		<attribute key="lifeleechchance" value="10000" />
-		<attribute key="lifeleechamount" value="1400" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementearth" value="48" />
+		<attribute key="extradef" value="2" />
+		<attribute key="defense" value="31" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="weight" value="5600" />
 		<attribute key="imbuementslot" value="2">
+			<attribute key="elemental damage" value="3" />
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
 			<attribute key="skillboost fist" value="3" />
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
-			<attribute key="level" value="250" />
+			<attribute key="level" value="220" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="50168" article="a" name="nunchaku of destruction">
+		<attribute key="classification" value="2" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="physical" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="42" />
-		<attribute key="defense" value="17" />
+		<attribute key="attack" value="52" />
+		<attribute key="defense" value="30" />
 		<attribute key="weight" value="7000" />
 		<attribute key="imbuementslot" value="3">
+			<attribute key="elemental damage" value="3" />
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
@@ -74936,17 +74958,17 @@
 			<attribute key="level" value="200" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="50169" article="an" name="eldritch crescent moon spade">
+		<attribute key="classification" value="4" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="44" />
-		<attribute key="defense" value="20" />
-		<attribute key="skillfist" value="2" />
-		<attribute key="magiclevelpoints" value="2" />
+		<attribute key="attack" value="6" />
+		<attribute key="elementenergy" value="50" />
+		<attribute key="defense" value="33" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="weight" value="8800" />
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3" />
@@ -74955,21 +74977,21 @@
 			<attribute key="skillboost fist" value="3" />
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
-			<attribute key="level" value="250" />
+			<attribute key="level" value="270" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="50170" article="a" name="gilded eldritch crescent moon spade">
-		<attribute key="description" value="Refined by the legendary artisan Gnomaurum" />
+		<attribute key="classification" value="4" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="44" />
-		<attribute key="defense" value="20" />
-		<attribute key="skillfist" value="2" />
-		<attribute key="magiclevelpoints" value="2" />
+		<attribute key="attack" value="6" />
+		<attribute key="elementenergy" value="50" />
+		<attribute key="defense" value="33" />
+		<attribute key="skillfist" value="3" />
+		<attribute key="description" value="Refined by the legendary artisan Gnomaurum" />
 		<attribute key="weight" value="8600" />
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3" />
@@ -74978,40 +75000,40 @@
 			<attribute key="skillboost fist" value="3" />
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
-			<attribute key="level" value="250" />
+			<attribute key="level" value="270" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="50171" article="a" name="jo staff">
+		<attribute key="classification" value="1" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="18" />
-		<attribute key="defense" value="12" />
-		<attribute key="skillfist" value="1" />
+		<attribute key="attack" value="26" />
+		<attribute key="defense" value="17" />
 		<attribute key="weight" value="3500" />
-		<attribute key="script" value="moveevent;weapon">
-			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+		<attribute key="imbuementslot" value="2">
+			<attribute key="elemental damage" value="3" />
+			<attribute key="life leech" value="3" />
+			<attribute key="mana leech" value="3" />
+			<attribute key="critical hit" value="3" />
+			<attribute key="skillboost fist" value="3" />
 		</attribute>
-		<attribute key="augments" value="1">
-			<attribute key="swift jab" value="critical extra damage">
-				<attribute key="value" value="10"/>
-			</attribute>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="unproperly" value="true" />
+			<attribute key="weaponType" value="fist" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="50176" article="a" name="depth claws">
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="42" />
-		<attribute key="defense" value="18" />
-		<attribute key="skillfist" value="2" />
-		<attribute key="magiclevelpoints" value="1" />
+		<attribute key="attack" value="51" />
+		<attribute key="extradef" value="3" />
+		<attribute key="defense" value="32" />
 		<attribute key="weight" value="6400" />
-		<attribute key="imbuementslot" value="2">
+		<attribute key="imbuementslot" value="1">
+			<attribute key="elemental damage" value="3" />
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
@@ -75021,53 +75043,54 @@
 			<attribute key="level" value="135" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
-		</attribute>
-		<attribute key="augments" value="1">
-			<attribute key="depth claws" value="base damage">
-				<attribute key="value" value="14"/>
-			</attribute>
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50181" article="a" name="pair of monk fists">
+		<attribute key="classification" value="1" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="physical" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="22" />
-		<attribute key="defense" value="14" />
-		<attribute key="skillfist" value="1" />
+		<attribute key="attack" value="27" />
+		<attribute key="defense" value="15" />
 		<attribute key="weight" value="1200" />
+		<attribute key="imbuementslot" value="2">
+			<attribute key="elemental damage" value="3" />
+			<attribute key="life leech" value="3" />
+			<attribute key="mana leech" value="3" />
+			<attribute key="critical hit" value="3" />
+			<attribute key="skillboost fist" value="3" />
+		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="10" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="50182" article="a" name="nunchaku">
+		<attribute key="classification" value="2" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="earth" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="32" />
-		<attribute key="defense" value="15" />
-		<attribute key="skillfist" value="1" />
+		<attribute key="attack" value="43" />
+		<attribute key="defense" value="27" />
 		<attribute key="weight" value="2500" />
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="40" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="50183" article="a" name="sai">
+		<attribute key="classification" value="2" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="38" />
-		<attribute key="defense" value="16" />
-		<attribute key="skillfist" value="1" />
+		<attribute key="attack" value="44" />
+		<attribute key="extradef" value="1" />
+		<attribute key="defense" value="24" />
 		<attribute key="weight" value="4900" />
-		<attribute key="imbuementslot" value="1">
+		<attribute key="imbuementslot" value="2">
+			<attribute key="elemental damage" value="3" />
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
@@ -75077,7 +75100,8 @@
 			<attribute key="level" value="60" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50184" name="mutant hide trousers">
@@ -75278,13 +75302,12 @@
 		<attribute key="weight" value="650" />
 	</item>
 	<item id="50239" article="a" name="amber kusarigama">
+		<attribute key="classification" value="4" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="physical" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="46" />
-		<attribute key="defense" value="20" />
-		<attribute key="skillfist" value="5" />
-		<attribute key="magiclevelpoints" value="1" />
+		<attribute key="attack" value="50" />
+		<attribute key="defense" value="34" />
+		<attribute key="skillfist" value="4" />
 		<attribute key="weight" value="8600" />
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3" />
@@ -75296,14 +75319,14 @@
 			<attribute key="level" value="330" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 		<attribute key="augments" value="2">
-			<attribute key="Devastating Knockout" value="critical extra damage">
-				<attribute key="value" value="14"/>
+			<attribute key="annihilation" value="cooldown">
+				<attribute key="value" value="8000" />
 			</attribute>
-			<attribute key="Devastating Knockout" value="cooldown">
-				<attribute key="value" value="12000" />
+			<attribute key="annihilation" value="critical extra damage">
+				<attribute key="value" value="14" />
 			</attribute>
 		</attribute>
 	</item>
@@ -75346,55 +75369,54 @@
 	</item>
 	<item id="50250" article="a" name="inferniarch claws">
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="45" />
-		<attribute key="defense" value="21" />
-		<attribute key="skillfist" value="4" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementenergy" value="44" />
+		<attribute key="extradef" value="3" />
+		<attribute key="defense" value="31" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="weight" value="8400" />
 		<attribute key="imbuementslot" value="2">
-			<attribute key="life leech" value="3" />
-			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
+			<attribute key="mana leech" value="3" />
+			<attribute key="life leech" value="3" />
 			<attribute key="skillboost fist" value="3" />
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="300" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50251" article="a" name="rending inferniarch claws">
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="criticalhitchance" value="1000" />
-		<attribute key="attack" value="45" />
-		<attribute key="defense" value="21" />
-		<attribute key="skillfist" value="4" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementenergy" value="44" />
+		<attribute key="extradef" value="3" />
+		<attribute key="defense" value="31" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="weight" value="8400" />
 		<attribute key="imbuementslot" value="1">
-			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
+			<attribute key="life leech" value="3" />
 			<attribute key="skillboost fist" value="3" />
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="300" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50252" article="a" name="draining inferniarch claws">
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="45" />
-		<attribute key="defense" value="21" />
-		<attribute key="skillfist" value="4" />
-		<attribute key="lifeleechchance" value="10000" />
-		<attribute key="lifeleechamount" value="2900" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementenergy" value="44" />
+		<attribute key="extradef" value="3" />
+		<attribute key="defense" value="31" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="weight" value="8400" />
 		<attribute key="imbuementslot" value="1">
 			<attribute key="mana leech" value="3" />
@@ -75405,18 +75427,17 @@
 			<attribute key="level" value="300" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50253" article="a" name="siphoning inferniarch claws">
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="manaleechchance" value="10000" />
-		<attribute key="manaleechamount" value="1000" />
-		<attribute key="attack" value="45" />
-		<attribute key="defense" value="21" />
-		<attribute key="skillfist" value="4" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementenergy" value="44" />
+		<attribute key="extradef" value="3" />
+		<attribute key="defense" value="31" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="weight" value="8400" />
 		<attribute key="imbuementslot" value="1">
 			<attribute key="life leech" value="3" />
@@ -75427,7 +75448,8 @@
 			<attribute key="level" value="300" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50254" name="soulgarb">
@@ -75730,12 +75752,11 @@
 		</attribute>
 	</item>
 	<item id="50270" article="a" name="bambus jo">
+		<attribute key="classification" value="4" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="earth" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="42" />
-		<attribute key="defense" value="19" />
-		<attribute key="skillfist" value="2" />
+		<attribute key="attack" value="52" />
+		<attribute key="defense" value="31" />
 		<attribute key="weight" value="3800" />
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3" />
@@ -75747,19 +75768,19 @@
 			<attribute key="level" value="150" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="50271" name="fists of enlightenment">
-		<attribute key="description" value="Traditional wraps worn by pilgrims of the Three-Fold Path. Its design features elements of the natural appearance of moths" />
+		<attribute key="classification" value="1" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="energy" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="24" />
-		<attribute key="defense" value="14" />
-		<attribute key="skillfist" value="1" />
+		<attribute key="attack" value="31" />
+		<attribute key="extradef" value="1" />
+		<attribute key="defense" value="19" />
+		<attribute key="description" value="Traditional wraps worn by pilgrims of the Three-Fold Path. Its design features elements of the natural appearance of moths" />
 		<attribute key="weight" value="1800" />
-		<attribute key="imbuementslot" value="1">
+		<attribute key="imbuementslot" value="2">
+			<attribute key="elemental damage" value="3" />
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
@@ -75769,24 +75790,20 @@
 			<attribute key="level" value="20" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
-		</attribute>
-		<attribute key="augments" value="1">
-			<attribute key="greater tiger clash" value="base damage">
-				<attribute key="value" value="8"/>
-			</attribute>
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50272" article="a" name="sai of enlightenment">
-		<attribute key="description" value="Traditional sai worn by pilgrims of the Three-Fold Path. Its design features elements of the natural appearance of moths" />
+		<attribute key="classification" value="3" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="earth" />
-		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="42" />
-		<attribute key="defense" value="16" />
-		<attribute key="skillfist" value="1" />
+		<attribute key="attack" value="50" />
+		<attribute key="extradef" value="3" />
+		<attribute key="defense" value="30" />
+		<attribute key="description" value="Traditional sai worn by pilgrims of the Three-Fold Path. Its design features elements of the natural appearance of moths" />
 		<attribute key="weight" value="5900" />
 		<attribute key="imbuementslot" value="1">
+			<attribute key="elemental damage" value="3" />
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
@@ -75796,39 +75813,30 @@
 			<attribute key="level" value="100" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
-		</attribute>
-		<attribute key="augments" value="1">
-			<attribute key="greater tiger clash" value="base damage">
-				<attribute key="value" value="16"/>
-			</attribute>
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
+			<attribute key="slot" value="hand" />
 		</attribute>
 	</item>
 	<item id="50273" article="a" name="nunchaku of enlightenment">
-		<attribute key="description" value="Traditional nunchaku used by pilgrims of the Three-Fold Path. Its design features elements of the natural appearance of moths" />
+		<attribute key="classification" value="2" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="physical" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="34" />
-		<attribute key="defense" value="15" />
-		<attribute key="skillfist" value="1" />
-		<attribute key="imbuementslot" value="1">
+		<attribute key="attack" value="45" />
+		<attribute key="defense" value="11" />
+		<attribute key="description" value="Traditional nunchaku used by pilgrims of the Three-Fold Path. Its design features elements of the natural appearance of moths" />
+		<attribute key="weight" value="2900" />
+		<attribute key="imbuementslot" value="3">
+			<attribute key="elemental damage" value="3" />
 			<attribute key="life leech" value="3" />
 			<attribute key="mana leech" value="3" />
 			<attribute key="critical hit" value="3" />
 			<attribute key="skillboost fist" value="3" />
 		</attribute>
-		<attribute key="weight" value="2900" />
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="50" />
 			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
-		</attribute>
-		<attribute key="augments" value="1">
-			<attribute key="greater tiger clash" value="base damage">
-				<attribute key="value" value="12"/>
-			</attribute>
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="50274" name="coned hat of enlightenment">
@@ -76089,16 +76097,16 @@
 		<attribute key="floorchange" value="south" />
 	</item>
 	<item id="51119" article="a" name="simple jo staff">
+		<attribute key="classification" value="2" />
 		<attribute key="weaponType" value="fist" />
-		<attribute key="elementalbond" value="earth" />
 		<attribute key="slotType" value="two-handed" />
-		<attribute key="attack" value="12" />
-		<attribute key="defense" value="8" />
-		<attribute key="skillfist" value="1" />
+		<attribute key="attack" value="17" />
+		<attribute key="defense" value="7" />
 		<attribute key="weight" value="1800" />
 		<attribute key="script" value="moveevent;weapon">
+			<attribute key="unproperly" value="true" />
 			<attribute key="weaponType" value="fist" />
-			<attribute key="vocation" value="Monk;true, Exalted Monk" />
+			<attribute key="vocation" value="Knight;true, Elite Knight" />
 		</attribute>
 	</item>
 	<item id="51186" name="voodoo chair">
@@ -76323,6 +76331,7 @@
 		<attribute key="armor" value="22" />
 		<attribute key="skillsword" value="3" />
 		<attribute key="skillclub" value="3" />
+		<attribute key="skillfist" value="3" />
 		<attribute key="skillaxe" value="3" />
 		<attribute key="absorbpercentphysical" value="4" />
 		<attribute key="weight" value="14800" />
@@ -77219,6 +77228,9 @@
 	<item id="43950" article="an" name="advanced promotion scroll" plural="advanced promotion scrolls">
 		<attribute key="description" value="Reading this grants 60 permanent Talent Compass points." />
 		<attribute key="weight" value="120" />
+	</item>
+	<item id="50978" article="a" name="spell statue">
+		<attribute key="description" value="An open book on a stand. Use it to read the words." />
 	</item>
 	<item id="65000" name="QA non-stackable test item">
 		<attribute key="weight" value="100" />

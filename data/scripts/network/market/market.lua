@@ -86,6 +86,7 @@ local CATEGORY_CLUBS = 18
 local CATEGORY_DISTANCE = 19
 local CATEGORY_SWORDS = 20
 local CATEGORY_WANDS = 21
+local CATEGORY_FISTS = 25 -- Knight Claws 2026-11-21; same id as the supply stash; client name "Fist Weapons" (gamelib/market.lua)
 local CATEGORY_GOLD = 30
 
 local marketItems = {}
@@ -341,6 +342,8 @@ local function getItemCategory(itemType)
 		return CATEGORY_CLUBS
 	elseif weaponType == WEAPON_AXE then
 		return CATEGORY_AXES
+	elseif weaponType == WEAPON_FIST then
+		return CATEGORY_FISTS
 	elseif weaponType == WEAPON_DISTANCE then
 		return CATEGORY_DISTANCE
 	elseif weaponType == WEAPON_WAND then
@@ -1607,6 +1610,10 @@ end
 
 local openHandler = PacketHandler(OPCODE_MARKET_OPEN)
 function openHandler.onReceive(player, msg)
+	-- Opening walks every depot box and sends the whole catalogue: once a second is plenty.
+	if not NetworkGuard.cooldown(player, "market:open", 1000) then
+		return
+	end
 	if not hasCurrentMarketAccess(player) then
 		sendMarketMessage(player, "You need to be near a depot or market.")
 		sendMarketLeave(player)
@@ -1629,6 +1636,10 @@ leaveHandler:register()
 
 local browseHandler = PacketHandler(OPCODE_MARKET_BROWSE)
 function browseHandler.onReceive(player, msg)
+	-- Four database queries per browse; a person clicking items never needs more than five a second.
+	if not NetworkGuard.cooldown(player, "market:browse", 200) then
+		return
+	end
 	if not ensureMarketAccess(player) then
 		return
 	end

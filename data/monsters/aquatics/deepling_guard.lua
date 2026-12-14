@@ -97,6 +97,7 @@ monster.loot = {
 	{ name = "ornate crossbow", chance = 410 },
 	{ name = "deepling backpack", chance = 310 },
 	{ name = "foxtail", chance = 20 },
+	{ id = 50176, chance = 500 }, -- depth claws (Knight Claws, owner 2026-11-22)
 }
 
 monster.attacks = {

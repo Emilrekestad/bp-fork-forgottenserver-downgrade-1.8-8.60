@@ -100,6 +100,7 @@ monster.loot = {
 	{ name = "trapped bad dream monster", chance = 13000 },
 	{ name = "bowl of terror sweat", chance = 18000 },
 	{ id = 50152, chance = 560 }, -- collar of orange plasma
+	{ name = "dream matter", chance = 400 }, -- umbral upgrades (owner 2026-11-22)
 }
 
 monster.attacks = {

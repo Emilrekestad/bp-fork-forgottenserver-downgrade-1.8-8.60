@@ -216,7 +216,7 @@ local function getExperienceTable(itemId)
 	end
 
 	local weaponType = itemType:getWeaponType()
-	if weaponType == WEAPON_SWORD or weaponType == WEAPON_AXE or weaponType == WEAPON_CLUB then
+	if weaponType == WEAPON_SWORD or weaponType == WEAPON_AXE or weaponType == WEAPON_CLUB or weaponType == WEAPON_FIST then
 		return EXPERIENCE_TABLES.knight
 	end
 

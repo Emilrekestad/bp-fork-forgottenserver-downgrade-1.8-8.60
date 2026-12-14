@@ -146,8 +146,8 @@ local stats = { -- Define the attribute and their rolls
 	         -- surveyed against our items.xml (elementfire attribute)
 		attribute = {
 			name = 'Enhanced Fire Damage',
-			rare = {15, 30},
-			epic = {30, 45},
+			rare = {45, 60},
+			epic = {45, 60},
 			legendary = {45, 60},
 		},
 		value = "Damage",
@@ -164,9 +164,9 @@ local stats = { -- Define the attribute and their rolls
 	[13] = { -- Ice Damage — real ice-elemental weapons, surveyed (elementice)
 		attribute = {
 			name = 'Enhanced Ice Damage',
-			rare = {10, 15},
-			epic = {15, 25},
-			legendary = {25, 35},
+			rare = {45, 60},
+			epic = {45, 60},
+			legendary = {45, 60},
 		},
 		value = "Damage",
 		items = {
@@ -182,9 +182,9 @@ local stats = { -- Define the attribute and their rolls
 	[14] = { -- Energy Damage — real energy-elemental weapons, surveyed (elementenergy)
 		attribute = {
 			name = 'Enhanced Energy Damage',
-			rare = {50, 75},
-			epic = {100, 125},
-			legendary = {200, 250},
+			rare = {45, 60},
+			epic = {45, 60},
+			legendary = {45, 60},
 		},
 		value = "Damage",
 		items = {
@@ -516,12 +516,22 @@ local stats = { -- Define the attribute and their rolls
 		},
 		value = "Percent"
 	},
-	[38] = { -- Mana Leech Chance — structural (wands), no whitelist needed
+	[38] = { -- Mana Leech — amulets and helmets only (owner, 2026-10-02 and
+	         -- -03; rings rolled it for one day and no longer do). Was
+	         -- wand/rod-only at 11-20 under the name "Mana Leech Chance",
+	         -- which it never was: it always fires. Moved off weapons so every
+	         -- vocation can roll it, while weapons keep damage stats and body
+	         -- armour carries Life Leech (stats[59]). The 2-3 band lands on
+	         -- 3-5% at Class 7 after the Percent class curve (1-2% at Class
+	         -- 1), so an amulet plus a helmet together sit near the top Void
+	         -- imbuement (8%). rarity_combat.lua still reads the old name and
+	         -- every worn slot, so items rolled under earlier rules keep
+	         -- working.
 		attribute = {
-			name = 'Mana Leech Chance',
-			rare = {3, 5},
-			epic = {6, 10},
-			legendary = {11, 20},
+			name = 'Mana Leech',
+			rare = {1, 1},
+			epic = {1, 2},
+			legendary = {2, 3},
 		},
 		value = "Percent"
 	},
@@ -890,12 +900,181 @@ local stats = { -- Define the attribute and their rolls
 		value = "Percent",
 		minClass = 4,
 	},
+
+	-- ── Ground Level pass, 2026-09-09 ───────────────────────────────────
+	-- Three stats the catalogue was missing, all added together because they
+	-- are the three that make the new foundation worth building on: one that
+	-- makes healing a build choice, one that makes the rune economy a build
+	-- choice, and one that makes LOOT ITSELF a build choice.
+
+	[56] = { -- Luck — rings, amulets, boots (see the slot pools in
+	         -- rollRarity). The stat players will hoard gear for, and
+	         -- deliberately so: it is the only bonus in the catalogue that
+	         -- improves what you GET rather than what you do.
+	         --
+	         -- Three effects, all in this file or one call away:
+	         --   1. the natural qualify roll on a kill (folded into
+	         --      rareBoost above -- Luck simply widens the gate),
+	         --   2. the tier weights when a Dormant item is identified
+	         --      (identifyWeights) -- this is the one that matters, and
+	         --      it is why players will keep a Luck set specifically to
+	         --      wear while waking items,
+	         --   3. the extra-loot roll in global_boost_onDropLoot.lua.
+	         --
+	         -- Ranges are deliberately modest against a 24 % cross-slot cap
+	         -- (RARITY_LUCK_CAP in rarity_read.lua). Luck compounds per tier
+	         -- in identifyWeights, so a big number here would flatten the
+	         -- ladder the same pass just spent building.
+		attribute = {
+			name = 'Luck',
+			rare = {2, 3},
+			epic = {4, 6},
+			legendary = {8, 12},
+		},
+		value = "Percent",
+	},
+
+	[57] = { -- Healing Power — rods (not wands), amulets, rings. Nothing in
+	         -- the catalogue scaled healing on purpose before this: Spell
+	         -- Damage is guarded against COMBAT_HEALING, and every other
+	         -- heal-adjacent stat is a proc. Read in rarity_combat.lua's
+	         -- healChange, the heal path added in the same pass.
+	         --
+	         -- Rods only on the weapon side, matching Chain Heal's rule: a
+	         -- rod is a Druid weapon by construction here, and wands are the
+	         -- Sorcerer's damage stick with Spell Damage already on them.
+		attribute = {
+			name = 'Healing Power',
+			rare = {5, 10},
+			epic = {12, 20},
+			legendary = {25, 40},
+		},
+		value = "Percent",
+	},
+
+	[58] = { -- Rune Mastery — rings, helmets. Percent chance a cast rune
+	         -- keeps its charge. Consumed by RuneHand.save
+	         -- (data/lib/runes/rune_hand.lua), which caps it TOGETHER with
+	         -- Bao's Field Medicine ledger track at RUNE_SAVE_CAP so a fully
+	         -- invested player cannot save more than 40 % of a backpack.
+	         --
+	         -- The most 7.6-flavoured stat in the catalogue: it reads
+	         -- directly as gold, because the hireling workshop prices every
+	         -- rune it bakes.
+		attribute = {
+			name = 'Rune Mastery',
+			rare = {5, 8},
+			epic = {10, 15},
+			legendary = {18, 25},
+		},
+		value = "Percent",
+	},
+
+	[59] = { -- Life Leech on BODY ARMOUR (owner, 2026-10-02). Same name as
+	         -- stats[37], so it reads and stacks as the same bonus; a separate
+	         -- entry only so armour gets its own small band. Weapons keep the
+	         -- 11-20 band; armour adds 3-5% at Class 7 on top of it (1-2% at
+	         -- Class 1). See leechPercent in rarity_combat.lua for stacking.
+		attribute = {
+			name = 'Life Leech',
+			rare = {1, 1},
+			epic = {1, 2},
+			legendary = {2, 3},
+		},
+		value = "Percent",
+	},
+	[60] = { -- Opening Strike -- weapons with no native element (owner, 2026-10-03).
+	         -- The first hit on a monster you have not hit for
+	         -- OPENING_STRIKE_WINDOW seconds adds one flat physical hit. Same band,
+	         -- Class curve and spread as the Enhanced element procs, so a physical
+	         -- weapon's hit is worth what an elemental weapon's proc is.
+		attribute = {
+			name = 'Opening Strike',
+			rare = {45, 60},
+			epic = {45, 60},
+			legendary = {45, 60},
+		},
+		value = "Opening",
+	},
+	[61] = { -- Increased Damage to <race> -- EVERY weapon, one race per item,
+	         -- picked when the line is written ("Increased Damage to Dragons").
+		attribute = {
+			name = 'Increased Damage',
+			rare = {15, 25},
+			epic = {15, 25},
+			legendary = {15, 25},
+		},
+		value = "Race",
+	},
+	[62] = { -- Increased Resistance to <race> -- body armour, legs and shield only
+	         -- (helmet and boots left out, owner 2026-10-03), one race per item.
+	         -- The numbers come from RarityStats.RACE_WINDOWS, not this band.
+		attribute = {
+			name = 'Increased Resistance',
+			rare = {10, 15},
+			epic = {10, 15},
+			legendary = {10, 15},
+		},
+		value = "Race",
+	},
+	[63] = { -- Fist Skill -- structural on fist weapons (Knight Claws, owner 2026-11-21:
+	         -- fist is the knight's fourth melee skill). Same band as Sword/Axe/Club Skill.
+	         -- Claws rolled before this carry "Melee Skills", which now raises fist too
+	         -- (engine: CONDITION_PARAM_SKILL_MELEE includes SKILL_FIST).
+		attribute = {
+			name = 'Fist Skill',
+			rare = {1, 2},
+			epic = {3, 5},
+			legendary = {6, 10},
+		},
+		value = "Static"
+	},
 }
 RarityStats.stats = stats
+
+-- Race names for stats 61 / 62: the bestiary's own classes (782 monsters carry
+-- one; bosses outside the bestiary have none and are never affected). The item
+-- text uses the plural, the combat code maps it back.
+RarityStats.RACES = {
+	list = { "Humanoid", "Undead", "Human", "Mammal", "Vermin", "Magical", "Demon", "Aquatic", "Construct",
+		"Reptile", "Inkborn", "Elemental", "Fey", "Bird", "Dragon", "Plant", "Giant", "Lycanthrope",
+		"Extra Dimensional", "Slime", "Amphibic" },
+	plural = {
+		Humanoid = "Humanoids", Undead = "Undead", Human = "Humans", Mammal = "Mammals", Vermin = "Vermin",
+		Magical = "Magical Creatures", Demon = "Demons", Aquatic = "Aquatics", Construct = "Constructs",
+		Reptile = "Reptiles", Inkborn = "Inkborn", Elemental = "Elementals", Fey = "Fey", Bird = "Birds",
+		Dragon = "Dragons", Plant = "Plants", Giant = "Giants", Lycanthrope = "Lycanthropes",
+		["Extra Dimensional"] = "Extra Dimensional Beings", Slime = "Slimes", Amphibic = "Amphibics",
+	},
+}
+
+-- Roll windows for stats 61 and 62, by item Class 1-7 (owner, 2026-10-03):
+-- percent of damage dealt to / taken from the chosen race. Each item rolls
+-- anywhere inside its class's window, low end included, so two items of one
+-- class differ. The ceiling rises 1 point per class and the floor more slowly,
+-- which keeps the early classes decent in relative terms while the big hits of
+-- the late classes make the same percent worth far more.
+RarityStats.RACE_WINDOWS = {
+	["Increased Damage"] = { { 7, 12 }, { 7, 13 }, { 8, 14 }, { 8, 15 }, { 9, 16 }, { 9, 17 }, { 9, 18 } },
+	["Increased Resistance"] = { { 2, 4 }, { 2, 5 }, { 3, 6 }, { 3, 7 }, { 4, 8 }, { 4, 9 }, { 5, 10 } },
+}
+
+-- Opening Strike's hit is the rolled value times this, so one hit per fight is
+-- worth about what the element procs (20% of hits, times 5) are.
+local OPENING_STRIKE_SCALE = 5
 
 -- extras.xml (Dawnbreaker/Rainbow Shield) was skipped entirely per decision —
 -- all 11 of its item ids collide with real, unrelated items in our
 -- items.xml, so there is nothing here to blacklist from rolling.
+-- Enhanced Fire / Ice / Energy Damage (stats 12-14) are a PROC, not a hit-by-hit
+-- bonus (owner, 2026-10-03: a chance lets the numbers be bigger). Each weapon hit
+-- or weapon spell has ENHANCED_PROC_CHANCE percent to add one flat element hit,
+-- and that hit is the rolled value times 100 / chance, so the average damage per
+-- hit equals the rolled value. All three elements share one band (45-60 before
+-- the item Class curve) and do nothing but the hit: no burn, no slow. The item text carries both
+-- numbers: "Enhanced Energy Damage: 20% for 5-1125". rarity_combat.lua reads it.
+local ENHANCED_PROC_CHANCE = 20
+
 local cannotroll = {}
 
 -- Check if item can be rolled (for use outside of this lib, actions, quests etc)
@@ -954,23 +1133,86 @@ local function rollBase(item, attr)
 	return v[attr]
 end
 
--- Dormant sentinel: repurposes one more value of the same native Tier byte
+-- Unrevealed sentinel ("Dormant" until 2026-09-11, renamed because it reads
+-- plainly to players who do not have English as a first language; the code
+-- names DORMANT_TIER / skipDormant kept the old word so that nothing but the
+-- text had to move). Repurposes one more value of the same native Tier byte
 -- (see the client-marker comment further down) that 1-4 already carry for
--- Scarce/Adept/Superior/Prime. A Dormant item hasn't rolled its actual
+-- Scarce/Adept/Superior/Prime. An Unrevealed item hasn't rolled its actual
 -- tier/stats yet -- see the "not skipDormant" branch below -- that only
--- happens live when a Dormant Waker is used on it (data/scripts/
--- actions/items/identifying_lens.lua, item 39241), which reads the target's
--- tier directly rather than needing anything stamped onto the item itself.
+-- happens live when it is revealed (RarityIdentify.reveal: a Revealer Torch
+-- or an imbuing shrine), which reads the target's tier directly rather than
+-- needing anything stamped onto the item itself.
 -- The client renders 5 as sparkles instead of a real tier color/marker
 -- (UIItem::drawSelf, Item::draw).
 RarityStats.DORMANT_TIER = 5
+
+-- The four tier words, by tier number (owner, 2026-09-11: Rare / Superior /
+-- Exalted / Prime, replacing Scarce / Adept / Superior / Prime). rollRarity
+-- writes them into a revealed item's article, and
+-- RarityIdentify.relabelLegacy rewrites items revealed under the old words.
+-- "Superior" MOVED from tier 3 to tier 2, so anything that needs a tier reads
+-- item:getTier(), never the word.
+RarityStats.TIER_WORDS = { "rare", "superior", "exalted", "prime" }
+
+-- What a revealed item of `tier` says before its name: "a rare", "an
+-- exalted". An item type with no article of its own gets the bare word, as
+-- it always has.
+function RarityStats.tierArticle(itemId, tier)
+	local word = RarityStats.TIER_WORDS[tier]
+	if not word then
+		return ""
+	end
+	if ItemType(itemId):getArticle() ~= "" then
+		return (word:find("^[aeiou]") and "an " or "a ") .. word
+	end
+	return word
+end
+
+-- What an Unrevealed item says about itself. One place, because three things
+-- write it: a qualifying drop (below), a Rune of Mystery, and the one-time
+-- relabel of items that were marked while the word was still "Dormant".
+RarityStats.UNREVEALED_ARTICLE = "Unrevealed"
+RarityStats.UNREVEALED_NOTE = "Its rarity has not been revealed yet. Use a Revealer Torch or a revealer shrine on it."
+
+-- No leading "a"/"an": reads as "Unrevealed Falcon Plate", not
+-- "a Unrevealed Falcon Plate".
+function RarityStats.markUnrevealed(item)
+	local base = ItemType(item:getId()):getDescription()
+	item:setTier(RarityStats.DORMANT_TIER)
+	item:setAttribute(ITEM_ATTRIBUTE_ARTICLE, RarityStats.UNREVEALED_ARTICLE)
+	item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION,
+		(base == "" and "" or (base .. "\n\n")) .. RarityStats.UNREVEALED_NOTE)
+end
+
+-- Whether this item can take a rarity at all: true when rollRarity would find
+-- at least one bonus for it. A dry run of the real function rather than a
+-- second list, so the answer can never drift from what a roll actually does.
+-- Containers other than quivers are always false (rolling one rolls its
+-- contents). Checked by the Rune of Mystery BEFORE it marks anything, because
+-- an item with no bonus pool would otherwise stay Unrevealed forever.
+function RarityStats.canRoll(item)
+	return RarityStats.rollRarity(item, nil, nil, nil, true) > 0
+end
 
 -- Roll a container or item. skipDormant=true bypasses the Dormant reveal
 -- flow entirely and applies the roll directly (GM /roll <tier> testing
 -- convenience, see data/scripts/talkactions/god/rarity/roll.lua) -- real
 -- gameplay sources (monster loot, loot chests, boss soul bags) never pass
 -- this, so players only ever see rolled items go through Dormant.
-function RarityStats.rollRarity(container, forced, skipDormant)
+-- `luck` (Ground Level pass, 2026-09-09) is the roller's Luck stat as a
+-- percent. It does two different jobs depending on how this is called:
+--   * a NATURAL roll (forced == nil) folds it into rareBoost, so it widens
+--     the qualify gate exactly the way a Rarity Boost does;
+--   * an IDENTIFY (forced == true) feeds it to identifyWeights, so wearing
+--     Luck gear while waking a Dormant item tilts which tier it becomes.
+-- It is deliberately ignored for a GM/scripted forced-string roll, which
+-- must stay exactly what it says on the tin.
+--
+-- `dryRun` (2026-09-11) returns before anything is rolled, recorded or
+-- written: 1 if the item has at least one bonus it could take, 0 if not.
+-- Only RarityStats.canRoll passes it.
+function RarityStats.rollRarity(container, forced, skipDormant, luck, dryRun)
 	-- Tiers. slotCount is fixed per tier (always fully consumed, no longer
 	-- probabilistic) -- Scarce always has exactly 1 bonus slot, Adept 2,
 	-- Superior 3, Prime 4. Each slot independently rolls locked-or-open via
@@ -994,34 +1236,89 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 	-- odds (750/375/200/100) so rarity items surface constantly while
 	-- trying things out. Dial back to those values (or re-balance properly)
 	-- before this is meant to be the real live rate.
+	-- The words themselves live in RarityStats.TIER_WORDS (2026-09-11: Rare /
+	-- Superior / Exalted / Prime), so the relabel of items already in the
+	-- world reads the same table this writes from.
 	local tiers = {
-		[1] = { prefix = 'scarce',   rollThreshold = 5000, slotCount = 1, lockChance = 10000 }, -- live 750 (7.5%); always locked
-		[2] = { prefix = 'adept',    rollThreshold = 2500, slotCount = 2, lockChance = 5000  }, -- live 375 (3.75%); 50% locked/slot
-		[3] = { prefix = 'superior', rollThreshold = 1000, slotCount = 3, lockChance = 6000  }, -- live 200 (2%); 60% locked/slot
-		[4] = { prefix = 'prime',    rollThreshold = 700,  slotCount = 4, lockChance = 7000  }, -- live 100 (1%); 70% locked/slot
+		[1] = { prefix = RarityStats.TIER_WORDS[1], rollThreshold = 5000, slotCount = 1, lockChance = 10000 }, -- rare; live 750; always locked
+		[2] = { prefix = RarityStats.TIER_WORDS[2], rollThreshold = 2500, slotCount = 2, lockChance = 5000  }, -- superior; live 185; 50% locked/slot
+		[3] = { prefix = RarityStats.TIER_WORDS[3], rollThreshold = 1000, slotCount = 3, lockChance = 6000  }, -- exalted; live 44;  60% locked/slot
+		[4] = { prefix = RarityStats.TIER_WORDS[4], rollThreshold = 700,  slotCount = 4, lockChance = 7000  }, -- prime; live 9;   70% locked/slot
 	}
 	-- The switch between the testing set above and the tuned live set is a
 	-- console knob (data/lib/core/tuning.lua), not a file edit: the whole
 	-- reason the testing rates were still in force weeks later was that
 	-- changing them meant a deploy and a restart. Live values are the ones
 	-- documented on each line above.
+	--
+	-- ── The live ladder (owner decision, 2026-09-09) ────────────────────
+	--
+	-- Each tier is FOUR TIMES RARER than the one below it. The matcher below
+	-- is `rarity <= rollThreshold` with the highest match winning, so a
+	-- tier's actual chance is its BAND -- the gap to the next threshold up:
+	--
+	--   scarce    750 - 185 = 565 / 10000 = 5.65 %   (1 in 18)
+	--   adept     185 -  44 = 141        = 1.41 %    (1 in 71)
+	--   superior   44 -   9 =  35        = 0.35 %    (1 in 283)
+	--   prime            9  =   9        = 0.09 %    (1 in 1,133)
+	--
+	-- Total qualify chance stays 7.5 % of eligible drops, which is what the
+	-- old live set was tuned to; only the split between tiers changed, from
+	-- roughly 4:2:1:1 to a clean 4x ladder.
+	--
+	-- These same four bands also drive the IDENTIFY weights further down
+	-- (see identifyWeights), so a boss item and a floor drop land on one
+	-- ladder and the two can never drift apart. Retuning rarity is these
+	-- four numbers and nothing else.
 	if Tuning and Tuning.get("rarity.mode") == "live" then
 		tiers[1].rollThreshold = 750
-		tiers[2].rollThreshold = 375
-		tiers[3].rollThreshold = 200
-		tiers[4].rollThreshold = 100
+		tiers[2].rollThreshold = 185
+		tiers[3].rollThreshold = 44
+		tiers[4].rollThreshold = 9
 	end
-	-- Prime has no hand-authored magnitude range on any stat (~50+ stats
-	-- would need one) -- per owner spec, formulaically scaled up from
-	-- Superior's range instead. One constant to tune later rather than
-	-- hand-balancing every stat individually.
-	local PRIME_MAGNITUDE_SCALE = 1.3
-	-- Index-based, NOT string-matched against a specific tier's prefix (the
-	-- old code only ever special-cased tiers[3]/tiers[2] by name, silently
-	-- falling through to the Rare range for anything else -- would have
-	-- quietly broken Prime the same way). Field names on `attribute` stay
-	-- rare/epic/legendary (internal only, see note above) mapped by index.
-	local MAGNITUDE_KEY_BY_TIER = {'rare', 'epic', 'legendary'}
+
+	-- Identify weight per tier = that tier's band in the ladder above, so
+	-- "what a Dormant item becomes" follows exactly the same shape as "what
+	-- a normal kill drops". The only difference is that identify has already
+	-- passed the qualify gate -- that IS the boss/fiendish premium.
+	--
+	-- Luck (stats[56]) tilts the ladder upward by compounding per tier:
+	-- weight[i] * (1 + luck/100)^(i-1). At the 24 % cap that is x1.00 /
+	-- x1.24 / x1.54 / x1.91 across the four tiers, which lifts Prime from
+	-- 1.2 % to 2.1 % of identifies WITHOUT ever making Scarce impossible --
+	-- every weight stays positive by construction, which is the property a
+	-- flat "+N% to tier" would not have.
+	--
+	-- Measured (tools/test_ground_level.lua, 2026-09-09):
+	--   no luck:            75.3 / 18.8 / 4.7 / 1.20 %   (1 Prime in 83)
+	--   full 24 % Luck set: 69.7 / 21.6 / 6.6 / 2.12 %   (1 Prime in 47)
+	local function identifyWeights(luck)
+		local w, total = {}, 0
+		for i = 1, #tiers do
+			local nextThreshold = tiers[i + 1] and tiers[i + 1].rollThreshold or 0
+			local band = math.max(1, tiers[i].rollThreshold - nextThreshold)
+			w[i] = band * ((1 + (luck or 0) / 100) ^ (i - 1))
+			total = total + w[i]
+		end
+		return w, total
+	end
+	-- Roll height does NOT depend on tier (owner, 2026-09-12). A tier buys
+	-- bonus SLOTS (1/2/3/4 above); every slot, on every tier, rolls the same
+	-- top hand-authored band -- each stat's `legendary` field, which was
+	-- Exalted's range. Before this, Rare rolled its own low band, so the one
+	-- bonus a Rare item gets was also the weakest possible one: a level-600
+	-- grand sanguine hatchet revealed as Rare with [Extra Defense: +2]
+	-- (band {1,1} x Class 7's 2.0) and nothing else.
+	--
+	-- The per-tier `rare`/`epic` fields stay in the stats table on purpose:
+	-- Gems.range reads them (a gem's tier IS its magnitude, it has nothing
+	-- else), and so does the console's Balance view parser.
+	--
+	-- ROLL_BAND_SCALE multiplies that one band for every tier. Prime used to
+	-- get the band x 1.3 on its own (PRIME_MAGNITUDE_SCALE); it now rolls the
+	-- same height as every other tier. 1.3 here would put every tier at the
+	-- old Prime height.
+	local ROLL_BAND_SCALE = 1.0
 	local rares = 0
 	local available_stats = {}
 	local it_u = container
@@ -1042,6 +1339,11 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 	-- instead; its contents (ammo) were never meant to be rolled anyway.
 	local isQuiver = it_id:getWeaponType() == WEAPON_QUIVER
 	if it_u:isContainer() and not isQuiver then
+		-- A dry run must never reach the recursion below: it passes the real
+		-- arguments on, and would roll the whole bag for real.
+		if dryRun then
+			return 0
+		end
 		local h = it_u:getItemHoldingCount()
 		if h > 0 then
 			local i = 1
@@ -1051,7 +1353,7 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 					h = h - bagitem:getItemHoldingCount()
 				end
 				local manualroll = forced or false
-				local crares = RarityStats.rollRarity(bagitem, manualroll, skipDormant)
+				local crares = RarityStats.rollRarity(bagitem, manualroll, skipDormant, luck)
 				rares = rares + crares
 				i = i + 1
 			end
@@ -1084,6 +1386,7 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 						table.insert(available_stats, stats[19]) -- Physical Resistance
 						table.insert(available_stats, stats[44]) -- Magic Resistance
 						table.insert(available_stats, stats[45]) -- Thorn
+						table.insert(available_stats, stats[62]) -- Increased Resistance to <race>
 					end
 
 				-- Distance Items
@@ -1126,7 +1429,8 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 					table.insert(available_stats, stats[21]) -- Spell Damage
 					table.insert(available_stats, stats[33]) -- Max Mana
 					table.insert(available_stats, stats[31]) -- Magic Level
-					table.insert(available_stats, stats[38]) -- Mana Leech Chance
+					-- Mana Leech (stats[38]) left this pool 2026-10-02: it rolls
+					-- on rings and amulets only now.
 
 					-- Chain Heal (stats[50]) -- rods only, not wands. Both
 					-- share WEAPON_WAND natively (same distinction problem
@@ -1139,6 +1443,7 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 					if (it_id:getName() or ""):lower():find("rod") then
 						table.insert(available_stats, stats[50]) -- Chain Heal
 						table.insert(available_stats, stats[36]) -- Rebirth (minClass=5 filters below Class 5)
+						table.insert(available_stats, stats[57]) -- Healing Power (Ground Level pass) — rods only, same rule as Chain Heal
 					end
 
 				-- Sword, Clubs and Axes
@@ -1173,22 +1478,33 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 					-- checked inline the same way -- SLOTP_TWO_HAND is the
 					-- same real bitmask already used for raritySlots below
 					-- in this file.
-					if it_id:getVocationString() ~= nil and it_id:getVocationString():find("Knight")
+					-- (!) The engine writes vocation text in lowercase plural
+					-- ("knights"), so a plain find("Knight") never matched and
+					-- Cleave could not roll at all until 2026-10-02.
+					local vocText = it_id:getVocationString()
+					if vocText ~= nil and vocText:lower():find("knight", 1, true)
 							and bit.band(it_id:getSlotPosition(), SLOTP_TWO_HAND) ~= 0 then
 						table.insert(available_stats, stats[53]) -- Cleave (minClass=2 filters below Class 2)
 					end
 
-				-- Fist weapons (the original download never accounted for
-				-- these -- no dedicated Fist Skill stat exists in this
-				-- system, so they get the general Melee Skills stat instead)
+				-- Fist weapons: knight weapons since Knight Claws (2026-11-21), so the
+				-- same pool as swords, axes and clubs, with Fist Skill as the skill.
 				elseif wp == WEAPON_FIST then
-					table.insert(available_stats, stats[28]) -- Melee Skills
+					table.insert(available_stats, stats[63]) -- Fist Skill
 
 					if it_id:getAttack() > 0 then
 						table.insert(available_stats, stats[1]) -- Attack
 					end
+					if it_id:getSlotPosition() == 48 then -- One-handed Weapon
+						table.insert(available_stats, stats[3]) -- Extra Defense
+					end
 					table.insert(available_stats, stats[10]) -- Critical Chance
 					table.insert(available_stats, stats[37]) -- Life Leech
+					local vocText = it_id:getVocationString()
+					if vocText ~= nil and vocText:lower():find("knight", 1, true)
+							and bit.band(it_id:getSlotPosition(), SLOTP_TWO_HAND) ~= 0 then
+						table.insert(available_stats, stats[53]) -- Cleave (minClass=2 filters below Class 2)
+					end
 
 				-- Quivers -- previously had NO structural pool at all (only
 				-- Prism Heart via the whitelist below, on 5 specific items).
@@ -1201,6 +1517,17 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 					table.insert(available_stats, stats[46]) -- Adrenaline Rush (minClass=3 filters below Class 3)
 					table.insert(available_stats, stats[10]) -- Crit Chance
 					table.insert(available_stats, stats[29]) -- Distance Skill
+				end
+
+				-- Added to every weapon (owner, 2026-10-03). Increased Damage to
+				-- <race> reaches all of them, wands and rods included. Opening
+				-- Strike is the physical weapon's answer to the Enhanced element
+				-- stats: melee and distance weapons with no native element.
+				if wp ~= WEAPON_SHIELD and wp ~= WEAPON_QUIVER and wp ~= WEAPON_AMMO then
+					table.insert(available_stats, stats[61]) -- Increased Damage to <race>
+					if wp ~= WEAPON_WAND and it_id:getElementDamage() == 0 then
+						table.insert(available_stats, stats[60]) -- Opening Strike
+					end
 				end
 			else -- Armors, Amulets, Runes and Rings
 				if it_id:getArmor() > 0 then
@@ -1238,9 +1565,14 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 				-- authoritative regardless of whether items.xml bothers to
 				-- redeclare a slot attribute for a given item.
 				local slotPos = it_id:getSlotPosition()
+				-- (!) Case-insensitive on purpose. The engine builds this text
+				-- in lowercase plural ("knights", "sorcerers and druids"), so
+				-- the old find("Knight") never matched and every vocation-
+				-- locked stat below was unreachable until 2026-10-02.
 				local voc = it_id:getVocationString()
+				voc = voc and voc:lower() or nil
 				local function vocLocked(name)
-					return voc ~= nil and voc:find(name) ~= nil
+					return voc ~= nil and voc:find(name:lower(), 1, true) ~= nil
 				end
 				local isMageBound = vocLocked("Sorcerer") or vocLocked("Druid")
 				local isKnightBound = vocLocked("Knight")
@@ -1252,8 +1584,20 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 					table.insert(available_stats, stats[33]) -- Max Mana
 					table.insert(available_stats, stats[32]) -- Max Health
 					table.insert(available_stats, stats[43]) -- Fortune
-					table.insert(available_stats, stats[37]) -- Life Leech
+					-- Life Leech left jewellery 2026-10-02 (it moved to body
+					-- armour). Mana Leech is AMULETS ONLY -- rings never roll
+					-- it (owner, 2026-10-03); its other home is helmets.
+					if bit.band(slotPos, SLOTP_NECKLACE) ~= 0 then
+						table.insert(available_stats, stats[38]) -- Mana Leech
+					end
 					table.insert(available_stats, stats[52]) -- Grave Tithe (minClass=4 filters below Class 4), all vocations
+					-- Ground Level pass: the three new stats all reach rings
+					-- and amulets, which is what makes a "Luck set" or a
+					-- "rune set" a real thing to assemble rather than one
+					-- lucky slot.
+					table.insert(available_stats, stats[56]) -- Luck
+					table.insert(available_stats, stats[57]) -- Healing Power
+					table.insert(available_stats, stats[58]) -- Rune Mastery
 					if isMageBound then
 						table.insert(available_stats, stats[31]) -- Magic Level
 					end
@@ -1261,6 +1605,7 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 
 				-- Legs
 				if bit.band(slotPos, SLOTP_LEGS) ~= 0 then
+					table.insert(available_stats, stats[62]) -- Increased Resistance to <race>
 					table.insert(available_stats, stats[19]) -- Physical Resistance
 					table.insert(available_stats, stats[44]) -- Magic Resistance
 					table.insert(available_stats, stats[32]) -- Max Health
@@ -1272,6 +1617,8 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 
 				-- Body Armor
 				if bit.band(slotPos, SLOTP_ARMOR) ~= 0 then
+					table.insert(available_stats, stats[62]) -- Increased Resistance to <race>
+					table.insert(available_stats, stats[59]) -- Life Leech (armour band, 2026-10-02)
 					table.insert(available_stats, stats[32]) -- Max Health
 					table.insert(available_stats, stats[15]) -- Fire Resistance
 					table.insert(available_stats, stats[16]) -- Ice Resistance
@@ -1296,6 +1643,7 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 					table.insert(available_stats, stats[11]) -- Speed
 					table.insert(available_stats, stats[42]) -- Dodge Chance
 					table.insert(available_stats, stats[46]) -- Adrenaline Rush (minClass=3 filters below Class 3), all vocations
+					table.insert(available_stats, stats[56]) -- Luck (Ground Level pass)
 				end
 
 				-- Helmet — default pool is Physical Resistance/Magic
@@ -1311,9 +1659,11 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 				-- Knight-bound gets Melee Skills (same stat already
 				-- reachable on Knight body armor above).
 				if bit.band(slotPos, SLOTP_HEAD) ~= 0 then
+					table.insert(available_stats, stats[38]) -- Mana Leech, every vocation (owner, 2026-10-03)
 					table.insert(available_stats, stats[19]) -- Physical Resistance
 					table.insert(available_stats, stats[44]) -- Magic Resistance
 					table.insert(available_stats, stats[52]) -- Grave Tithe (minClass=4 filters below Class 4), all vocations
+					table.insert(available_stats, stats[58]) -- Rune Mastery (Ground Level pass)
 					if isMageBound then
 						table.insert(available_stats, stats[31]) -- Magic Level
 					end
@@ -1339,6 +1689,11 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 			end
 		end
 	end
+	-- Nothing above this line changes the item, which is what makes the dry
+	-- run safe: the pool is built from ItemType reads alone.
+	if dryRun then
+		return #available_stats > 0 and 1 or 0
+	end
 	if #available_stats > 0 then
 		local tier = 0
 		local rarity = math.random(1, 10000)
@@ -1357,19 +1712,63 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 		-- The console's `rarity.bonus` knob rides the same arithmetic: a
 		-- standing +20% and a running +50% boost scale the roll by 1.7. It may
 		-- be negative, which scales the roll UP and makes every tier rarer.
+		-- Luck (stats[56]) rides the same arithmetic on a NATURAL roll: it is
+		-- just another percent widening the qualify gate, indistinguishable
+		-- here from a boost. Only the natural path -- a forced roll never
+		-- reads `rarity` at all, and Luck reaches identify through
+		-- identifyWeights instead.
 		local rareBoost = (GlobalBoosts and GlobalBoosts.magnitude(GlobalBoosts.ID.RARE) or 0)
 			+ (Tuning and Tuning.percent("rarity.bonus") or 0)
+			+ (not forced and (luck or 0) or 0)
 		if rareBoost ~= 0 and rareBoost > -100 then
 			rarity = math.max(1, math.floor(rarity * 100 / (100 + rareBoost)))
 		end
-		if type(forced) == "string" then
+		if forced == "dormant" then
+			-- Guaranteed Dormant, tier decided later. Used by fiendish kills
+			-- (data/scripts/eventcallbacks/monster/fiendish_dormant_loot.lua):
+			-- every eligible item off a fiendish monster goes into the bag
+			-- Dormant, and what it actually rolls is settled at identify time
+			-- like any other Dormant item.
+			--
+			-- The value here is arbitrary as long as it is non-zero -- the
+			-- Dormant branch below discards the rolled tier and stores only the
+			-- sentinel. It is deliberately NOT `forced == true`, which would
+			-- pick a tier uniformly AND record the kill in the telemetry as if
+			-- it were an identify, distorting the balance view's identify rate.
+			-- Neither telemetry branch fires for a string.
+			tier = 1
+		elseif forced == "fill" then
+			-- Filling one open slot of an item that is already revealed: it keeps
+			-- the tier it has. Used by RarityShaping (a Shaping Stone).
+			tier = it_u:getTier()
+		elseif type(forced) == "string" then
 			for i = 1, #tiers do
 				if forced == tiers[i].prefix then
 					tier = i
 				end
 			end
 		elseif forced == true then
-			tier = math.random(1, #tiers)
+			-- Was `math.random(1, #tiers)` -- a UNIFORM pick, which made Prime
+			-- 25 % of every identify no matter what the drop thresholds said.
+			-- Since boss and fiendish loot reaches the player as Dormant and
+			-- is tiered HERE, that single line was the real rarity rate for
+			-- the whole top end of the game. Now weighted by the same ladder
+			-- normal kills use, tilted by the roller's Luck.
+			local w, total = identifyWeights(luck)
+			local pick = math.random() * total
+			local acc = 0
+			for i = 1, #tiers do
+				acc = acc + w[i]
+				if pick <= acc then
+					tier = i
+					break
+				end
+			end
+			-- Float accumulation can leave `pick` a hair above `acc` on the
+			-- last step; never return the "no tier" 0 from a forced roll.
+			if tier == 0 then
+				tier = #tiers
+			end
 		elseif Tuning and not Tuning.enabled("feature.rarity") then
 			-- Circuit breaker: natural rolls produce nothing. Forced rolls
 			-- (GM, identify) are left alone so the breaker cannot be confused
@@ -1421,13 +1820,7 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 				-- a separate pre-roll-and-cache layer -- simpler, and
 				-- nothing to go stale between rolling and identifying.
 				rares = rares + 1
-				it_u:setTier(RarityStats.DORMANT_TIER)
-				-- No leading "a"/"an" -- reads as "Dormant Falcon Plate",
-				-- not "a Dormant Falcon Plate".
-				it_u:setAttribute(ITEM_ATTRIBUTE_ARTICLE, "Dormant")
-				it_u:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION,
-					(it_id:getDescription() == "" and "" or (it_id:getDescription() .. "\n\n"))
-					.. "This item pulses with dormant power. Awaken it at a Dormant Shrine or with a Dormant Waker.")
+				RarityStats.markUnrevealed(it_u)
 				return rares
 			end
 
@@ -1462,13 +1855,46 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 			-- stat definition directly, so the locked/open state survives
 			-- alongside the picked stat through the rest of this function.
 			local stats_used = {}
-			for slot = 1, tiers[tier].slotCount do
-				if #available_stats > 0 then
-					local selected_stat = math.random(1, #available_stats)
-					local isLocked = math.random(1, 10000) <= tiers[tier].lockChance
-					table.insert(stats_used, { def = available_stats[selected_stat], locked = isLocked })
-					table.remove(available_stats, selected_stat)
+			if forced == "fill" then
+				-- One new bonus: anything this item can take that it does not carry yet.
+				local existing = it_u:getAttribute(ITEM_ATTRIBUTE_DESCRIPTION) or ""
+				local fits = {}
+				for _, candidate in ipairs(available_stats) do
+					if not RarityStats.hasStat(existing, candidate.attribute.name) then
+						fits[#fits + 1] = candidate
+					end
 				end
+				if #fits > 0 then
+					stats_used[1] = { def = fits[math.random(1, #fits)], locked = false }
+				end
+			else
+				for slot = 1, tiers[tier].slotCount do
+					if math.random(1, 10000) <= tiers[tier].lockChance then
+						-- Locked (Fixed): rolls its bonus now and keeps it.
+						if #available_stats > 0 then
+							local selected_stat = math.random(1, #available_stats)
+							table.insert(stats_used, { def = available_stats[selected_stat], locked = true })
+							table.remove(available_stats, selected_stat)
+						end
+					else
+						-- Open: rolls nothing. A Shaping Stone fills it later.
+						table.insert(stats_used, { open = true })
+					end
+				end
+				-- Fixed (locked) bonuses on top, open slots below them, whatever order
+				-- the slots rolled in.
+				local ordered = {}
+				for _, entry in ipairs(stats_used) do
+					if not entry.open then
+						ordered[#ordered + 1] = entry
+					end
+				end
+				for _, entry in ipairs(stats_used) do
+					if entry.open then
+						ordered[#ordered + 1] = entry
+					end
+				end
+				stats_used = ordered
 			end
 			if #stats_used > 0 then
 				rares = rares + 1
@@ -1482,6 +1908,10 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 				-- the top of this function now (also used for minClass
 				-- eligibility filtering above), not re-derived here.
 				for stat = 1, #stats_used do
+					if stats_used[stat].open then
+						table.insert(stat_desc, RarityStats.OPEN_SLOT_TEXT)
+						goto continueStat
+					end
 					local def = stats_used[stat].def
 					local openBracket = stats_used[stat].locked and '[' or '('
 					local closeBracket = stats_used[stat].locked and ']' or ')'
@@ -1495,21 +1925,11 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 						goto continueStat
 					end
 
-					local statmin = 0
-					local statmax = 0
-					local magnitudeKey = MAGNITUDE_KEY_BY_TIER[tier]
-					if magnitudeKey then
-						statmin = def.attribute[magnitudeKey][1]
-						statmax = def.attribute[magnitudeKey][2]
-					else
-						-- Prime (tier 4): no hand-authored range exists on any
-						-- stat, scale Superior's (the old "legendary" field)
-						-- range up by PRIME_MAGNITUDE_SCALE instead.
-						statmin = math.max(1, math.floor(def.attribute.legendary[1] * PRIME_MAGNITUDE_SCALE))
-						statmax = math.max(statmin, math.floor(def.attribute.legendary[2] * PRIME_MAGNITUDE_SCALE))
-					end
+					-- Same band for every tier; see ROLL_BAND_SCALE above.
+					local statmin = math.max(1, math.floor(def.attribute.legendary[1] * ROLL_BAND_SCALE))
+					local statmax = math.max(statmin, math.floor(def.attribute.legendary[2] * ROLL_BAND_SCALE))
 					local critv = math.random(statmin, statmax)
-					local classMultiplier = RarityClass.getMultiplier(itemClass, def.value == "Percent")
+					local classMultiplier = RarityClass.getMultiplier(itemClass, def.value == "Percent" or def.value == "Race")
 					critv = math.max(1, math.floor(critv * classMultiplier + 0.5))
 					-- Locked bonuses display in [brackets], open bonuses in
 					-- (parens) -- this is the only place that decides which;
@@ -1529,13 +1949,27 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 						elseif def.value == "Percent" then
 							table.insert(stat_desc, openBracket .. def.attribute.name .. ': +' .. critv .. '%' .. closeBracket)
 						elseif def.value == "Damage" then
-							local minimumDmg = 1
-							if def.attribute.name == "Enhanced Fire Damage" then
-								minimumDmg = math.max(1, critv - math.random(3, 5))
-							elseif def.attribute.name == "Enhanced Ice Damage" then
-								minimumDmg = math.max(1, critv - math.random(5, 9))
-							end
-							table.insert(stat_desc, openBracket .. def.attribute.name .. ': ' .. minimumDmg .. '-' .. critv .. closeBracket)
+							-- One band and one spread for all three elements (owner, 2026-10-03):
+							-- the proc hits for between 80% and 100% of the rolled value.
+							local minimumDmg = math.max(1, math.floor(critv * 0.8 + 0.5))
+							local procScale = 100 / ENHANCED_PROC_CHANCE
+							table.insert(stat_desc, openBracket .. def.attribute.name .. ': ' .. ENHANCED_PROC_CHANCE .. '% for '
+								.. math.floor(minimumDmg * procScale + 0.5) .. '-' .. math.floor(critv * procScale + 0.5) .. closeBracket)
+						elseif def.value == "Opening" then
+							-- "Opening Strike: 180-300": one flat physical hit, between 80% and 100%
+							-- of the rolled value times OPENING_STRIKE_SCALE.
+							local minimumOpening = math.max(1, math.floor(critv * 0.8 + 0.5))
+							table.insert(stat_desc, openBracket .. def.attribute.name .. ': '
+								.. math.floor(minimumOpening * OPENING_STRIKE_SCALE + 0.5) .. '-'
+								.. math.floor(critv * OPENING_STRIKE_SCALE + 0.5) .. closeBracket)
+						elseif def.value == "Race" then
+							-- One race per item, picked here: "Increased Damage to Dragons: +18%".
+							local races = RarityStats.RACES
+							local race = races.list[math.random(1, #races.list)]
+							local window = RarityStats.RACE_WINDOWS[def.attribute.name][math.max(1, math.min(7, itemClass))]
+							local raceValue = math.random(window[1], window[2])
+							table.insert(stat_desc, openBracket .. def.attribute.name .. ' to ' .. races.plural[race]
+								.. ': +' .. raceValue .. '%' .. closeBracket)
 						elseif def.value == "Duration" then
 							local timeconvert = critv / 60000
 							table.insert(stat_desc, openBracket .. def.attribute.name .. ': +' .. timeconvert .. ' minutes' .. closeBracket)
@@ -1550,16 +1984,21 @@ function RarityStats.rollRarity(container, forced, skipDormant)
 					::continueStat::
 				end
 
+				if forced == "fill" then
+					local line = stat_desc[1]
+					local current = it_u:getAttribute(ITEM_ATTRIBUTE_DESCRIPTION) or ""
+					local at = current:find(RarityStats.OPEN_SLOT_TEXT, 1, true)
+					if not at or not line then
+						return 0
+					end
+					it_u:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION,
+						current:sub(1, at - 1) .. line .. current:sub(at + #RarityStats.OPEN_SLOT_TEXT))
+					return 1, line
+				end
 				-- GM /roll <tier> testing path: apply everything for real,
 				-- immediately, exactly like before Dormant existed.
 				it_u:setTier(tier)
-				if it_id:getArticle() ~= "" then
-					local firstLetter = tiers[tier].prefix:sub(1, 1):lower()
-					local prefix = firstLetter:find("[aeiou]") and "an " or "a "
-					it_u:setAttribute(ITEM_ATTRIBUTE_ARTICLE, prefix .. tiers[tier].prefix)
-				else
-					it_u:setAttribute(ITEM_ATTRIBUTE_ARTICLE, tiers[tier].prefix)
-				end
+				it_u:setAttribute(ITEM_ATTRIBUTE_ARTICLE, RarityStats.tierArticle(it_u:getId(), tier))
 				if it_id:getDescription() == "" then
 					it_u:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "\n" .. table.concat(stat_desc, "\n"))
 				else
@@ -1591,6 +2030,7 @@ function RarityStats.rollCondition(player, item, slot)
 		[11] = {"[%[%(]" .. stats[35].attribute.name .. ": ", CONDITION_PARAM_STAT_MAXMANAPOINTSPERCENT, percent = true, absolute = true},
 		[12] = {"[%[%(]" .. stats[11].attribute.name .. ": ", CONDITION_PARAM_SPEED},
 		[13] = {"[%[%(]" .. stats[47].attribute.name .. ": ", CONDITION_PARAM_STAT_CAPACITY},
+		[14] = {"[%[%(]" .. stats[63].attribute.name .. ": ", CONDITION_PARAM_SKILL_FIST},
 	}
 	local itemDesc = item:getAttribute(ITEM_ATTRIBUTE_DESCRIPTION)
 	for k = 1, #attributes do
@@ -1631,7 +2071,11 @@ function RarityStats.itemAttributes(player, item, slot, equip)
 	-- confirmed via item.getAttribute(ITEM_ATTRIBUTE_ARTICLE) never containing
 	-- the old strings anymore. Combat-time stats (attack/crit/leech/etc.,
 	-- read live from the description in rarity_combat.lua) were unaffected.
-	if article ~= "" and (article:find("scarce") or article:find("adept") or article:find("superior") or article:find("prime")) then
+	-- (2026-09-11) Gated on the stored tier NUMBER now, not on the words: the
+	-- words changed again (Rare / Superior / Exalted / Prime), and this gate
+	-- already failed silently once on a rename.
+	local rarityTier = item:getTier()
+	if rarityTier >= 1 and rarityTier <= #RarityStats.TIER_WORDS then
 		local appropriateSlot = false
 		local slotType = ItemType(item:getId()):getSlotPosition()
 		local raritySlots = {
@@ -1663,4 +2107,94 @@ function RarityStats.itemAttributes(player, item, slot, equip)
 			end
 		end
 	end
+end
+
+-- ── Open slots (owner, 2026-10-03) ────────────────────────────────────────
+-- Players read "Fixed" and "Open". A Fixed bonus is a [bracketed] line and can
+-- never change. An Open slot is a (parenthesised) line, or this marker while it
+-- is empty. A Shaping Stone fills the first empty marker with a random bonus
+-- the item can take; a Dormant Stone empties one filled Open slot again. Both
+-- always work. The combat readers already match either bracket, and they do not
+-- match the marker, so an empty slot costs nothing and does nothing.
+RarityStats.OPEN_SLOT_TEXT = "( Open slot )"
+
+local function plainFind(text, needle)
+	return text:find(needle, 1, true)
+end
+
+-- Is this stat already on the item, in either bracket?
+-- A name is followed by ":" (value), " to " (race stats) or a closing bracket
+-- (flag stats). A bare space would let "Crit" match "Crit Chance".
+local function lineHasName(line, name, open)
+	local escaped = name:gsub("%p", "%%%0")
+	return line:find(open .. escaped .. ":") ~= nil
+		or line:find(open .. escaped .. " to ") ~= nil
+		or line:find(open .. escaped .. "[%]%)]") ~= nil
+end
+
+function RarityStats.hasStat(description, name)
+	return lineHasName(description, name, "[%[%(]")
+end
+
+function RarityStats.openSlotCount(item)
+	local description = item:getAttribute(ITEM_ATTRIBUTE_DESCRIPTION) or ""
+	local count, at = 0, 1
+	while true do
+		local found = plainFind(description:sub(at), RarityStats.OPEN_SLOT_TEXT)
+		if not found then
+			break
+		end
+		count = count + 1
+		at = at + found + #RarityStats.OPEN_SLOT_TEXT - 1
+	end
+	return count
+end
+
+-- The stat a "(Name: ...)" line belongs to, or nil.
+local function statForLine(line)
+	for _, def in pairs(stats) do
+		local name = def.attribute and def.attribute.name
+		if name and lineHasName(line, name, "^%(") then
+			return def
+		end
+	end
+	return nil
+end
+
+-- The filled Open slots of an item, in order: the (parenthesised) lines that
+-- are a real bonus, not the empty marker. Fixed [bracketed] lines never count.
+function RarityStats.filledOpenSlots(item)
+	local description = item:getAttribute(ITEM_ATTRIBUTE_DESCRIPTION) or ""
+	local found = {}
+	for line in description:gmatch("[^\n]+") do
+		if line ~= RarityStats.OPEN_SLOT_TEXT and line:sub(1, 1) == "(" and line:sub(-1) == ")" and statForLine(line) then
+			found[#found + 1] = line
+		end
+	end
+	return found
+end
+
+-- Empties the Open slot written as `line` (one of filledOpenSlots). A bonus that
+-- raised a real item attribute (Attack, Defense, Armor, ...) gives it back.
+-- Returns true when it did something.
+function RarityStats.emptyOpenSlot(item, line)
+	local description = item:getAttribute(ITEM_ATTRIBUTE_DESCRIPTION) or ""
+	local at = plainFind(description, line)
+	if not at then
+		return false
+	end
+	local def = statForLine(line)
+	if def and def.base then
+		local amount = tonumber(line:match("%+([%d%.]+)"))
+		if amount then
+			if def.value == "Duration" then
+				amount = amount * 60000
+			end
+			local current = item:getAttribute(def.base) or 0
+			item:setAttribute(def.base, math.max(0, math.floor(current - amount + 0.5)))
+		end
+	end
+	item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION,
+		description:sub(1, at - 1) .. RarityStats.OPEN_SLOT_TEXT .. description:sub(at + #line))
+	return true
 end

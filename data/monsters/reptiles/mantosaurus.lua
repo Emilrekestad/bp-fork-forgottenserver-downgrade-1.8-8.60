@@ -86,6 +86,7 @@ monster.loot = {
 	{ id = 3007, chance = 1430 }, -- Crystal Ring
 	{ name = "Gold Ring", chance = 1370 },
 	{ name = "Amulet of Loss", chance = 170 },
+	{ id = 50160, chance = 150 }, -- naga katar (Knight Claws, owner 2026-11-22)
 }
 
 monster.attacks = {

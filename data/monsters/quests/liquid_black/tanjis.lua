@@ -73,6 +73,7 @@ monster.loot = {
 	{ name = "depth ocrea", chance = 1200 },
 	{ name = "ornate mace", chance = 1100, unique = true },
 	{ name = "ornate shield", chance = 1100 },
+	{ id = 50169, chance = 1000 }, -- eldritch crescent moon spade (Knight Claws, owner 2026-11-21)
 }
 
 monster.attacks = {

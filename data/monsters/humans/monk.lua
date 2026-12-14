@@ -25,7 +25,7 @@ monster.Bestiary = {
 	Stars = 2,
 	Occurrence = 0,
 	Locations = "Edron Hero Cave, Triangle Tower near Thais, Maze of Lost Souls, Deeper Dark Cathedral, \z
-		Isle of the Kings, Trade Quarter.",
+		Isle of the Kings.",
 }
 
 monster.health = 240
@@ -93,6 +93,8 @@ monster.loot = {
 	{ name = "book of prayers", chance = 4930 },
 	{ name = "rope belt", chance = 2950 },
 	{ name = "safety pin", chance = 1001 },
+	{ id = 51119, chance = 2000 }, -- simple jo staff (Knight Claws, owner 2026-11-22)
+	{ id = 50273, chance = 600 }, -- nunchaku of enlightenment (Knight Claws, owner 2026-11-22)
 }
 
 monster.attacks = {

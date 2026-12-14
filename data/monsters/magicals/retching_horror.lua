@@ -88,6 +88,7 @@ monster.loot = {
 	{ id = 20029, chance = 3700 }, -- broken dream
 	{ name = "goosebump leather", chance = 16400 },
 	{ name = "pool of chitinous glue", chance = 14000 },
+	{ name = "dream matter", chance = 400 }, -- umbral upgrades (owner 2026-11-22)
 }
 
 monster.attacks = {

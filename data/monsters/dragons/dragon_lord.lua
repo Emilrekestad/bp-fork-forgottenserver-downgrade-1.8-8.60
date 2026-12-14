@@ -28,7 +28,7 @@ monster.Bestiary = {
 	Deeper Cyclopolis past the Dragon Spawn (level 30+ to open the door), Draconia, Edron Dragon Lair, \z
 	Fibula Dungeon (level 50+ to open the door), Maze of Lost Souls (level 30+ to open the door), \z
 	Pits of Inferno Dragon Lair, Dragon Lord hole in Plains of Havoc, Carlin Dragon Lair, \z
-	Thais Dragon Lair, Goroma Dragon Lairs, Hot Spot, Venore Dragon Lair, Arena and Zoo Quarter(Yalahar), \z
+	Thais Dragon Lair, Goroma Dragon Lairs, Hot Spot, Venore Dragon Lair, \z
 	beneath Fenrock, Darashia Dragon Lair, Razachai, Dragonblaze Peaks, Ferumbras Citadel, Fury Dungeon, \z
 	Lower Spike, Krailos Steppe.",
 }
@@ -105,6 +105,7 @@ monster.loot = {
 	{ name = "dragon slayer", chance = 220 },
 	{ name = "dragon lord trophy", chance = 130 },
 	{ name = "dragon scale mail", chance = 90 },
+	{ id = 10391, chance = 300 }, -- drachaku (Knight Claws, owner 2026-11-22)
 }
 
 monster.attacks = {

@@ -15,6 +15,13 @@
 --   cost         Marks
 --   oneTime      tracked per player; the card shows "Owned" afterwards
 --   description  one line saying what it actually does, shown on the card
+--   displayItemId  the sprite on the row when it is not the item itself. The
+--                  row shows what the purchase DOES, not what it is made of:
+--                  all four contracts are odd sprites nobody could tell apart.
+--   art            a client image path, for what no item sprite can show
+--   look, lookFemale  an outfit drawn on the row instead of a picture
+--   tag            short text over the picture ("7th")
+--   needsHireling  cannot be bought until the player owns a hireling
 --   AND EITHER
 --     itemId + count   a plain item grant, or
 --     grant(player)    a function returning ok, reason -- for anything that
@@ -26,17 +33,15 @@
 -- Storage keys owned by other systems. Bao writes the same key those systems
 -- read, so a Marks purchase and a Bp Coins purchase are indistinguishable
 -- afterwards -- there is no second source of truth to drift.
-local PREY_PERMANENT_SLOT_KEY = 780200        -- prey_system.lua
 -- Bao's own gate keys. 990600-990799 was verified free before use.
 BaoConfig.StorageKeys = {
 	weaponProficiency = 990600,
-	wheelAccess = 990601,
+	-- 990601 was the Talent Compass unlock (removed 2026-10-23); keep it free.
 	gemsAccess = 990602,
 }
 
 -- A one-time unlock can come from somewhere other than Bao: the Bp Coins
--- store sells the prey slot, Weapon Proficiency and the Talent Compass too
--- (gamestore.lua, UNLOCK_OFFERS), and the Prey window has its own coin path.
+-- store sells Weapon Proficiency too (gamestore.lua, UNLOCK_OFFERS).
 -- Those write the unlock's storage key but not Bao's purchase record, so an
 -- entry with a `storageKey` counts as owned when that key is set. Without
 -- this his card keeps offering it and takes Marks for something already open.
@@ -54,9 +59,9 @@ BaoConfig.MaxPurchasableSlots = 2
 
 local BLESSING_COUNT = 8
 
--- Rank at which Bao starts buying creature products at all (his own short
--- list), and the rank at which he becomes the one-stop shop for everything
--- Grizzly Adams and Yasir buy. Read by his NPC script AND by the Profile's
+-- Rank at which Bao starts buying creature parts (the 14 Grizzly Adams buys),
+-- and the rank at which he adds Grizzly's hunting trophies. He buys nothing
+-- Grizzly does not (owner 2026-10-25). Read by his NPC script AND by the Profile's
 -- milestone list, so the two can never advertise different numbers.
 BaoConfig.TradeMinRank = 2
 BaoConfig.ProductsMinRank = 4
@@ -74,119 +79,59 @@ BaoConfig.ProductsMinRank = 4
 BaoConfig.MilestoneOrder = {
 	{ key = "weapon_proficiency" },
 	{ key = "gems_access" },
-	{ rank = "TradeMinRank", label = "He buys creature products",
-	  note = "The short list -- what a Doorstep hunter finds" },
-	{ key = "wheel_access" },
+	{ rank = "TradeMinRank", label = "Bao buys creature parts",
+	  note = "The 14 parts Grizzly Adams buys, without the walk" },
 	{ key = "charm_slot_7" },
 	{ key = "hunt_slot_4" },
-	{ key = "prey_slot" },
-	{ rank = "ProductsMinRank", label = "He buys everything",
-	  note = "All 250 products, at the best price in the game" },
+	{ rank = "ProductsMinRank", label = "Bao buys trophies and rare loot",
+	  note = "Trophies, and what the specialist traders buy, at their prices" },
 	{ key = "hunt_slot_5" },
 	{ key = "charm_slot_8" },
 }
 
 BaoConfig.ShopCategories = {
-	{ key = "supplies", title = "Supplies", note = "Things a hunter runs out of" },
-	{ key = "access", title = "What Bao Can Open For You", note = "Permanent, one purchase each" },
-	{ key = "wheel", title = "Promotion Scrolls", note = "Talent Compass points that stay forever" },
-	{ key = "capacity", title = "Room to Work", note = "More hunts, more often" },
-	{ key = "prestige", title = "Trophies", note = "Nothing here makes you stronger" },
+	-- Owner 2026-10-25: Supplies split into Hirelings and Potions; rope, shovel,
+	-- backpack, Bao's Blessing and the Trophies (outfits, mounts) removed.
+	-- Owner 2026-11-02: what is worth saving for comes first; ten potion rows
+	-- on top pushed all of it below the fold.
+	{ key = "access", title = "Unlocks", note = "Yours for good" },
+	{ key = "capacity", title = "More Hunts", note = "Carry more at once" },
+	{ key = "hirelings", title = "Hirelings", note = "Teach your hireling a job" },
+	{ key = "potions", title = "Potions", note = "Pick how many" },
 }
 
--- Outfits are stored per looktype and a character's sex decides which one it
--- can wear, so BOTH are always granted -- otherwise half the server buys an
--- outfit they cannot put on. Looktypes verified against data/XML/outfits.xml.
-local function grantOutfit(maleLook, femaleLook, label)
-	return function(player)
-		if player:hasOutfit(maleLook) or player:hasOutfit(femaleLook) then
-			return false, "You already wear that."
-		end
-		player:addOutfit(maleLook)
-		player:addOutfit(femaleLook)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format(
-			"Old Man Bao hands over a bundle without ceremony. \"%s. Wear it where people can see.\"", label))
-		return true
-	end
-end
-
--- Mount ids verified against data/XML/mounts.xml.
-local function grantMount(mountId, label)
-	return function(player)
-		if player:hasMount(mountId) then
-			return false, "That one already answers to you."
-		end
-		player:addMount(mountId)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format(
-			"Old Man Bao whistles once, low. \"%s. It hunted before you did. Remember that.\"", label))
-		return true
-	end
-end
-
 BaoConfig.ShopItems = {
-	-- ── Supplies ──────────────────────────────────────────────────────
-	-- Rope and shovel are the two tools every hunter needs and nobody enjoys
-	-- buying. Bao sells the GOOD versions: an elvenhair rope and a light
-	-- shovel weigh a fraction of the ordinary ones, which is exactly the sort
-	-- of quiet quality-of-life a hunter's outfitter should be known for.
-	["elvenhair_rope"] = {
-		displayName = "Elvenhair Rope", category = "supplies", minRank = 0, cost = 60,
-		description = "Weighs almost nothing. You will not go back.",
-		itemId = 646, count = 1, oneTime = false,
-	},
-	["light_shovel"] = {
-		displayName = "Light Shovel", category = "supplies", minRank = 0, cost = 60,
-		description = "Same hole, a quarter of the weight on your back.",
-		itemId = 5710, count = 1, oneTime = false,
-	},
-	["expedition_backpack"] = {
-		displayName = "Expedition Backpack", category = "supplies", minRank = 0, cost = 120,
-		description = "Twenty slots. Bao has opinions about hunters who bring less.",
-		itemId = 10324, count = 1, oneTime = false,
-	},
+	-- ── Hirelings ──────────────────────────────────────────────────────
 	-- Hireling job contracts (owner, 2026-10-04): open to everyone from the start. The rune
 	-- crafter is the cheap one; use the contract on one of your hirelings. The Bp Coins store
 	-- sells the same four (gamestore.lua, HIRELING_JOBS).
 	["contract_rune_crafter"] = {
-		displayName = "Rune Crafter's Contract", category = "supplies", minRank = 0, cost = 200,
+		displayName = "Rune Crafter's Contract", category = "hirelings", minRank = 0, cost = 200,
 		description = "Teaches one of your hirelings to make runes. Use it on the hireling.",
 		itemId = 3236, count = 1, oneTime = false,
+		look = 1118, lookFemale = 1117, -- Servant Dress: there is no rune crafter dress
+		needsHireling = true,
 	},
 	["contract_trader"] = {
-		displayName = "Trader's Contract", category = "supplies", minRank = 0, cost = 400,
+		displayName = "Trader's Contract", category = "hirelings", minRank = 0, cost = 400,
 		description = "Teaches one of your hirelings to trade. Use it on the hireling.",
 		itemId = 128, count = 1, oneTime = false,
+		look = 1112, lookFemale = 1111, -- Trader Dress
+		needsHireling = true,
 	},
 	["contract_banker"] = {
-		displayName = "Banker's Contract", category = "supplies", minRank = 0, cost = 400,
+		displayName = "Banker's Contract", category = "hirelings", minRank = 0, cost = 400,
 		description = "Teaches one of your hirelings to bank your gold. Use it on the hireling.",
 		itemId = 22706, count = 1, oneTime = false,
+		look = 1110, lookFemale = 1109, -- Banker Dress
+		needsHireling = true,
 	},
 	["contract_cook"] = {
-		displayName = "Cook's Contract", category = "supplies", minRank = 0, cost = 400,
+		displayName = "Cook's Contract", category = "hirelings", minRank = 0, cost = 400,
 		description = "Teaches one of your hirelings to cook. Use it on the hireling.",
 		itemId = 23547, count = 1, oneTime = false,
-	},
-	["blessings"] = {
-		displayName = "Bao's Blessing", category = "supplies", minRank = 1, cost = 400,
-		displayItemId = 3057, -- an amulet of loss -- blessings are what stop death costing you
-		description = "All blessings, at once. Cheaper than dying without them.",
-		oneTime = false,
-		grant = function(player)
-			local granted = 0
-			for blessing = 1, BLESSING_COUNT do
-				if not player:hasBlessing(blessing) then
-					player:addBlessing(blessing, 1)
-					granted = granted + 1
-				end
-			end
-			if granted == 0 then
-				return false, "You already carry every blessing."
-			end
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format(
-				"Old Man Bao mutters something old over you. %d blessing(s) granted.", granted))
-			return true
-		end,
+		look = 1114, lookFemale = 1113, -- Cook Dress
+		needsHireling = true,
 	},
 
 	-- ── Access ────────────────────────────────────────────────────────
@@ -194,8 +139,8 @@ BaoConfig.ShopItems = {
 	-- system already reads, so nothing here is a parallel implementation.
 	["weapon_proficiency"] = {
 		displayName = "Weapon Proficiency", category = "access", minRank = 0, cost = 600,
-		displayItemId = 6109, -- a weapon rack (the whetstone 15826 read as a brick at 32px)
-		description = "Bao teaches you to actually read a weapon. Unlocks the Proficiency window.",
+		art = "/modules/game_bao/images/proficiency", -- the same icon as its side button
+		description = "Opens the Weapon Proficiency window.",
 		oneTime = true,
 		storageKey = BaoConfig.StorageKeys.weaponProficiency, -- also sold in the store (5171)
 		grant = function(player)
@@ -208,7 +153,7 @@ BaoConfig.ShopItems = {
 	["gems_access"] = {
 		displayName = "Gems", category = "access", minRank = 0, cost = 600,
 		displayItemId = 44604, -- a large knight gem (the small one is a speck at 32px)
-		description = "Bao shows you what is inside a stone. Unlocks the Gems window.",
+		description = "Opens the Gems window.",
 		oneTime = true,
 		grant = function(player)
 			player:setStorageValue(BaoConfig.StorageKeys.gemsAccess, 1)
@@ -217,101 +162,44 @@ BaoConfig.ShopItems = {
 			return true
 		end,
 	},
-	["wheel_access"] = {
-		displayName = "The Talent Compass", category = "access", minRank = 2, cost = 2500,
-		displayItemId = 8775, -- a gear wheel (1941 has no items.xml entry and drew a broken plank)
-		description = "Bao shows you the Talent Compass. What you make of it is your business.",
-		oneTime = true,
-		storageKey = BaoConfig.StorageKeys.wheelAccess, -- also sold in the store (5172)
-		grant = function(player)
-			player:setStorageValue(BaoConfig.StorageKeys.wheelAccess, 1)
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE,
-				"Old Man Bao draws a circle in the dirt and does not explain it. The Talent Compass is open to you.")
-			return true
-		end,
-	},
 	["charm_slot_7"] = {
-		displayName = "A Seventh Charm Slot", category = "access", minRank = 3, cost = 6000,
-		displayItemId = 8827, -- a charged ghost charm (the blank rune 3147 read as a grey rock)
-		description = "One more creature you can keep a charm on, forever. Stacks on top of whatever your account already allows, Premium or not.",
+		displayName = "Seventh Charm Slot", category = "access", minRank = 3, cost = 6000,
+		art = "/images/game/charms/21", tag = "7th", -- the brightest Cyclopedia charm
+		description = "Keep a charm on one more creature, for good.",
 		oneTime = true,
 		grant = function(player)
 			return player:addCharmExpansion(1)
 		end,
 	},
 	["charm_slot_8"] = {
-		displayName = "An Eighth Charm Slot", category = "access", minRank = 5, cost = 18000,
-		displayItemId = 8827,
-		description = "The last one Bao will cut for you. He does not explain why there is a limit.",
+		displayName = "Eighth Charm Slot", category = "access", minRank = 5, cost = 18000,
+		art = "/images/game/charms/21", tag = "8th",
+		description = "Keep a charm on one more creature, for good. This is the last one.",
 		oneTime = true,
 		requires = "charm_slot_7",
 		grant = function(player)
 			return player:addCharmExpansion(1)
 		end,
 	},
-	["prey_slot"] = {
-		displayName = "Third Prey Slot", category = "access", minRank = 3, cost = 4000,
-		displayItemId = 10302, -- a compass -- prey is about tracking something down
-		description = "A permanent third Prey slot. No Premium required, ever.",
-		oneTime = true,
-		storageKey = PREY_PERMANENT_SLOT_KEY, -- also sold in the store (5170)
-		grant = function(player)
-			player:setStorageValue(PREY_PERMANENT_SLOT_KEY, 1)
-			return true
-		end,
-	},
 
-	-- ── Wheel promotion scrolls ───────────────────────────────────────
-	-- Real items (43946-43950) that data/scripts/actions/items/wheel_scrolls.lua
-	-- redeems for Wheel points that stay forever -- 10/15/25/40/60 in order
-	-- since 2026-09-11 (WheelTables.PROMOTION_SCROLLS; three times the old
-	-- 3/5/9/13/20, with the wheel's three points a level). The numbers below
-	-- are read from that table so the shop can never disagree with the scroll.
-	--
-	-- Pricing rises faster than the points do, deliberately: the cheap
-	-- scrolls should feel reachable within a couple of bounty weeks and the
-	-- advanced one should be a genuine season-long goal.
-	["scroll_abridged"] = {
-		displayName = "Abridged Promotion Scroll", category = "wheel", minRank = 2, cost = 900,
-		description = string.format("+%d Talent Compass points. They stay forever.", WheelTables.PROMOTION_SCROLLS[43946].points),
-		itemId = 43946, count = 1, oneTime = true,
-	},
-	["scroll_basic"] = {
-		displayName = "Basic Promotion Scroll", category = "wheel", minRank = 3, cost = 2000,
-		description = string.format("+%d Talent Compass points. They stay forever.", WheelTables.PROMOTION_SCROLLS[43947].points),
-		itemId = 43947, count = 1, oneTime = true,
-	},
-	["scroll_revised"] = {
-		displayName = "Revised Promotion Scroll", category = "wheel", minRank = 4, cost = 4500,
-		description = string.format("+%d Talent Compass points. They stay forever.", WheelTables.PROMOTION_SCROLLS[43948].points),
-		itemId = 43948, count = 1, oneTime = true,
-	},
-	["scroll_extended"] = {
-		displayName = "Extended Promotion Scroll", category = "wheel", minRank = 5, cost = 9000,
-		description = string.format("+%d Talent Compass points. They stay forever.", WheelTables.PROMOTION_SCROLLS[43949].points),
-		itemId = 43949, count = 1, oneTime = true,
-	},
-	["scroll_advanced"] = {
-		displayName = "Advanced Promotion Scroll", category = "wheel", minRank = 6, cost = 18000,
-		description = string.format("+%d Talent Compass points. The last thing on the wall.", WheelTables.PROMOTION_SCROLLS[43950].points),
-		itemId = 43950, count = 1, oneTime = true,
-	},
+	-- (The five Talent Compass promotion scrolls, category "wheel", lived here
+	-- until the Compass was removed on 2026-10-23.)
 
 	-- ── Capacity ──────────────────────────────────────────────────────
 	-- The most on-theme purchases in the shop: Bao deepening Bao.
 	["hunt_slot_4"] = {
-		displayName = "A Fourth Hunt", category = "capacity", minRank = 3, cost = 5000,
-		displayItemId = 2822, -- a map -- one more place to be
-		description = "Carry four of Bao's hunts at once instead of three.",
+		displayName = "Fourth Hunt Slot", category = "capacity", minRank = 3, cost = 5000,
+		displayItemId = 12260, tag = "4th", -- a hunting horn
+		description = "Carry 4 hunts at once instead of 3.",
 		oneTime = true,
 		grant = function(player)
 			return BaoState.grantExtraSlot(player, 1)
 		end,
 	},
 	["hunt_slot_5"] = {
-		displayName = "A Fifth Hunt", category = "capacity", minRank = 5, cost = 15000,
-		displayItemId = 347, -- a scroll -- one more contract
-		description = "Carry five. Bao will ask if you are sure. He will still say yes.",
+		displayName = "Fifth Hunt Slot", category = "capacity", minRank = 5, cost = 15000,
+		displayItemId = 12260, tag = "5th",
+		description = "Carry 5 hunts at once instead of 4.",
 		oneTime = true,
 		requires = "hunt_slot_4",
 		grant = function(player)
@@ -324,71 +212,6 @@ BaoConfig.ShopItems = {
 	-- and BaoConfig.spendRuneCharge below are still the rune's own code.)
 }
 
--- ─── Trophies ───────────────────────────────────────────────────────────
---
--- Purely cosmetic, and the most expensive things Bao owns. That is the point:
--- nothing here changes a number, so pricing them at the top of the curve
--- costs the game's balance nothing while giving the endgame something to
--- actually chase. The last two are meant to take months.
---
--- The thematic tie-ins are deliberate. The bear and wolf mounts are the
--- creatures whose paws you have been handing Bao since level 1, and the Gorgon
--- Hydra is the payoff for every hydra head in the Deep Country bounty pool --
--- you spent the whole game bringing him those, and now you ride one.
-BaoConfig.Trophies = {
-	{ key = "outfit_hunter",     name = "Hunter's Garb",       rank = 1, cost = 800,
-	  desc = "The coat Bao's people wear. You have earned the right to it.",
-	  grant = grantOutfit(137, 129, "Hunter"), look = 137, lookFemale = 129 },
-	{ key = "mount_rapid_boar",  name = "Rapid Boar",          rank = 1, cost = 1000,
-	  desc = "You started out chasing these. Now one carries you.",
-	  grant = grantMount(10, "Rapid Boar"), look = 377 },
-	{ key = "outfit_wayfarer",   name = "Wayfarer's Clothes",  rank = 2, cost = 2000,
-	  desc = "For a hunter who has started going further than the doorstep.",
-	  grant = grantOutfit(366, 367, "Wayfarer"), look = 366, lookFemale = 367 },
-	{ key = "mount_shadow_hart", name = "Shadow Hart",         rank = 2, cost = 3000,
-	  desc = "The stag. Every hunter's first proper quarry, tamed.",
-	  grant = grantMount(72, "Shadow Hart"), look = 685 },
-	{ key = "mount_war_bear",    name = "War Bear",            rank = 3, cost = 8000,
-	  desc = "You have been bringing Bao their paws for years. He noticed.",
-	  grant = grantMount(3, "War Bear"), look = 370 },
-	{ key = "mount_crystal_wolf", name = "Crystal Wolf",       rank = 3, cost = 8000,
-	  desc = "Same arrangement as the bear, and it likes you rather less.",
-	  grant = grantMount(16, "Crystal Wolf"), look = 390 },
-	{ key = "outfit_beastmaster", name = "Beastmaster's Attire", rank = 3, cost = 5000,
-	  desc = "Worn by hunters the animals have stopped arguing with.",
-	  grant = grantOutfit(636, 637, "Beastmaster"), look = 636, lookFemale = 637 },
-	{ key = "mount_feral_tiger", name = "Feral Tiger",         rank = 4, cost = 20000,
-	  desc = "It hunts the way Bao taught you. Respect that, then ride it.",
-	  grant = grantMount(124, "Feral Tiger"), look = 1092 },
-	{ key = "outfit_dragon_slayer", name = "Dragon Slayer's Plate", rank = 4, cost = 12000,
-	  desc = "The old milestone. Everyone knows what it means.",
-	  grant = grantOutfit(1289, 1288, "Dragon Slayer"), look = 1289, lookFemale = 1288 },
-	{ key = "outfit_dragon_knight", name = "Dragon Knight's Plate", rank = 5, cost = 30000,
-	  desc = "Heavier, older, and considerably harder to earn.",
-	  grant = grantOutfit(1445, 1444, "Dragon Knight"), look = 1445, lookFemale = 1444 },
-	{ key = "mount_emperor_deer", name = "Emperor Deer",       rank = 5, cost = 45000,
-	  desc = "The one that got away, every time, for years. Not any more.",
-	  grant = grantMount(74, "Emperor Deer"), look = 687 },
-	{ key = "outfit_trophy_hunter", name = "Trophy Hunter's Regalia", rank = 6, cost = 100000,
-	  desc = "There is no higher compliment Bao can pay you than this coat.",
-	  grant = grantOutfit(958, 957, "Trophy Hunter"), look = 958, lookFemale = 957 },
-	{ key = "mount_gorgon_hydra", name = "Gorgon Hydra",       rank = 6, cost = 150000,
-	  desc = "You have handed Bao a great many hydra heads. He kept the rest.",
-	  grant = grantMount(223, "Gorgon Hydra"), look = 1724 },
-}
-
-for _, trophy in ipairs(BaoConfig.Trophies) do
-	BaoConfig.ShopItems[trophy.key] = {
-		displayName = trophy.name, category = "prestige",
-		minRank = trophy.rank, cost = trophy.cost,
-		description = trophy.desc, oneTime = true,
-		grant = trophy.grant,
-		-- Preview lookType. An outfit or a mount has no item sprite, so without
-		-- this the client drew nothing at all and a 150,000-Mark mount was an
-		-- empty row -- the single worst place in the window to show a blank.
-		look = trophy.look, lookFemale = trophy.lookFemale,
-	}
-end
 
 
 -- ─── Potions, priced per unit ───────────────────────────────────────────
@@ -402,32 +225,35 @@ end
 -- costs are deliberately low -- Marks should buy CONVENIENCE here, because
 -- anything gold can already buy has no business being expensive in Marks. What
 -- the shop charges real Marks for is the things gold cannot touch.
+--
+-- (!) The numbers in `desc` are copied from potionData in
+-- data/scripts/actions/other/potions.lua. Change one, change the other.
 local POTIONS = {
 	{ key = "potion_health",      id = 266,   name = "Health Potions",          rank = 0, unit = 2,
-	  desc = "The ordinary kind. Bao keeps a crate of them." },
+	  desc = "Heals 7-8% of your health. Anyone can drink it." },
 	{ key = "potion_mana",        id = 268,   name = "Mana Potions",            rank = 0, unit = 2,
-	  desc = "The ordinary kind. Bao keeps a crate of these too." },
+	  desc = "Gives 75-125 mana. Anyone can drink it." },
 	{ key = "potion_strong_health", id = 236, name = "Strong Health Potions",   rank = 1, unit = 4,
-	  desc = "For when the ordinary kind stops keeping up." },
+	  desc = "Heals 9-10% of your health. Level 50. Knights, paladins." },
 	{ key = "potion_strong_mana", id = 237,  name = "Strong Mana Potions",      rank = 1, unit = 4,
-	  desc = "For when the ordinary kind stops keeping up." },
+	  desc = "Gives 115-185 mana. Level 50. Anyone can drink it." },
 	{ key = "potion_great_health", id = 239, name = "Great Health Potions",     rank = 2, unit = 7,
-	  desc = "Hunters who have stopped pretending they are careful." },
+	  desc = "Heals 12-13% of your health. Level 80. Knights." },
 	{ key = "potion_great_mana",  id = 238,  name = "Great Mana Potions",       rank = 2, unit = 7,
-	  desc = "Hunters who have stopped pretending they are careful." },
+	  desc = "Gives 150-250 mana. Level 80. Sorcerers, druids, paladins." },
 	{ key = "potion_great_spirit", id = 7642, name = "Great Spirit Potions",    rank = 3, unit = 9,
-	  desc = "Both at once, for those who need both at once." },
+	  desc = "Heals 9-10% of your health, gives 100-200 mana. Level 80. Paladins." },
 	{ key = "potion_ultimate_health", id = 7643, name = "Ultimate Health Potions", rank = 4, unit = 12,
-	  desc = "When the great kind stopped being enough." },
+	  desc = "Heals 15-16% of your health. Level 130. Knights." },
 	{ key = "potion_ultimate_mana", id = 23373, name = "Ultimate Mana Potions", rank = 4, unit = 12,
-	  desc = "When the great kind stopped being enough." },
+	  desc = "Gives 450-550 mana. Level 130. Sorcerers, druids." },
 	{ key = "potion_ultimate_spirit", id = 23374, name = "Ultimate Spirit Potions", rank = 5, unit = 16,
-	  desc = "The last word in not dying. Bao charges accordingly." },
+	  desc = "Heals 12-13% of your health, gives 200-250 mana. Level 130. Paladins." },
 }
 
 for _, p in ipairs(POTIONS) do
 	BaoConfig.ShopItems[p.key] = {
-		displayName = p.name, category = "supplies",
+		displayName = p.name, category = "potions",
 		minRank = p.rank, cost = p.unit, itemId = p.id,
 		description = p.desc, oneTime = false,
 		-- `scalable` tells the client to draw a quantity stepper and multiply
@@ -508,16 +334,14 @@ function BaoConfig.validateShop()
 	return problems
 end
 
--- Prey is hidden for launch (config.lua preySystemEnabled, 2026-09-16). Bao
--- cannot sell a slot for a window nobody can open, so his entry is dropped
--- while the flag is off. Everything downstream follows from the entry being
--- absent: the shop list is built from pairs(ShopItems), the Profile milestone
--- loop skips a key with no item, the unlock count drops by one, and a crafted
--- purchase packet gets "That item is not available." Nothing else to switch --
--- flip the config flag and his card is back.
-if not configManager.getBoolean(configKeys.PREY_SYSTEM_ENABLED) then
-	BaoConfig.ShopItems.prey_slot = nil
-end
+-- A hidden system's card is dropped from ShopItems at load. Everything
+-- downstream follows from the entry being absent: the shop list is built from
+-- pairs(ShopItems), the Profile milestone loop skips a key with no item, the
+-- unlock count drops by one, and a crafted purchase packet gets "That item is
+-- not available." (Prey's prey_slot card and its config gate were removed with
+-- the system on 2026-10-23.) The gate for gems_access lives at the end of
+-- data/lib/gems/gems.lua (Gems.ENABLED): that file loads after this one, so
+-- it does the dropping.
 
 -- Runs at load, like the ladder and bounty checks. An unnamed item or a
 -- dangling `requires` is invisible until a player opens the tab and finds a

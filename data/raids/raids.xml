@@ -27,6 +27,7 @@
 	<raid name="orshabaal" file="orshabaal.xml" interval2="2880" margin="120" />
 	<raid name="palecount" file="palecount.xml" interval2="2880" margin="120" />
 	<raid name="zulazza" file="zulazza.xml" interval2="2880" margin="120" />
+	<raid name="arbaziloth" file="arbaziloth.xml" interval2="2880" margin="120" />
 
 	<!-- MID: twice a day on average -->
 	<raid name="dragon" file="dragonsMountain.xml" interval2="720" margin="60" />

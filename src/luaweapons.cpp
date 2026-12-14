@@ -27,7 +27,8 @@ int luaCreateWeapon(lua_State* L)
 	switch (type) {
 		case WEAPON_SWORD:
 		case WEAPON_AXE:
-		case WEAPON_CLUB: {
+		case WEAPON_CLUB:
+		case WEAPON_FIST: {
 			auto weapon = std::make_unique<WeaponMelee>(LuaScriptInterface::getScriptEnv()->getScriptInterface());
 			weapon->weaponType = type;
 			weapon->fromLua = true;

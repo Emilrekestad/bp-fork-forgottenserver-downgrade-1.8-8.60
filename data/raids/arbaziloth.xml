@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Arbaziloth -- once every two days on average (Knight Claws, owner 2026-11-21:
+	"he should come back"). The weakened version is the one that drops the
+	inferniarch weapons, and since 2026-11-21 the inferniarch claws too.
+
+	Placed on the lowest floor of the inferniarch caves, in ground already held by
+	Brinebrute Inferniarch spawns. The boss tile is a Brinebrute spawn point.
+	Probed on the LOCAL server 2026-11-21 (Game.createMonster on the tile, and the
+	share of usable tiles in the escort box). Re-probe on prod with map.probe
+	before the first deploy, and before moving any coordinate in this file.
+-->
+<raid>
+	<announce delay="1000" type="event" message="Arbaziloth is awake! He waits deep in the inferniarch caves." />
+
+	<singlespawn delay="4000" name="Weakened Arbaziloth" x="33834" y="32358" z="11" />
+
+	<areaspawn delay="6000" radius="8" centerx="33834" centery="32358" centerz="11">
+		<monster name="Brinebrute Inferniarch" amount="4" />
+	</areaspawn>
+</raid>

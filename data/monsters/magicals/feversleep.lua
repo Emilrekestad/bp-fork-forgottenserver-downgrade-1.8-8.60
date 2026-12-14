@@ -90,6 +90,7 @@ monster.loot = {
 	{ name = "cyan crystal fragment", chance = 18000 },
 	{ name = "trapped bad dream monster", chance = 17000 },
 	{ name = "bowl of terror sweat", chance = 14000 },
+	{ name = "dream matter", chance = 400 }, -- umbral upgrades (owner 2026-11-22)
 }
 
 monster.attacks = {

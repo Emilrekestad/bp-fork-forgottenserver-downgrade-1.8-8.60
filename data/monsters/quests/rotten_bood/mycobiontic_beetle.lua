@@ -90,6 +90,7 @@ monster.loot = {
 	{ name = "violet gem", chance = 18920 },
 	{ name = "blue gem", chance = 15920 },
 	{ name = "small ruby", chance = 24560, maxCount = 3 },
+	{ id = 50239, chance = 200 }, -- amber kusarigama (Knight Claws, owner 2026-11-22)
 }
 
 monster.attacks = {

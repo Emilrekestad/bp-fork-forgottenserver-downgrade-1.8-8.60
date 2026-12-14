@@ -35,8 +35,6 @@ extern Game g_game;
 extern Vocations g_vocations;
 
 namespace {
-constexpr uint32_t CHAIN_SYSTEM_STORAGE = 40001;
-
 std::shared_ptr<Item> getSharedItem(Item* item)
 {
 	return item ? item->weak_from_this().lock() : nullptr;
@@ -1417,8 +1415,8 @@ void Player::addSkillAdvance(skills_t skill, uint64_t count, bool artificial /*=
 		skills[skill].tries = 0;
 		skills[skill].percent = 0;
 
-		sendTextMessage(MESSAGE_EVENT_ADVANCE,
-		                fmt::format("You advanced to {:s} level {:d}.", getSkillName(skill), skills[skill].level));
+		sendTextMessage(castSkillLine(MESSAGE_EVENT_ADVANCE, fmt::format("You advanced to {:s} level {:d}.",
+		                                                                  getSkillName(skill), skills[skill].level)));
 
 		g_creatureEvents->playerAdvance(this, skill, (skills[skill].level - 1), skills[skill].level);
 
@@ -1476,8 +1474,8 @@ void Player::removeSkillTries(skills_t skill, uint64_t count, bool notify /* = f
 	if (notify) {
 		bool sendUpdateSkills = false;
 		if (oldLevel != skills[skill].level) {
-			sendTextMessage(MESSAGE_EVENT_ADVANCE, fmt::format("You were downgraded to {:s} level {:d}.",
-			                                                   getSkillName(skill), skills[skill].level));
+			sendTextMessage(castSkillLine(MESSAGE_EVENT_ADVANCE, fmt::format("You were downgraded to {:s} level {:d}.",
+			                                                                  getSkillName(skill), skills[skill].level)));
 			sendUpdateSkills = true;
 		}
 
@@ -2371,7 +2369,8 @@ void Player::onCreatureAppear(Creature* creature, bool isLogin)
 			}
 		}
 
-		IOLoginData::updateOnlineStatus(getGUID(), true, client->isBroadcasting(), client->password(), client->description(), client->spectatorList().size());
+		IOLoginData::updateOnlineStatus(getGUID(), true, client->isBroadcasting(), client->isPrivateCast(),
+		                                client->getViewerCount());
 
 		g_scheduler.addEvent(createSchedulerTask(500, [id = getID()]() { Familiar::restoreFamiliarOnLogin(id); }));
 	}
@@ -2554,6 +2553,18 @@ void Player::onRemoveCreature(Creature* creature, bool isLogout)
 	Creature::onRemoveCreature(creature, isLogout);
 
 	if (creature == this) {
+		// Live: leaving the world ends this character's own Live (and forgets its
+		// mode) and any Live it watches through the in-game stream (round 3).
+		// A death removes the Player too (isLogout false): its Live is kept for
+		// the relog from the death window (C5, C8; ProtocolGame::finishLogin).
+		if (client) {
+			if (!isLogout) {
+				client->keepForRelog(getGUID());
+			}
+			client->clear();
+		}
+		ProtocolSpectator::removeWatcherByGuid(getGUID());
+
 		for (int32_t slot = CONST_SLOT_FIRST; slot <= CONST_SLOT_LAST; ++slot) {
 			Item* item = inventory[slot].get();
 			if (item) {
@@ -2980,9 +2991,22 @@ void Player::onThink(uint32_t interval)
 		return;
 	}
 
+	// Live (docs/cast-system/PLAN.md C6): castEnabled turned off by a config reload
+	// ends running Lives at the next think, so the bonus stops paying.
+	if (client && client->isBroadcasting() && !getBoolean(ConfigManager::CAST_ENABLED)) {
+		client->stopCast(*this, CastText::OFF);
+	}
+
+	// Live (C10): one merged update a second at most. The flag is cleared first so
+	// a change made by the Lua event shows at the next think.
 	if (client && client->isWaitingForUpdate()) {
-		IOLoginData::updateOnlineStatus(getGUID(), false, client->isBroadcasting(), client->password(), client->description(), client->spectatorList().size());
 		client->setUpdateStatus(false);
+		IOLoginData::updateOnlineStatus(getGUID(), false, client->isBroadcasting(), client->isPrivateCast(),
+		                                client->getViewerCount());
+		g_events->eventPlayerOnCastUpdate(this);
+		if (client) {
+			client->sendWatchStateAll();
+		}
 	}
 
 	if (client) {
@@ -2995,7 +3019,7 @@ void Player::onThink(uint32_t interval)
 		addMessageBuffer();
 	}
 
-	if (!getTile()->hasFlag(TILESTATE_NOLOGOUT) && !isAccessPlayer() && !(client && client->protocol() && client->protocol()->isSpectator) && !hasCondition(CONDITION_INFIGHT)) {
+	if (!getTile()->hasFlag(TILESTATE_NOLOGOUT) && !isAccessPlayer() && !hasCondition(CONDITION_INFIGHT)) {
 		idleTime += interval;
 		const int32_t kickAfterMinutes = getInteger(ConfigManager::KICK_AFTER_MINUTES);
 		if (idleTime > (kickAfterMinutes * 60000) + 60000) {
@@ -3093,11 +3117,18 @@ void Player::drainHealth(const std::shared_ptr<Creature>& attacker, int32_t dama
 {
 	Creature::drainHealth(attacker, damage);
 	sendStats();
+	// Live round 3: taking damage ends watching another player's Live at once.
+	if (damage > 0) {
+		ProtocolSpectator::onWatcherHurt(getGUID());
+	}
 }
 
 void Player::drainMana(const std::shared_ptr<Creature>& attacker, int32_t manaLoss)
 {
 	onAttacked();
+	if (manaLoss > 0) {
+		ProtocolSpectator::onWatcherHurt(getGUID()); // a hit on the magic shield is damage too
+	}
 	changeMana(-manaLoss);
 
 	if (attacker) {
@@ -3132,7 +3163,7 @@ void Player::addManaSpent(uint64_t amount, bool artificial /*= false*/)
 		magLevel++;
 		manaSpent = 0;
 
-		sendTextMessage(MESSAGE_EVENT_ADVANCE, fmt::format("You advanced to magic level {:d}.", magLevel));
+		sendTextMessage(castSkillLine(MESSAGE_EVENT_ADVANCE, fmt::format("You advanced to magic level {:d}.", magLevel)));
 
 		g_creatureEvents->playerAdvance(this, SKILL_MAGLEVEL, magLevel - 1, magLevel);
 
@@ -3189,7 +3220,8 @@ void Player::removeManaSpent(uint64_t amount, bool notify /* = false*/)
 	if (notify) {
 		bool sendUpdateStats = false;
 		if (oldLevel != magLevel) {
-			sendTextMessage(MESSAGE_EVENT_ADVANCE, fmt::format("You were downgraded to magic level {:d}.", magLevel));
+			sendTextMessage(
+			    castSkillLine(MESSAGE_EVENT_ADVANCE, fmt::format("You were downgraded to magic level {:d}.", magLevel)));
 			sendUpdateStats = true;
 		}
 
@@ -3256,8 +3288,8 @@ void Player::addExperience(const std::shared_ptr<Creature>& source, uint64_t exp
 
 		g_creatureEvents->playerAdvance(this, SKILL_LEVEL, prevLevel, level);
 
-		sendTextMessage(MESSAGE_EVENT_ADVANCE,
-		                fmt::format("You advanced from Level {:d} to Level {:d}.", prevLevel, level));
+		sendTextMessage(castForViewers(MESSAGE_EVENT_ADVANCE,
+		                               fmt::format("You advanced from Level {:d} to Level {:d}.", prevLevel, level)));
 	}
 
 	if (nextLevelExp > currLevelExp) {
@@ -3336,8 +3368,8 @@ void Player::removeExperience(uint64_t exp, bool sendText /* = false*/)
 			p->updateSharedExperience();
 		}
 
-		sendTextMessage(MESSAGE_EVENT_ADVANCE,
-		                fmt::format("You were downgraded from Level {:d} to Level {:d}.", oldLevel, level));
+		sendTextMessage(castForViewers(MESSAGE_EVENT_ADVANCE,
+		                               fmt::format("You were downgraded from Level {:d} to Level {:d}.", oldLevel, level)));
 	}
 
 	uint64_t nextLevelExp = Player::getExpForLevel(level + 1);
@@ -3725,6 +3757,12 @@ void Player::death(Creature* lastHitCreature)
 		refreshDeathPingWindow();
 		sendStats();
 		sendSkills();
+		// Live (docs/cast-system/PLAN.md S9): no logout follows a death here, the
+		// Player stays in the world until the client acts. End the Live now, keep
+		// the mode, so a relog inside castResumeSeconds goes live again (C8).
+		if (client) {
+			client->endCast(fmt::format(fmt::runtime(CastText::NOT_LIVE), getName()), true);
+		}
 		sendReLoginWindow();
 
 		// Add death log entry for blessing history
@@ -3893,13 +3931,13 @@ bool Player::removeVIP(uint32_t vipGuid)
 bool Player::addVIP(uint32_t vipGuid, std::string_view vipName, VipStatus_t status)
 {
 	if (VIPList.size() >= getMaxVIPEntries()) {
-		sendTextMessage(MESSAGE_STATUS_SMALL, "You cannot add more buddies.");
+		sendTextMessage(castOwnerOnly(MESSAGE_STATUS_SMALL, "You cannot add more buddies."));
 		return false;
 	}
 
 	auto result = VIPList.insert(vipGuid);
 	if (!result.second) {
-		sendTextMessage(MESSAGE_STATUS_SMALL, "This player is already in your list.");
+		sendTextMessage(castOwnerOnly(MESSAGE_STATUS_SMALL, "This player is already in your list."));
 		return false;
 	}
 
@@ -6024,59 +6062,6 @@ bool Player::isPremium() const
 
 void Player::setPremiumTime(time_t premiumEndsAt) { this->premiumEndsAt = premiumEndsAt; }
 
-bool Player::checkChainSystem() const
-{
-	if (!ConfigManager::getBoolean(ConfigManager::CHAIN_SYSTEM_ENABLED)) {
-		return false;
-	}
-
-	if (vocation->canCleave()) {
-		return false;
-	}
-
-	if (isPaladin()) {
-		return false;
-	}
-
-	if (!cachedPlayerSettings_) {
-		cachedPlayerSettings_ = KVStore::getInstance().scoped("player")->scoped(fmt::format("{}", getGUID()))->scoped("settings");
-	}
-	auto chainValue = cachedPlayerSettings_->get("chainSystem");
-	if (chainValue.has_value()) {
-		return chainValue->get<BooleanType>();
-	}
-
-	const auto legacyValue = getStorageValue(CHAIN_SYSTEM_STORAGE);
-	if (!legacyValue.has_value()) {
-		return false;
-	}
-
-	const bool enabled = legacyValue.value() == 1;
-	cachedPlayerSettings_->set("chainSystem", ValueWrapper(enabled));
-	return enabled;
-}
-
-bool Player::checkCleaveSystem() const
-{
-	if (!ConfigManager::getBoolean(ConfigManager::CLEAVE_SYSTEM_ENABLED)) {
-		return false;
-	}
-
-	if (!vocation->canCleave()) {
-		return false;
-	}
-
-	if (!cachedPlayerSettings_) {
-		cachedPlayerSettings_ = KVStore::getInstance().scoped("player")->scoped(fmt::format("{}", getGUID()))->scoped("settings");
-	}
-	auto cleaveValue = cachedPlayerSettings_->get("cleaveSystem");
-	if (cleaveValue.has_value()) {
-		return cleaveValue->get<BooleanType>();
-	}
-
-	return true; // enabled by default for vocations that can cleave
-}
-
 PartyShields_t Player::getPartyShield(const Player* player) const
 {
 	if (!player) {
@@ -6870,7 +6855,6 @@ void Player::lootCorpse(Container* container)
 	std::vector<std::pair<Item*, uint64_t>> moneyItemsToDeposit;
 	std::unordered_set<Item*> queuedMoneyItems;
 	bool missingGoldPouchMessageSent = false;
-	bool skipCoinMessageSent = false;
 
 	auto moveAutolootItem = [&](Item* item, uint16_t backpackId = 0) {
 		ReturnValue ret;
@@ -6959,10 +6943,8 @@ void Player::lootCorpse(Container* container)
 				bool explicitlyListed = !autolootConfig.lootAnything &&
 				                        autolootConfig.itemList.find(item->getID()) != autolootConfig.itemList.end();
 				if (!explicitlyListed) {
-					if (!skipCoinMessageSent) {
-						sendTextMessage(MESSAGE_STATUS_SMALL, "AutoLoot: Coin collection is disabled. Use !autoloot gold to enable.");
-						skipCoinMessageSent = true;
-					}
+					// No message: !autoloot was retired 2026-10-11, so a player
+					// has no way to turn coin collection on (PLAN.md S2).
 					continue;
 				}
 			}
@@ -8561,7 +8543,8 @@ bool Player::addOfflineTrainingTries(skills_t skill, uint64_t tries)
 		manaSpent += tries;
 
 		if (magLevel != currMagLevel) {
-			sendTextMessage(MESSAGE_EVENT_ADVANCE, fmt::format("You advanced to magic level {:d}.", magLevel));
+			sendTextMessage(
+			    castSkillLine(MESSAGE_EVENT_ADVANCE, fmt::format("You advanced to magic level {:d}.", magLevel)));
 		}
 
 		uint8_t newPercent;
@@ -8613,8 +8596,8 @@ bool Player::addOfflineTrainingTries(skills_t skill, uint64_t tries)
 		skills[skill].tries += tries;
 
 		if (currSkillLevel != skills[skill].level) {
-			sendTextMessage(MESSAGE_EVENT_ADVANCE,
-			                fmt::format("You advanced to {:s} level {:d}.", getSkillName(skill), skills[skill].level));
+			sendTextMessage(castSkillLine(MESSAGE_EVENT_ADVANCE, fmt::format("You advanced to {:s} level {:d}.",
+			                                                                  getSkillName(skill), skills[skill].level)));
 		}
 
 		uint8_t newPercent;
@@ -8695,6 +8678,12 @@ void Player::applyOfflineTraining(uint32_t trainingTime)
 			if (skills[SKILL_CLUB].level > maxLevel) {
 				maxLevel = skills[SKILL_CLUB].level;
 				bestMelee = SKILL_CLUB;
+			}
+
+			// Knight Claws 2026-11-21: fist counts as a knight melee skill.
+			if (skills[SKILL_FIST].level > maxLevel) {
+				maxLevel = skills[SKILL_FIST].level;
+				bestMelee = SKILL_FIST;
 			}
 
 			addOfflineTrainingTries(bestMelee, static_cast<uint64_t>(tries * knightMelee));

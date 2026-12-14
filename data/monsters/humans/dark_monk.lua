@@ -24,7 +24,7 @@ monster.Bestiary = {
 	CharmsPoints = 15,
 	Stars = 2,
 	Occurrence = 0,
-	Locations = "Dark Cathedral, Vandura (Cult Cave), Foreigner Quarter.",
+	Locations = "Dark Cathedral, Vandura (Cult Cave).",
 }
 
 monster.health = 190
@@ -93,6 +93,8 @@ monster.loot = {
 	{ name = "dark rosary", chance = 10500 },
 	{ name = "rope belt", chance = 6666 },
 	{ name = "safety pin", chance = 990 },
+	{ id = 51119, chance = 1500 }, -- simple jo staff (Knight Claws, owner 2026-11-22)
+	{ id = 50271, chance = 800 }, -- fists of enlightenment (Knight Claws, owner 2026-11-22)
 }
 
 monster.attacks = {

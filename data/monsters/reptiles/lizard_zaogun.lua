@@ -94,6 +94,7 @@ monster.loot = {
 	{ name = "zaoan legs", chance = 1001 },
 	{ name = "zaogun flag", chance = 8280 },
 	{ name = "zaogun shoulderplates", chance = 14980 },
+	{ id = 50272, chance = 400 }, -- sai of enlightenment (Knight Claws, owner 2026-11-22)
 }
 
 monster.attacks = {

@@ -51,7 +51,8 @@ local RETIRED_OFFERS = {
 	-- spent saying nothing. The ornate/gilded/shiny half survives in each case.
 	[14308] = true, -- Mailbox            (Ornate Mailbox, 14310, remains)
 	[14307] = true, -- Imbuing Shrine     (Gilded Imbuing Shrine, 14306)
-	[14303] = true, -- Daily Reward Shrine (Shiny Daily Reward Shrine, 14311)
+	[14303] = true, -- Daily Reward Shrine (system removed 2026-10-23)
+	[14311] = true, -- Shiny Daily Reward Shrine (system removed 2026-10-23)
 
 	-- Two weapons in Equipment, removed 2026-10-12 at the owner's request.
 	-- They were retired here once before (2026-09-16), but that edit never
@@ -61,27 +62,36 @@ local RETIRED_OFFERS = {
 	[4102] = true, -- Fire Axe
 }
 
--- Prey is hidden for launch (config.lua preySystemEnabled, 2026-09-16). While
--- it is off its two offers are treated exactly like a retired one: filtered
--- out of the catalogue AND refused by the buy handler, which is what the
--- retired path already does at both ends. Nothing is deleted -- flip the
--- config flag and both tiles come back.
-local PREY_SLOT_UNLOCK_ID = 5170
+-- Prey was removed on 2026-10-23 (owner). Its two offers -- 4002 Prey
+-- Wildcard x5 and 5170 Third Prey Slot -- are gone from gamestore.xml and
+-- UNLOCK_OFFERS; the ids stay retired here so an old client's buy packet for
+-- either is refused like any other retired offer.
+RETIRED_OFFERS[4002] = true
+RETIRED_OFFERS[5170] = true
 
-local function preySystemEnabled()
-	return configManager.getBoolean(configKeys.PREY_SYSTEM_ENABLED)
-end
+-- Server Boosts that buy power, retired 2026-12-14 (owner: "stop selling the
+-- exp rarity boosts and those type of stuff"; the rule is that money never
+-- buys power). The GlobalBoosts mechanic stays (console knob, events); only
+-- the way to buy these goes. With all of them retired the Server Boosts
+-- category empties and is not sent. New, non-power boosts get NEW ids.
+RETIRED_OFFERS[7101] = true -- Experience Boost
+RETIRED_OFFERS[7102] = true -- Speed Boost
+RETIRED_OFFERS[7103] = true -- Spawn Boost
+RETIRED_OFFERS[7104] = true -- Regeneration Boost
+RETIRED_OFFERS[7106] = true -- Rarity Boost
 
-local function isPreyOffer(offer)
-	return tostring(offer.oftype or ""):lower() == "prey_wildcard" or offer.id == PREY_SLOT_UNLOCK_ID
-end
+-- Premium Time for coins, retired 2026-12-14 (owner: account status comes
+-- only from a Premium, VIP or Ultra subscription paid monthly on the website;
+-- it can no longer be bought with Backpack Coins). Time already bought keeps
+-- running. The Premium Time category empties and is not sent.
+RETIRED_OFFERS[1001] = true -- 30 Days of Premium Time
+RETIRED_OFFERS[1002] = true -- 90 Days of Premium Time
+RETIRED_OFFERS[1003] = true -- 180 Days of Premium Time
+RETIRED_OFFERS[1004] = true -- 360 Days of Premium Time
 
 local function isRetiredOffer(offer)
 	if offer == nil then
 		return false
-	end
-	if isPreyOffer(offer) and not preySystemEnabled() then
-		return true
 	end
 	return RETIRED_OFFERS[offer.id] == true
 end
@@ -858,10 +868,10 @@ end
 --                      echoes. Waives the gold fee the charm window's own
 --                      Reset button charges (100k + 11k per level over 100),
 --                      which is the whole product: Game.resetBestiaryCharms.
---   Wheel Reset   200  one token in the buyer's wheel KV, consumed by the
---                      wheel's save handler the first time a save lowers any
---                      slot. One token covers a save that empties every slot
---                      at once, so it is a full reset as well as a nudge.
+--   Wheel Reset   200  one token in the buyer's wheel KV, used by the Talent
+--                      Compass's Reset button (0x62 with RESET_MARK): it
+--                      empties all 36 slots and every point comes back.
+--                      Saves can only add.
 --   Ledger Reset  400  clears every Ledger rank and refunds every Mark they
 --                      cost: BaoLedger.reset.
 --
@@ -880,9 +890,10 @@ end
 -- moving the resets, which also freed 5151-5152 before they collided with the
 -- Banker's and Cook's Contracts the same way. Check the pool comment above
 -- hirelingJobOffers() before taking an id in this range.
-local WHEEL_RESET_OFFER_ID = 5160
-local WHEEL_RESET_PRICE = 200
-local WHEEL_RESET_SCROLL_ITEM = 43950 -- advanced promotion scroll
+-- 5160 Talent Compass Reset (oftype wheelrespec) lived here until the Compass
+-- was removed on 2026-10-23; the id stays retired below.
+RETIRED_OFFERS[5160] = true
+RETIRED_OFFERS[5172] = true -- Talent Compass unlock
 
 local CHARM_RESET_OFFER_ID = 5161
 local CHARM_RESET_PRICE = 250
@@ -903,20 +914,12 @@ local LEDGER_RESET_ART_ITEM = 2821 -- a book, for the ledger itself
 -- keep working if Bao is not loaded.
 local UNLOCK_PRICE = 500
 local UNLOCK_OFFERS = {
-	-- Hidden while prey is off (isRetiredOffer), so this id lives in one place.
-	{ id = PREY_SLOT_UNLOCK_ID, name = "Third Prey Slot", key = 780200, art = 10302,
-	  message = "Your third Prey slot is now open.",
-	  text = "A third Prey slot for this character, for good. No Premium " ..
-	         "needed. Old Man Bao sells it too, for Hunter Marks." },
+	-- 5170 Third Prey Slot lived here until Prey was removed (2026-10-23).
 	{ id = 5171, name = "Weapon Proficiency", key = 990600, art = 6109,
 	  message = "The Weapon Proficiency window is now open to you.",
 	  text = "Opens the Weapon Proficiency window for this character. Old " ..
-	         "Man Bao teaches it too, for Hunter Marks." },
-	{ id = 5172, name = "Talent Compass", key = 990601, art = 8775,
-	  message = "The Talent Compass is now open to you.",
-	  text = "Opens the Talent Compass for this character. You still need " ..
-	         "level 51, a promotion and Premium Time to use it. Old Man Bao " ..
-	         "teaches it too, for Hunter Marks." },
+	         "Man Bao teaches it too, for Favors." },
+	-- 5172 Talent Compass lived here until the Compass was removed (2026-10-23).
 }
 
 local function unlockOffers()
@@ -1042,26 +1045,14 @@ local ADDED_CATEGORIES = {
 					"Reset button.",
 			}),
 			makeOffer({
-				id = WHEEL_RESET_OFFER_ID,
-				name = "Talent Compass Reset",
-				price = WHEEL_RESET_PRICE,
-				oftype = "wheelrespec",
-				value = 1,
-				eid = WHEEL_RESET_SCROLL_ITEM,
-				description = "One rearrangement of your Talent Compass: a " ..
-					"single save may take points out of any number of slots, " ..
-					"so it empties the whole Talent Compass if you want. Adding points " ..
-					"is always free.",
-			}),
-			makeOffer({
 				id = LEDGER_RESET_OFFER_ID,
-				name = "Ledger Reset",
+				name = "Upgrades Reset",
 				price = LEDGER_RESET_PRICE,
 				oftype = "ledgerreset",
 				value = 1,
 				eid = LEDGER_RESET_ART_ITEM,
-				description = "Clears every rank in Bao's Ledger and refunds " ..
-					"every Mark they cost, so you can specialise again. Ledger " ..
+				description = "Clears every upgrade you bought from Bao and refunds " ..
+					"every Favor they cost, so you can choose again. Upgrades " ..
 					"ranks ONLY -- supplies, unlocks, scrolls, slots and " ..
 					"outfits stay bought.",
 			}),
@@ -1072,7 +1063,7 @@ local ADDED_CATEGORIES = {
 		parent = "Account",
 		after = "Resets",
 		description = "Windows and slots that Old Man Bao also opens, for " ..
-			"Hunter Marks. Bought here, they open at once, with no rank " ..
+			"Favors. Bought here, they open at once, with no Trust " ..
 			"needed. Each one is for the character that buys it.",
 		offers = unlockOffers(),
 	},
@@ -1100,8 +1091,8 @@ local CATEGORY_TEXT = {
 	-- Was "Premium Time, the Battle Pass and character services". The Battle
 	-- Pass is disabled on this server and its category is filtered out of the
 	-- catalogue entirely, so the description named a tab that is not there.
-	["Account"] = "Premium Time for the whole account, and one-off services " ..
-		"that act on the character you are playing.",
+	-- Premium Time left this tab on 2026-12-14 (subscriptions only).
+	["Account"] = "One-off services that act on the character you are playing.",
 	-- Was "convenience tools, supplies, blessings, training gear and task hunt
 	-- upgrades". Supplies were the twelve potion packs, retired 2026-09-05.
 	["Quality of Life"] = "Convenience tools, blessings, training gear and " ..
@@ -1138,12 +1129,6 @@ local OFFER_TEXT = {
 	[4701] = "100 charges, delivered into your backpack. Use one on a piece " ..
 		"of loot equipment and it crumbles to dust, paying you half the shop " ..
 		"price on the spot -- anything a shop would buy for up to 1,000 gold.",
-	-- Had no description at all, so the tile fell back to its category's --
-	-- which said nothing about wildcards. The numbers are prey_system.lua's:
-	-- PREY_AUTO_BONUS_COST 1, PREY_LOCK_COST 5, PREY_MAX_WILDCARDS 53.
-	[4002] = "Five Prey Wildcards, added to your character straight away. One " ..
-		"rerolls a slot's bonus; five let you pick your prey from a list. You " ..
-		"can hold 53 at a time.",
 }
 
 -- The four Premium Time tiers are ONE product at four sizes, so they get one
@@ -1427,25 +1412,12 @@ local function deliverOffer(player, offer, extra)
 		return nil
 	end
 
+	-- Premium Time is no longer sold for coins (owner 2026-12-14): account
+	-- status comes only from a Premium, VIP or Ultra subscription on the
+	-- website. 1001-1004 are retired above; this refuses any other offer of
+	-- this type that gamestore.xml might grow back.
 	if offer.oftype == "premium" then
-		if offer.value <= 0 then
-			return "Invalid premium amount."
-		end
-		player:addPremiumDays(offer.value)
-		return nil
-	end
-
-	-- Wheel Reset. Delivers nothing physical: one token in the buyer's own
-	-- wheel KV, which the wheel's save handler consumes the first time a save
-	-- lowers a slot. Nothing to fail, so it cannot half-deliver.
-	if offer.oftype == "wheelrespec" then
-		local store = player:kv():scoped("wheel"):scoped("respec")
-		local tokens = (tonumber(store:get("tokens")) or 0) + math.max(1, offer.value or 1)
-		store:set("tokens", tokens)
-		player:sendTextMessage(MESSAGE_STATUS_SMALL, string.format(
-			"You may now rearrange your Talent Compass (%d reset%s available).",
-			tokens, tokens == 1 and "" or "s"))
-		return nil
+		return "Premium is now a monthly subscription. You can start one on the website."
 	end
 
 	-- Charm Reset. The relock and the refund both live in C++
@@ -1495,7 +1467,7 @@ local function deliverOffer(player, offer, extra)
 	-- written in the ledger yet, which reverses the purchase.
 	if offer.oftype == "ledgerreset" then
 		if not BaoLedger or not BaoLedger.reset then
-			return "Bao's Ledger is not available."
+			return "Bao's Upgrades are not available."
 		end
 
 		local ok, reason = BaoLedger.reset(player)
@@ -1505,13 +1477,8 @@ local function deliverOffer(player, offer, extra)
 		return nil
 	end
 
-	if offer.oftype == "battlepass" then
-		if not BattlePassSystem or not BattlePassSystem.purchasePremium then
-			return "Battle Pass system is not available."
-		end
-
-		return BattlePassSystem.purchasePremium(player, true)
-	end
+	-- (The `battlepass` oftype branch lived here until the Battle Pass was
+	-- removed on 2026-10-23; the type gates above still refuse a crafted one.)
 
 	-- Server-wide boost. Unlike every other offer here this delivers nothing
 	-- to the buyer specifically -- it extends a global timer that everyone
@@ -1633,18 +1600,6 @@ local function deliverOffer(player, offer, extra)
 		return nil
 	end
 
-	if offer.oftype == "prey_wildcard" then
-		if not PreySystem or not PreySystem.addWildcards then
-			return "Prey System is not available."
-		end
-
-		if offer.value <= 0 then
-			return "Invalid Prey Wildcard amount."
-		end
-
-		PreySystem.addWildcards(player, offer.value)
-		return nil
-	end
 
 	if offer.oftype == "house" then
 		local inbox = player:getStoreInbox()
@@ -1761,7 +1716,12 @@ local function deliverOffer(player, offer, extra)
 		end
 
 		local oldName = player:getName()
-		db.query("UPDATE `players` SET `name` = " .. db.escapeString(newName) .. " WHERE `id` = " .. player:getGuid())
+		-- The name check above and this write are not one step: the website
+		-- can take the name in between. Unique key refuses the write; returning
+		-- an error here makes the purchase hand the coins back.
+		if not db.query("UPDATE `players` SET `name` = " .. db.escapeString(newName) .. " WHERE `id` = " .. player:getGuid()) or db.affectedRows() ~= 1 then
+			return "Someone just took that name. Please choose another one."
+		end
 		db.query("UPDATE `player_deaths` SET `killed_by` = " .. db.escapeString(newName) .. ", `mostdamage_by` = " .. db.escapeString(newName) .. " WHERE `killed_by` = " .. db.escapeString(oldName) .. " OR `mostdamage_by` = " .. db.escapeString(oldName))
 		db.query("UPDATE `player_deaths_backup` SET `killed_by` = " .. db.escapeString(newName) .. ", `mostdamage_by` = " .. db.escapeString(newName) .. " WHERE `killed_by` = " .. db.escapeString(oldName) .. " OR `mostdamage_by` = " .. db.escapeString(oldName))
 
@@ -1873,6 +1833,10 @@ end
 local openHandler = PacketHandler(OPCODE_STORE_OPEN)
 
 function openHandler.onReceive(player, msg)
+	-- Builds the whole catalogue and reads the coin balance from the database.
+	if not NetworkGuard.cooldown(player, "store:open", 1000) then
+		return
+	end
 	sendStoreCatalog(player)
 end
 
@@ -1884,6 +1848,9 @@ openHandler:register()
 local historyHandler = PacketHandler(OPCODE_STORE_HISTORY)
 
 function historyHandler.onReceive(player, msg)
+	if not NetworkGuard.cooldown(player, "store:history", 1000) then
+		return
+	end
 	sendStoreHistory(player)
 end
 
@@ -1992,7 +1959,14 @@ function buyHandler.onReceive(player, msg)
 	if deliveryError then
 		ledgerMeta.reversal = true
 		ledgerMeta.reason = deliveryError
-		Coins.grant(player, offer.price, "spend.store", nil, ledgerMeta)
+		local refunded, refundError = Coins.grant(player, offer.price, "spend.store", nil, ledgerMeta)
+		if not refunded then
+			logError(string.format("[Store] REFUND FAILED: account %d, %s, offer %d (%s), %d coins: %s (delivery: %s)",
+				player:getAccountId(), player:getName(), offer.id or 0, tostring(offer.name), offer.price,
+				tostring(refundError), tostring(deliveryError)))
+			sendStoreError(player, deliveryError .. " Your coins could not be returned. Please contact staff.")
+			return
+		end
 		sendStoreError(player, deliveryError)
 		return
 	end
@@ -2001,7 +1975,7 @@ function buyHandler.onReceive(player, msg)
 	-- only exists in memory. Without this a crash takes both from the buyer.
 	player:saveOnTransfer("store.purchase")
 
-	local historyCount = offer.oftype == "item" and offer.count or (offer.oftype == "house" and math.max(#(offer.items or {}), offer.count or 1) or (offer.oftype == "prey_wildcard" and offer.value or 1))
+	local historyCount = offer.oftype == "item" and offer.count or (offer.oftype == "house" and math.max(#(offer.items or {}), offer.count or 1) or 1)
 	addStoreHistory(player:getAccountId(), player:getGuid(), offer.name, -offer.price, historyCount, nil)
 
 	-- Recorded only once delivery succeeded, so a reversed purchase never
@@ -2051,6 +2025,12 @@ function transferHandler.onReceive(player, msg)
 		return
 	end
 
+	-- The console's store switch closes transfers too, not only buying.
+	if Tuning and not Tuning.enabled("feature.store") then
+		sendStoreError(player, "The store is closed for maintenance. Please try again later.")
+		return
+	end
+
 	local pid = player:getId()
 	if isOnCooldown(lastTransfer, pid) then
 		sendStoreError(player, "Please wait before transferring again.")
@@ -2088,13 +2068,11 @@ function transferHandler.onReceive(player, msg)
 	local targetGuid = 0
 	local targetAccountId = 0
 	local storedTargetName = ""
-	local targetCoins = 0
-	local resultId = db.storeQuery("SELECT p.`id`, p.`account_id`, p.`name`, a.`tibia_coins` FROM `players` p JOIN `accounts` a ON a.`id` = p.`account_id` WHERE p.`name` = " .. db.escapeString(targetName) .. " LIMIT 1")
+	local resultId = db.storeQuery("SELECT `id`, `account_id`, `name` FROM `players` WHERE `name` = " .. db.escapeString(targetName) .. " AND `deletion` = 0 LIMIT 1")
 	if resultId ~= false then
 		targetGuid = result.getDataInt(resultId, "id")
 		targetAccountId = result.getDataInt(resultId, "account_id")
 		storedTargetName = result.getDataString(resultId, "name")
-		targetCoins = result.getDataInt(resultId, "tibia_coins")
 		result.free(resultId)
 	end
 
@@ -2136,9 +2114,12 @@ function transferHandler.onReceive(player, msg)
 	sendStoreSuccess(player, 0, "You sent " .. amount .. " Bp Coins to " .. storedTargetName .. ".")
 	sendStoreHistory(player)
 
-	if targetPlayer and targetPlayer:isUsingOtcV8() then
-		sendStoreCatalog(targetPlayer)
-		sendStoreHistory(targetPlayer)
+	if targetPlayer then
+		targetPlayer:sendTextMessage(MESSAGE_EVENT_ADVANCE, player:getName() .. " sent you " .. amount .. " Bp Coins.")
+		if targetPlayer:isUsingOtClient() then
+			sendStoreCatalog(targetPlayer)
+			sendStoreHistory(targetPlayer)
+		end
 	end
 end
 

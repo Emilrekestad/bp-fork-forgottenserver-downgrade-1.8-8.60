@@ -96,6 +96,7 @@ monster.loot = {
 	{ name = "warrior's shield", chance = 610 },
 	{ name = "eye of a deepling", chance = 590 },
 	{ name = "warrior's axe", chance = 520 },
+	{ id = 50176, chance = 300 }, -- depth claws (Knight Claws, owner 2026-11-22)
 }
 
 monster.attacks = {

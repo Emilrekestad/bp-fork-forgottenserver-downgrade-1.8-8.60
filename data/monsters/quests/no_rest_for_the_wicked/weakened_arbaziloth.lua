@@ -133,6 +133,11 @@ monster.loot = {
 	{ id = 49528, chance = 400, maxCount = 1 }, -- inferniarch wand
 	{ id = 49529, chance = 400, maxCount = 1 }, -- inferniarch rod
 	{ id = 49530, chance = 400, maxCount = 1 }, -- inferniarch slayer
+	-- Knight Claws (owner 2026-11-21): the claws drop with the rest of the inferniarch line.
+	{ id = 50250, chance = 400, maxCount = 1 }, -- inferniarch claws
+	{ id = 50251, chance = 100, maxCount = 1 }, -- rending inferniarch claws
+	{ id = 50252, chance = 100, maxCount = 1 }, -- draining inferniarch claws
+	{ id = 50253, chance = 100, maxCount = 1 }, -- siphoning inferniarch claws
 }
 
 monster.attacks = {

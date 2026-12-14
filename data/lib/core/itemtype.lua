@@ -73,6 +73,8 @@ function ItemType:getWeaponString()
 		weaponString = "stabbing weapon"
 	elseif weaponType == WEAPON_AXE then
 		weaponString = "cutting weapon"
+	elseif weaponType == WEAPON_FIST then
+		weaponString = "fist weapon"
 	elseif weaponType == WEAPON_DISTANCE then
 		weaponString = self:isBow() and "firearm" or "missile"
 	elseif weaponType == WEAPON_WAND then

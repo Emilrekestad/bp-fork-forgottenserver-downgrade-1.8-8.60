@@ -89,6 +89,7 @@ monster.loot = {
 	{ name = "cluster of solace", chance = 4560 },
 	{ name = "silencer claws", chance = 17000 },
 	{ name = "silencer resonating chamber", chance = 8410 },
+	{ name = "dream matter", chance = 400 }, -- umbral upgrades (owner 2026-11-22)
 }
 
 monster.attacks = {

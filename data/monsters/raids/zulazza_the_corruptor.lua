@@ -96,6 +96,7 @@ monster.loot = {
 	{ id = 3010, chance = 10500 }, -- emerald bangle
 	{ id = 8063, chance = 5500 }, -- paladin armor
 	{ id = 3415, chance = 5500 }, -- guardian shield
+	{ id = 50270, chance = 5000 }, -- bambus jo (Knight Claws, owner 2026-11-21)
 }
 
 monster.attacks = {

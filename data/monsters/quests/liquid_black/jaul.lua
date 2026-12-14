@@ -79,6 +79,7 @@ monster.loot = {
 	{ name = "ornate legs", chance = 740 },
 	{ name = "ornate mace", chance = 1500 },
 	{ name = "ornate shield", chance = 1400 },
+	{ id = 50170, chance = 500 }, -- gilded eldritch crescent moon spade (Knight Claws, owner 2026-11-21)
 }
 
 monster.attacks = {
