@@ -603,6 +603,7 @@ bool ConfigManager::load()
 	strings[String::DLL_CHECK_HMAC_KEY] = dllCheckKeyFromEnvironment ?
 	                                        dllCheckKeyFromEnvironment :
 	                                        getGlobalString(L, "dllCheckHmacKey", "");
+	strings[String::BROWSER_BRIDGE_IP] = getGlobalString(L, "browserBridgeIp", "");
 
 	Monster::despawnRange = getGlobalInteger(L, "deSpawnRange", 2);
 	Monster::despawnRadius = getGlobalInteger(L, "deSpawnRadius", 50);

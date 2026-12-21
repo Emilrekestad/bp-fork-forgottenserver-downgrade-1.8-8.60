@@ -206,18 +206,38 @@ void ServicePort::onAccept(Connection_ptr connection, const asio::error_code& er
 	}
 
 	g_performanceMetrics.recordNetworkAccept(true);
+
+	// Browser players come in through the bridge on this machine. Its first line
+	// says who the player is; every check below then counts that address.
+	try {
+		const std::string bridgeIp{getString(ConfigManager::BROWSER_BRIDGE_IP)};
+		if (!bridgeIp.empty() && convertIPToString(connection->getIP()) == bridgeIp) {
+			connection->readProxyHeader([thisPtr = shared_from_this(), connection]() {
+				asio::post(thisPtr->strand, [thisPtr, connection]() { thisPtr->startConnection(connection); });
+			});
+		} else {
+			startConnection(connection);
+		}
+	} catch (const std::exception& e) {
+		LOG_NETWORK(fmt::format("Exception while handling accepted connection on port {}: {}", serverPort, e.what()));
+		connection->close(Connection::FORCE_CLOSE);
+	}
+
+	accept();
+}
+
+void ServicePort::startConnection(const Connection_ptr& connection)
+{
 	try {
 		if (services.empty()) {
 			LOG_ERROR(fmt::format("[Network] Accepted a connection on port {} without a registered service.", serverPort));
 			connection->close(Connection::FORCE_CLOSE);
-			accept();
 			return;
 		}
 
 		const uint32_t remoteIp = connection->getIP();
 		if (remoteIp == 0) {
 			connection->close(Connection::FORCE_CLOSE);
-			accept();
 			return;
 		}
 
@@ -234,7 +254,6 @@ void ServicePort::onAccept(Connection_ptr connection, const asio::error_code& er
 				                                rateResult.totalBlocks));
 			}
 			connection->close(Connection::FORCE_CLOSE);
-			accept();
 			return;
 		}
 
@@ -247,7 +266,6 @@ void ServicePort::onAccept(Connection_ptr connection, const asio::error_code& er
 				                                getInteger(ConfigManager::MAX_CONNECTIONS_PER_IP)));
 			}
 			connection->close(Connection::FORCE_CLOSE);
-			accept();
 			return;
 		}
 
@@ -264,8 +282,6 @@ void ServicePort::onAccept(Connection_ptr connection, const asio::error_code& er
 		LOG_NETWORK(fmt::format("Unknown exception while handling accepted connection on port {}.", serverPort));
 		connection->close(Connection::FORCE_CLOSE);
 	}
-
-	accept();
 }
 
 Protocol_ptr ServicePort::make_protocol(bool checksummed, NetworkMessage& msg, const Connection_ptr& connection) const

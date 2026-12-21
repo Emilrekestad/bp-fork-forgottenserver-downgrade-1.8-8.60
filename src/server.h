@@ -67,6 +67,7 @@ public:
 
 private:
 	void accept();
+	void startConnection(const Connection_ptr& connection);
 	void scheduleAccept(std::chrono::milliseconds delay);
 	void scheduleOpen(std::chrono::milliseconds delay);
 	void stopOnStrand();

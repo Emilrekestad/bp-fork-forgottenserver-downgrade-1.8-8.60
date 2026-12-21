@@ -9,6 +9,7 @@
 #include "outputmessage.h"
 #include "performance_metrics.h"
 #include "protocol.h"
+#include "proxyheader.h"
 #include "scheduler.h"
 #include "server.h"
 #include "logger.h"
@@ -194,6 +195,59 @@ void Connection::accept()
 		LOG_NETWORK(fmt::format("Error - Connection::accept: {}", e.what()));
 		closeLocked(FORCE_CLOSE);
 	}
+}
+
+void Connection::readProxyHeader(std::function<void()> onDone)
+{
+	std::scoped_lock lockClass(connectionLock);
+	try {
+		readTimer.expires_after(std::chrono::seconds(CONNECTION_READ_TIMEOUT));
+		readTimer.async_wait(
+		    [thisPtr = std::weak_ptr<Connection>(shared_from_this())](const asio::error_code& error) {
+			    Connection::handleTimeout(thisPtr, error);
+		    });
+		readProxyHeaderByte(std::move(onDone));
+	} catch (std::system_error& e) {
+		LOG_NETWORK(fmt::format("Error - Connection::readProxyHeader: {}", e.what()));
+		closeLocked(FORCE_CLOSE);
+	}
+}
+
+void Connection::readProxyHeaderByte(std::function<void()> onDone)
+{
+	// One byte at a time, so nothing of the game stream behind the line is taken.
+	asio::async_read(socket, asio::buffer(msg.getBuffer(), 1),
+	                 [thisPtr = shared_from_this(), onDone = std::move(onDone)](const asio::error_code& error,
+	                                                                            auto /*bytes_transferred*/) mutable {
+		                 std::scoped_lock lockClass(thisPtr->connectionLock);
+		                 if (error || thisPtr->closed) {
+			                 thisPtr->closeLocked(FORCE_CLOSE);
+			                 return;
+		                 }
+
+		                 std::string& header = thisPtr->proxyHeader;
+		                 header.push_back(static_cast<char>(*thisPtr->msg.getBuffer()));
+		                 if (!header.ends_with("\r\n")) {
+			                 if (header.size() >= tfs::net::PROXY_HEADER_MAX_LENGTH) {
+				                 thisPtr->closeLocked(FORCE_CLOSE);
+				                 return;
+			                 }
+			                 thisPtr->readProxyHeaderByte(std::move(onDone));
+			                 return;
+		                 }
+
+		                 header.resize(header.size() - 2);
+		                 const auto playerIp = tfs::net::parseProxyHeader(header);
+		                 if (!playerIp) {
+			                 LOG_NETWORK("The browser bridge sent a bad PROXY line.");
+			                 thisPtr->closeLocked(FORCE_CLOSE);
+			                 return;
+		                 }
+
+		                 thisPtr->readTimer.cancel();
+		                 thisPtr->cachedPeerIp = *playerIp;
+		                 onDone();
+	                 });
 }
 
 void Connection::parseHeader(const asio::error_code& error)

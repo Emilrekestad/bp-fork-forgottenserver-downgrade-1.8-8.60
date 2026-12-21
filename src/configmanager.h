@@ -179,6 +179,7 @@ enum String
 	DUAL_WIELDING_MODE,
 	RAID_SPAWNFILE_DIRECTORY,
 	DLL_CHECK_HMAC_KEY,
+	BROWSER_BRIDGE_IP,
 
 	LAST_STRING /* this must be the last one */
 };

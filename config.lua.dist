@@ -97,6 +97,12 @@ networkThreads = 2
 connectionRateLimitAllowed = 10
 connectionRateLimitMS = 500
 
+-- Browser client
+-- NOTE: browserBridgeIp: the address the WebSocket bridge (web/bridge in the client
+-- repo) connects from. Connections from it must start with a PROXY protocol line that
+-- carries the player's own IP. Only use a loopback address: "127.0.0.2". "" = off.
+browserBridgeIp = ""
+
 -- Reactor Limits Config
 -- WARNING: reactorMaxTasksPerCycle = 0 means unlimited; use only on dedicated hardware with controlled workloads
 -- NOTE: reactorTimeBudgetMS: max time in ms per cycle (0 = unlimited, max = 1000)

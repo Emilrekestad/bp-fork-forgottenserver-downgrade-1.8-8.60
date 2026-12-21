@@ -77,6 +77,10 @@ public:
 	void accept(Protocol_ptr protocol);
 	void accept();
 
+	// Reads the PROXY protocol line the browser bridge sends first, then calls
+	// onDone. The player's own address is used from there on.
+	void readProxyHeader(std::function<void()> onDone);
+
 	void send(const OutputMessage_ptr& msg);
 
 	uint32_t getIP();
@@ -84,6 +88,8 @@ public:
 private:
 	void parseHeader(const asio::error_code& error);
 	void parsePacket(const asio::error_code& error);
+
+	void readProxyHeaderByte(std::function<void()> onDone);
 
 	void onWriteOperation(const asio::error_code& error);
 
@@ -116,6 +122,7 @@ private:
 	uint32_t packetsSent = 0;
 	uint32_t trackedIp = 0;
 	uint32_t cachedPeerIp = 0;
+	std::string proxyHeader;
 
 	bool closed = false;
 	bool receivedFirst = false;
