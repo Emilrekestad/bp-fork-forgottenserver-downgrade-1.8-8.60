@@ -21,13 +21,14 @@ MG.DAY = 24 * 60 * 60 -- how long a flower lies and a candle burns
 MG.BOOK_MONTHS = 24
 
 local SHOW_AID = 61603 -- only for show: nobody can take it (lib/arena_events.lua)
-local STONE_ID, FLOWER_ID, CANDLE_ID, BOOK_ID = 22162, 3661, 27605, 2819
+local STONE_ID, FOOT_ID, FLOWER_ID, CANDLE_ID, BOOK_ID = 22162, 1984, 3661, 27605, 2819
 local MEMORIAL = { { 32511, 31518 }, { 32512, 31519 }, { 32513, 31520 } }
 local MEMORIAL_Y, Z = 31617, 7
 
--- The stones nearest to the flame are filled first. Flowers lie one square south.
+-- The stones nearest to the flame are filled first. A coffin is two
+-- squares: the head carries the name, flowers lie on the foot, one square south.
 MG.STONES = {}
-for _, y in ipairs({ 31625, 31627, 31629 }) do
+for _, y in ipairs({ 31624, 31627, 31630 }) do
 	for _, x in ipairs({ 32509, 32515, 32507, 32517 }) do
 		MG.STONES[#MG.STONES + 1] = Position(x, y, Z)
 	end
@@ -108,7 +109,7 @@ local function showOnly(tile, itemId, wanted)
 	end
 end
 
---- Writes the name on the stone and puts the flower or the candle in front of it.
+--- Writes the name on the stone and puts the flower or the candle on the coffin.
 function MG.draw(slot)
 	local position = MG.STONES[slot]
 	local tile = Tile(position)
@@ -120,10 +121,13 @@ function MG.draw(slot)
 	if fall and fall.flowers > 0 and now - fall.lastFlowerAt >= MG.DAY then
 		fall.flowers = 0
 	end
-	stone:setAttribute(ITEM_ATTRIBUTE_NAME, "memorial stone")
-	stone:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, stoneText(fall))
-
 	local front = Tile(Position(position.x, position.y + 1, position.z))
+	local text = stoneText(fall)
+	for _, part in ipairs({ stone, front and front:getItemById(FOOT_ID) or nil }) do
+		part:setAttribute(ITEM_ATTRIBUTE_NAME, "stone coffin")
+		part:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, text)
+	end
+
 	if front then
 		local flower = fall ~= nil and fall.flowers > 0
 		showOnly(front, FLOWER_ID, flower)
@@ -289,9 +293,10 @@ function MG.onDeath(player, killer, mostDamageKiller)
 	end
 end
 
+--- The coffin at this position, head or foot.
 function MG.slotAt(position)
 	for slot, stone in ipairs(MG.STONES) do
-		if stone == position then
+		if stone.x == position.x and stone.z == position.z and (stone.y == position.y or stone.y + 1 == position.y) then
 			return slot
 		end
 	end
@@ -301,11 +306,11 @@ end
 function MG.layFlower(player, slot)
 	local fall = stones[slot]
 	if not fall then
-		return "There is no name on this stone yet."
+		return "There is no name on this grave yet."
 	end
 	local guid, now = player:getGuid(), os.time()
 	if fall.playerId == guid then
-		return "This is your own stone. Let somebody else bring the flowers."
+		return "This is your own grave. Let somebody else bring the flowers."
 	end
 	local laid = false
 	eachRow(string.format("SELECT `id` FROM `memorial_flowers` WHERE `from_player` = %d AND `laid_at` >= %d LIMIT 1", guid, midnight(now)), function()
@@ -324,9 +329,9 @@ function MG.layFlower(player, slot)
 	fall.flowers, fall.lastFrom, fall.lastFlowerAt = fall.flowers + 1, player:getName(), now
 	MG.draw(slot)
 	if fallen then
-		fallen:sendTextMessage(MESSAGE_EVENT_ADVANCE, player:getName() .. " laid a flower at your stone outside Northport.")
+		fallen:sendTextMessage(MESSAGE_EVENT_ADVANCE, player:getName() .. " laid a flower at your grave outside Northport.")
 	end
-	return string.format("You lay a flower at the stone of %s.", fall.name)
+	return string.format("You lay a flower at the grave of %s.", fall.name)
 end
 
 --- Tells a player who logs in about the flowers they have not heard of.
@@ -344,7 +349,7 @@ function MG.tellFlowers(player)
 		return
 	end
 	db.query("UPDATE `memorial_flowers` SET `seen` = 1 WHERE `seen` = 0 AND `to_player` = " .. player:getGuid())
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("%s at your stone outside Northport. From: %s.",
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("%s at your grave outside Northport. From: %s.",
 		count == 1 and "A flower was laid" or count .. " flowers were laid", table.concat(names, ", ")))
 end
 
