@@ -46695,7 +46695,7 @@
 		<attribute key="weight" value="2000" />
 	</item>
 	<item id="27446" article="a" name="loot seller" plural="loot sellers">
-		<attribute key="description" value="Use it on a piece of loot equipment and the item crumbles to dust, paying out half of what a shop would give you. Only equipment a shop would buy for up to 1000 gold can be sold this way." />
+		<attribute key="description" value="Use it on a piece of loot equipment, in your bags or in an open corpse, and the item crumbles to dust, paying out half of what a shop would give you. Only equipment a shop would buy for up to 1000 gold can be sold this way." />
 		<attribute key="weight" value="100" />
 		<attribute key="charges" value="100" />
 		<attribute key="showcharges" value="1" />

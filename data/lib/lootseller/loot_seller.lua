@@ -89,22 +89,73 @@ function LootSeller.getPayout(itemId)
 	return math.floor(price * LootSeller.PAYOUT_RATE)
 end
 
+-- Every body a monster can leave, with the later stages it rots into. Built on
+-- first use, when all monsters are loaded. ItemType:isCorpse() cannot tell:
+-- items.xml sets no corpseType, and the owner is wiped at the first decay.
+-- Dead players are left out on purpose: what they dropped is not loot to dust.
+local monsterCorpses = nil
+
+local function isMonsterCorpse(itemId)
+	if not monsterCorpses then
+		monsterCorpses = {}
+		for _, monsterType in pairs(Game.getMonsterTypes()) do
+			local id = monsterType:getCorpseId()
+			while id and id > 0 and not monsterCorpses[id] and ItemType(id):isContainer() do
+				monsterCorpses[id] = true
+				id = ItemType(id):getDecayId()
+			end
+		end
+	end
+
+	-- two human monsters use the bodies of dead players
+	return monsterCorpses[itemId] == true and itemId ~= ITEM_MALE_CORPSE and itemId ~= ITEM_FEMALE_CORPSE
+end
+
+-- True when the item lies in a monster's corpse (or in a bag inside one) that
+-- the player has open and stands beside. Having it open is the ownership test:
+-- the server never opens somebody else's kill (Actions::internalUseItem, canOpenCorpse).
+-- A boss's body works the same way: the bag in it is the player's own.
+function LootSeller.isInOpenCorpse(player, item)
+	local holder = item:getParent()
+	if not holder or not holder:isContainer() or player:getContainerId(holder) == -1 then
+		return false
+	end
+
+	local corpse = nil
+	while holder and holder:isContainer() do
+		corpse = holder
+		holder = holder:getParent()
+	end
+
+	-- Quest bodies carry a unique or action id and are not kills.
+	if corpse:hasAttribute(ITEM_ATTRIBUTE_UNIQUEID) or corpse:hasAttribute(ITEM_ATTRIBUTE_ACTIONID) then
+		return false
+	end
+
+	if not isMonsterCorpse(corpse:getId()) then
+		return false
+	end
+
+	local position, own = corpse:getPosition(), player:getPosition()
+	return position.z == own.z and position:getDistance(own) <= 1
+end
+
 -- Returns payout, or nil plus the reason the item cannot be dusted. Every
 -- rejection ends up in front of the player, so each reason says which rule
 -- was hit rather than one catch-all string.
 function LootSeller.evaluate(player, item)
 	if not item or not item:isItem() then
-		return nil, "Use the Loot Seller on a piece of equipment you are carrying."
+		return nil, "Use the Loot Seller on a piece of equipment in your bags or in an open corpse."
 	end
 
 	if item:getId() == LootSeller.ITEM_ID then
 		return nil, "The dust has no interest in itself."
 	end
 
-	-- Must be on the player: no dusting loot lying on the floor, and none of
-	-- someone else's.
-	if item:getTopParent() ~= player then
-		return nil, "You need to be carrying that item to sell it."
+	-- On the player, or in a body the player has open: no dusting loot lying
+	-- on the floor, and none of someone else's.
+	if item:getTopParent() ~= player and not LootSeller.isInOpenCorpse(player, item) then
+		return nil, "You need to be carrying that item, or have the monster's corpse it lies in open."
 	end
 
 	-- Equipped gear is excluded outright. Everything else here is a judgement
