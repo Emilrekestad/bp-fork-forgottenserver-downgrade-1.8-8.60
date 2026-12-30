@@ -1,5 +1,6 @@
 -- Preludia, the helper of the test world (Emil, 29 Dec 2026): ask her for a level, for money
 -- or for a skill, and you get it. "Maximum level 500 and skill level 110."
+-- "All spells" teaches every spell of your vocation (Emil, 30 Dec 2026).
 --
 -- She stands in the temples. Who puts her there, and how to take her away again before the
 -- real opening: data/scripts/globalevents/preludia.lua.
@@ -33,6 +34,7 @@ local SKILLS = {
 }
 local LEVEL = { "level", "levels", "lvl" }
 local MONEY = { "money", "cash", "gold", "coins", "gp" }
+local SPELLS = { "spell", "spells" }
 local SKILL_LIST = "{magic}, {sword}, {axe}, {club}, {fist}, {distance}, {shielding} or {fishing}"
 
 local asked = {} -- [cid] = what the next number is for: "level", "money" or a line of SKILLS
@@ -177,6 +179,35 @@ local function giveSkill(player, skill, level)
 	return skillOf(player, skill)
 end
 
+-- Every spell the player's own vocation can learn, also those above the level: the game asks for
+-- the level at each cast. A learned spell skips the vocation check (src/spells.cpp), so it is made
+-- here. Monster spells have no vocation, and spells that are switched off are not in the list.
+-- The statues are not touched: the name of the first reader is still free.
+local function giveSpells(player)
+	local mine = player:getVocation():getName():lower()
+	local learned, later, premium = 0, 0, false
+	for _, spell in ipairs(Game.getInstantSpells()) do
+		local name = spell:name()
+		if name and name ~= "" and spell:needLearn() and not player:hasLearnedSpell(name) then
+			for _, vocation in ipairs(spell:vocation() or {}) do
+				if tostring(vocation):lower() == mine then
+					player:learnSpell(name)
+					learned = learned + 1
+					if spell:level() > player:getLevel() then
+						later = later + 1
+					end
+					premium = premium or spell:isPremium()
+					break
+				end
+			end
+		end
+	end
+	if learned > 0 and KnownSpells then
+		KnownSpells.send(player) -- they show in the Spell List at once
+	end
+	return learned, later, premium and FreeLimits.isFree(player)
+end
+
 -- ------------------------------------------------------------------ talking
 
 local function levelLimits(player)
@@ -264,6 +295,33 @@ local function giveWhat(cid, player, what, number)
 	log(player, what.name .. " " .. before .. " to " .. now)
 end
 
+local function teach(cid, player)
+	asked[cid] = nil
+	local noVocation = player:getVocation():getId() == VOCATION_NONE
+	local learned, later, needsPremium = giveSpells(player)
+	local text
+	if learned == 0 then
+		text = "You know all spells of your vocation already."
+		if noVocation then
+			text = "You know all spells for a character without a vocation already."
+		end
+	else
+		text = string.format("Done! You learned %d new %s. Look in your Spell List.", learned, learned == 1 and "spell" or "spells")
+		if later > 0 then
+			text = text .. " Some of them need a higher level."
+		end
+		if needsPremium then
+			text = text .. " Some of them need Premium."
+		end
+		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		log(player, learned .. " spells")
+	end
+	if noVocation then
+		text = text .. " Come back when you have a vocation, then I can teach you more."
+	end
+	npcHandler:say(text, cid)
+end
+
 local function onTalk(cid, type, msg)
 	local player = Player(cid)
 	if not player or not npcHandler:isFocused(cid) then
@@ -271,6 +329,11 @@ local function onTalk(cid, type, msg)
 	end
 	local message = msg:lower()
 	local number = numberIn(message)
+
+	if has(message, SPELLS) then
+		teach(cid, player)
+		return true
+	end
 
 	local what
 	for _, skill in ipairs(SKILLS) do -- first: "magic level 80" is not a level
@@ -298,7 +361,7 @@ local function onTalk(cid, type, msg)
 	elseif what then
 		ask(cid, player, what)
 	elseif number or has(message, { "help", "job", "name" }) then
-		npcHandler:say("I am Preludia. This is a test world, so ask me for a {level}, for {money} or for {skills}. You can also say it at once, like \"level 100\" or \"sword 90\".", cid)
+		npcHandler:say("I am Preludia. This is a test world, so ask me for a {level}, for {money}, for {skills} or for {all spells}. You can also say it at once, like \"level 100\" or \"sword 90\".", cid)
 	else
 		return false -- maybe the player talks to the healer beside her
 	end
@@ -312,7 +375,7 @@ end
 npcHandler:setCallback(CALLBACK_ONADDFOCUS, forget)
 npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, forget)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, onTalk)
-npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|! This is a test world, so I can help you. Do you want a {level}, {money} or {skills}?")
+npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|! This is a test world, so I can help you. Do you want a {level}, {money}, {skills} or {all spells}?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Have fun, |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Have fun!")
 npcHandler:addModule(FocusModule:new())
